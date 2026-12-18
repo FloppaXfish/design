@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLACEHOLDER — Revenue OS</title>
+    <title>PLACEHOLDER — Admin OS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -20,10 +20,9 @@
                     },
                     colors: {
                         canvas: '#F3F6FD',
-                        surface: '#FFFFFF',
                         ink: '#0B1221',
                         muted: '#64748B',
-                        line: '#E2E8F5',
+                        line: '#D6E2F5',
                         pBlue: '#DCE8FF',
                         pBlueSoft: '#EEF4FF',
                         pPurple: '#E9E0FF',
@@ -39,107 +38,117 @@
     <style>
         body {
             background-color: #F3F6FD;
+            background-image: radial-gradient(#C7D7FE 1.15px, transparent 1.15px);
+            background-size: 24px 24px;
             color: #0B1221;
         }
         .tabular { font-variant-numeric: tabular-nums; }
-        .card {
+        .frame-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F5;
-            box-shadow: 0 1px 2px rgba(11, 18, 33, 0.04), 0 6px 20px -14px rgba(67, 76, 232, 0.12);
+            border: 1px solid #0B1221;
+            box-shadow: 5px 5px 0 #DCE8FF;
         }
-        .kpi-card {
+        .soft-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F5;
-            box-shadow: 0 1px 2px rgba(11, 18, 33, 0.03);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #D6E2F5;
+            box-shadow: 0 2px 0 rgba(11, 18, 33, 0.04);
         }
-        .kpi-card:hover {
-            border-color: #C7D7FE;
-            box-shadow: 0 10px 24px -16px rgba(67, 76, 232, 0.24);
-            transform: translateY(-2px);
+        .tactile-btn {
+            background-color: #0B1221;
+            color: #FFFFFF;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+        }
+        .tactile-btn:hover {
+            background-color: #434CE8;
+            box-shadow: 3px 3px 0 #7C5CFF;
+            transform: translate(-1.5px, -1.5px);
+        }
+        .tactile-btn:active {
+            box-shadow: 0 0 0 #7C5CFF;
+            transform: translate(0, 0);
+        }
+        .nav-active {
+            background-color: #0B1221;
+            color: #FFFFFF;
         }
         .funnel-bar {
-            transition: transform 0.2s cubic-bezier(.22,1,.36,1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
         }
         .funnel-bar:hover {
             transform: translateX(4px);
             background-color: #F8FAFF;
-            border-color: #C7D7FE;
+            border-color: #0B1221;
         }
         .funnel-bar.active-stage {
             border-color: #434CE8 !important;
             background-color: #EEF4FF !important;
-            box-shadow: 0 0 0 2px rgba(67, 76, 232, 0.12);
+            box-shadow: 3px 3px 0 #DCE8FF;
         }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
         #dealDrawer {
             transition: transform 0.28s cubic-bezier(.22,1,.36,1);
         }
         #sidebar {
-            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        /* Collapsed Desktop Sidebar (Matches user-dashboard.html) */
-        #sidebar.collapsed { width: 78px; }
-        #sidebar.collapsed .sb-text,
-        #sidebar.collapsed .sb-section-label,
-        #sidebar.collapsed .sb-quota-card,
-        #sidebar.collapsed .sb-badge,
-        #sidebar.collapsed .sb-brand-text,
-        #sidebar.collapsed .sb-user-meta,
-        #sidebar.collapsed .sb-signout-link {
-            display: none;
-        }
-        #sidebar.collapsed .nav-btn,
-        #sidebar.collapsed .sb-action-btn,
-        #sidebar.collapsed .sb-header,
-        #sidebar.collapsed .sb-footer-row {
+        #sidebar.collapsed { width: 76px; }
+        #sidebar.collapsed .sb-hide { display: none; }
+        #sidebar.collapsed .sb-center {
             justify-content: center;
             padding-left: 0;
             padding-right: 0;
         }
-        #sidebar.collapsed .sb-collapse-btn {
-            transform: rotate(180deg);
-        }
+        #sidebar.collapsed .sb-collapse-btn { transform: rotate(180deg); }
 
-        /* Subtle scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #D2DCF0; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #B0C0E0; }
+        ::-webkit-scrollbar-thumb { background: #C7D7FE; border-radius: 999px; }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen">
+<body class="font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- BACKDROPS -->
+    <!-- Top Single-Line Status Ticker -->
+    <div class="w-full bg-white border-b border-line px-4 sm:px-6 h-8 flex items-center justify-between font-mono text-[10px] tracking-wider uppercase text-muted sticky top-0 z-30">
+        <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="text-ink font-semibold">Admin OS Online</span>
+            <span class="hidden sm:inline text-line">|</span>
+            <span id="tickerPending" class="hidden sm:inline text-violetBrand font-semibold">0 pending approvals</span>
+        </div>
+        <div id="liveClock" class="tabular font-semibold text-ink">Dec 18, 2026</div>
+    </div>
+
+    <!-- Backdrops -->
     <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-ink/25 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
     <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 bg-ink/25 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200 z-40"></div>
 
-    <div class="min-h-screen flex">
+    <div class="flex-1 flex">
 
         <!-- ========================================================= -->
-        <!-- SIDEBAR (Same Collapsible UI as user-dashboard.html)      -->
+        <!-- COLLAPSIBLE SIDEBAR (Matches user-dashboard.html)         -->
         <!-- ========================================================= -->
-        <aside id="sidebar" class="w-64 shrink-0 bg-white border-r border-line flex flex-col justify-between fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen">
+        <aside id="sidebar" class="w-64 shrink-0 bg-white border-r border-line flex flex-col justify-between fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:sticky lg:top-8 lg:h-[calc(100vh-2rem)]">
             <div>
-                <!-- Brand Header + Desktop Edge Collapse Button -->
-                <div class="sb-header h-16 px-5 border-b border-line flex items-center justify-between relative">
+                <!-- Brand + Edge Collapse -->
+                <div class="sb-center h-16 px-5 border-b border-line flex items-center justify-between relative">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-indigoBrand text-white font-bold text-sm flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-indigoBrand text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
                             P
                         </div>
-                        <div class="sb-brand-text leading-tight">
+                        <div class="sb-hide leading-tight">
                             <p class="font-extrabold text-sm tracking-tight text-ink">PLACEHOLDER</p>
-                            <p class="text-[10px] font-semibold text-muted tracking-wider uppercase">Revenue OS</p>
+                            <p class="font-mono text-[9px] font-semibold uppercase tracking-widest text-indigoBrand">Admin OS</p>
                         </div>
                     </div>
 
-                    <button onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-full border border-line bg-white text-muted hover:text-ink flex items-center justify-center" aria-label="Close sidebar">
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-lg border border-line text-muted hover:text-ink flex items-center justify-center">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
 
-                    <!-- Desktop Floating Edge Collapse Pill -->
                     <button onclick="toggleDesktopSidebar()" title="Collapse sidebar"
-                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-line text-indigoBrand hover:bg-pBlueSoft shadow-sm items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
+                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-ink text-ink hover:bg-pBlueSoft items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
                         <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -147,80 +156,91 @@
                 <!-- Navigation -->
                 <div class="p-3.5 space-y-5 overflow-y-auto">
                     <div>
-                        <p class="sb-section-label px-3 mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted/80">Analytics</p>
-                        <nav class="space-y-1">
-                            <button onclick="setNav(this, 'Overview')" title="Overview" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-pBlueSoft text-indigoBrand border border-pBlue transition">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-                                <span class="sb-text">Overview</span>
-                            </button>
-                            <button onclick="setNav(this, 'Pipeline')" title="Pipeline" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas border border-transparent transition">
+                        <p class="sb-hide px-3 mb-2 font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Operations</p>
+                        <div class="space-y-1">
+                            <button onclick="switchPage('revenue', this, 'Revenue OS')" title="Revenue OS"
+                                class="nav-item nav-active sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
                                 <span class="flex items-center gap-2.5">
-                                    <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i>
-                                    <span class="sb-text">Pipeline</span>
+                                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-hide">Revenue OS</span>
                                 </span>
-                                <span id="sidebarDealCount" class="sb-badge text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]">5</span>
+                                <span id="sidebarDealCount" class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/15 text-white">5</span>
                             </button>
-                            <button onclick="setNav(this, 'Forecast')" title="Forecast" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas border border-transparent transition">
-                                <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
-                                <span class="sb-text">Forecast</span>
+                            <button onclick="switchPage('approvals', this, 'Approvals')" title="Leave Approvals"
+                                class="nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-hide">Approvals</span>
+                                </span>
+                                <span id="sidebarPendingBadge" class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]">2</span>
                             </button>
-                            <button onclick="setNav(this, 'Reports')" title="Reports" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas border border-transparent transition">
-                                <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-                                <span class="sb-text">Reports</span>
+                            <button onclick="switchPage('staff', this, 'Team & Access')" title="Team & Access"
+                                class="nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-hide">Team & Access</span>
+                                </span>
                             </button>
-                        </nav>
+                            <button onclick="switchPage('notices', this, 'Notices')" title="Company Notices"
+                                class="nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-hide">Notices</span>
+                                </span>
+                            </button>
+                        </div>
                     </div>
 
                     <div>
-                        <p class="sb-section-label px-3 mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted/80">Quick Actions</p>
+                        <p class="sb-hide px-3 mb-2 font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Quick Actions</p>
                         <div class="space-y-1">
-                            <button onclick="openNewDealModal()" title="New Deal" class="sb-action-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-indigoBrand hover:bg-pBlueSoft transition">
+                            <button onclick="openNewDealModal()" title="New Deal"
+                                class="sb-center w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-indigoBrand hover:bg-pBlueSoft transition">
                                 <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
-                                <span class="sb-text">New Deal</span>
+                                <span class="sb-hide">New Deal</span>
                             </button>
-                            <button onclick="openCmd()" title="Command Palette" class="sb-action-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+                            <button onclick="openCmd()" title="Command Palette"
+                                class="sb-center w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
                                 <span class="flex items-center gap-2.5">
                                     <i data-lucide="command" class="w-4 h-4 shrink-0"></i>
-                                    <span class="sb-text">Command Palette</span>
+                                    <span class="sb-hide">Commands</span>
                                 </span>
-                                <kbd class="sb-badge font-mono text-[10px] bg-canvas border border-line px-1.5 py-0.5 rounded">⌘K</kbd>
+                                <kbd class="sb-hide font-mono text-[10px] bg-canvas border border-line px-1.5 py-0.5 rounded">⌘K</kbd>
                             </button>
-                            <button onclick="exportCSV()" title="Export Deals CSV" class="sb-action-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+                            <button onclick="exportCSV()" title="Export Deals CSV"
+                                class="sb-center w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
                                 <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
-                                <span class="sb-text">Export Deals CSV</span>
+                                <span class="sb-hide">Export CSV</span>
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Quota Card + Admin Footer -->
+            <!-- Quota + Admin Footer -->
             <div class="p-3.5 space-y-3 border-t border-line">
-                <div class="sb-quota-card p-3.5 rounded-xl bg-pPurpleSoft border border-[#DDD4FF]">
-                    <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
-                        <span class="text-ink">Annual Quota</span>
-                        <span class="font-mono text-indigoBrand tabular">85%</span>
+                <div class="sb-hide p-3 rounded-xl bg-pBlueSoft border border-pBlue">
+                    <div class="flex items-center justify-between font-mono text-[10px] font-bold mb-1.5">
+                        <span class="text-ink uppercase tracking-wider">FY Quota</span>
+                        <span class="text-indigoBrand tabular">85%</span>
                     </div>
                     <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                        <div class="w-[85%] h-full bg-indigoBrand rounded-full"></div>
+                        <div class="w-[85%] h-full bg-indigoBrand"></div>
                     </div>
-                    <p class="text-[10px] text-muted mt-1.5">$3.6M of $4.25M goal</p>
+                    <p class="font-mono text-[10px] text-muted mt-1.5">$3.6M / $4.25M goal</p>
                 </div>
 
-                <div class="sb-footer-row flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-canvas transition">
+                <div class="sb-center flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-canvas transition">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="relative shrink-0">
-                            <div class="w-9 h-9 rounded-full bg-pPurple text-indigoBrand border border-[#DDD4FF] font-bold text-xs flex items-center justify-center">
-                                AD
-                            </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+                        <div class="w-9 h-9 rounded-lg bg-pPurple text-violetBrand border border-[#DDD4FF] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                            AD
                         </div>
-                        <div class="sb-user-meta leading-tight truncate">
-                            <p class="text-xs font-bold text-ink truncate">Admin User</p>
-                            <p class="text-[10px] text-muted truncate">Super Admin</p>
+                        <div class="sb-hide leading-tight truncate">
+                            <p class="text-xs font-extrabold text-ink truncate">Admin User</p>
+                            <p class="font-mono text-[9px] uppercase tracking-wider text-muted truncate">Super Admin</p>
                         </div>
                     </div>
-                    <a href="index.html" title="Sign out" class="sb-signout-link text-muted hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition">
+                    <a href="index.html" title="Sign out" class="sb-hide text-muted hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -228,249 +248,284 @@
         </aside>
 
         <!-- ========================================================= -->
-        <!-- RIGHT COLUMN: TOP BAR + MAIN CONTENT                      -->
+        <!-- MAIN COLUMN                                               -->
         <!-- ========================================================= -->
         <div class="flex-1 flex flex-col min-w-0">
 
-            <!-- STICKY TOP BAR -->
-            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-line h-16 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
-                <div class="flex items-center gap-3 min-w-0">
-                    <!-- Unified Sidebar Toggle (Same as user-dashboard.html) -->
-                    <button onclick="handleSidebarToggle()" title="Toggle sidebar"
-                        class="w-9 h-9 rounded-xl border border-line bg-white text-muted hover:text-indigoBrand hover:bg-pBlueSoft/60 hover:border-pBlue flex items-center justify-center transition">
+            <!-- Slim Top Bar -->
+            <header class="h-14 px-4 sm:px-6 border-b border-line bg-white/85 backdrop-blur flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="handleSidebarToggle()" class="w-8 h-8 rounded-lg border border-line bg-white hover:border-ink text-ink flex items-center justify-center transition" title="Toggle sidebar">
                         <i data-lucide="panel-left" class="w-4 h-4"></i>
                     </button>
-
-                    <div class="flex items-center gap-2 text-xs truncate">
-                        <span class="text-muted font-medium hidden sm:inline">Revenue OS</span>
+                    <div class="flex items-center gap-2 font-mono text-xs">
+                        <span class="text-muted hidden sm:inline">admin</span>
                         <span class="text-line hidden sm:inline">/</span>
-                        <span id="pageBreadcrumb" class="font-bold text-ink truncate">Overview</span>
+                        <span id="pageBreadcrumb" class="font-bold text-ink">Revenue OS</span>
                     </div>
                 </div>
 
-                <!-- Right: CmdK, Sync, Export, New Deal -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openCmd()" class="hidden md:flex items-center gap-2 h-9 px-3 rounded-xl bg-canvas border border-line hover:border-indigoBrand/40 text-xs text-muted transition">
+                <div class="flex items-center gap-2">
+                    <button onclick="openCmd()" class="hidden md:flex items-center gap-2 h-8 px-3 rounded-lg bg-canvas border border-line hover:border-ink text-xs text-muted transition">
                         <i data-lucide="search" class="w-3.5 h-3.5"></i>
                         <span>Quick jump...</span>
-                        <kbd class="font-mono text-[10px] bg-white border border-line px-1.5 py-0.5 rounded ml-1">⌘K</kbd>
+                        <kbd class="font-mono text-[10px] bg-white border border-line px-1 rounded ml-1">⌘K</kbd>
                     </button>
-                    <button onclick="refreshDashboard()" class="w-9 h-9 rounded-xl bg-white border border-line hover:border-indigoBrand/40 text-muted hover:text-ink flex items-center justify-center transition" title="Sync data">
-                        <i id="refreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-                    </button>
-                    <button onclick="exportCSV()" class="h-9 px-3 rounded-xl bg-white border border-line hover:border-indigoBrand/40 text-xs font-semibold text-ink flex items-center gap-1.5 transition" title="Download CSV">
+                    <button onclick="exportCSV()" class="h-8 px-3 rounded-lg bg-white border border-line hover:border-ink font-mono text-[11px] font-bold text-ink flex items-center gap-1.5 transition">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">CSV</span>
                     </button>
-                    <button onclick="openNewDealModal()" class="h-9 px-3.5 rounded-xl bg-indigoBrand hover:bg-ink text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                    <button onclick="openNewDealModal()" class="tactile-btn h-8 px-3.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">New Deal</span>
                     </button>
                 </div>
             </header>
 
-            <!-- MAIN DASHBOARD -->
-            <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+            <main class="flex-1 max-w-[1400px] w-full mx-auto p-5 sm:p-6">
 
-                <!-- Title + Period Switcher -->
-                <div class="flex flex-wrap items-end justify-between gap-4 pb-1">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-indigoBrand bg-pBlueSoft border border-pBlue px-2.5 py-1 rounded-full mb-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            Live Performance Snapshot
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-                            Sales Team Dashboard
-                        </h1>
-                        <p id="syncStamp" class="text-xs text-muted mt-1">
-                            Updated Dec 18, 2026 at 5:13 PM · Press <kbd class="font-mono text-[10px] bg-white border border-line px-1 rounded">⌘K</kbd> for quick commands
-                        </p>
-                    </div>
+                <!-- 1. REVENUE OS (Default) -->
+                <section id="section-revenue" class="page-section active space-y-5">
 
-                    <div class="flex items-center gap-1 bg-white border border-line p-1 rounded-xl text-xs font-semibold">
-                        <button onclick="switchPeriod('FY', this)" class="period-btn px-3.5 py-1.5 rounded-lg bg-indigoBrand text-white transition">FY 2026</button>
-                        <button onclick="switchPeriod('Q4', this)" class="period-btn px-3.5 py-1.5 rounded-lg text-muted hover:text-ink transition">Q4</button>
-                        <button onclick="switchPeriod('Q3', this)" class="period-btn px-3.5 py-1.5 rounded-lg text-muted hover:text-ink transition">Q3</button>
-                    </div>
-                </div>
-
-                <!-- 4 KPI CARDS -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="kpi-card rounded-2xl p-5 border-t-2 border-t-indigoBrand">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold text-muted">Total Sales</span>
-                            <span class="w-8 h-8 rounded-xl bg-pBlueSoft text-indigoBrand border border-pBlue flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
-                        </div>
-                        <p id="kpiSales" class="text-3xl font-extrabold tracking-tight tabular text-ink">$3.6M</p>
-                        <div class="flex items-center gap-2 mt-2.5 text-[11px]">
-                            <span class="font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-1.5 py-0.5 rounded-md">+14.2%</span>
-                            <span class="text-muted">vs prior period</span>
-                        </div>
-                    </div>
-
-                    <div class="kpi-card rounded-2xl p-5 border-t-2 border-t-violetBrand">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold text-muted">Open Pipeline</span>
-                            <span class="w-8 h-8 rounded-xl bg-pPurpleSoft text-violetBrand border border-[#DDD4FF] flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
-                        </div>
-                        <p id="kpiPipeline" class="text-3xl font-extrabold tracking-tight tabular text-ink">$1.2M</p>
-                        <div class="flex items-center gap-2 mt-2.5 text-[11px]">
-                            <span id="kpiOppCount" class="font-semibold text-violetBrand bg-pPurpleSoft border border-[#DDD4FF] px-1.5 py-0.5 rounded-md">5 deals</span>
-                            <span class="text-muted">live tracked below</span>
-                        </div>
-                    </div>
-
-                    <div class="kpi-card rounded-2xl p-5 border-t-2 border-t-blue-400">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold text-muted">Weighted Forecast</span>
-                            <span class="w-8 h-8 rounded-xl bg-pBlueSoft text-blue-600 border border-pBlue flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
-                        </div>
-                        <p id="kpiExpected" class="text-3xl font-extrabold tracking-tight tabular text-ink">$824K</p>
-                        <div class="flex items-center gap-2 mt-2.5 text-[11px]">
-                            <span class="font-semibold text-blue-700 bg-pBlueSoft border border-pBlue px-1.5 py-0.5 rounded-md">Avg 64%</span>
-                            <span class="text-muted">win probability</span>
-                        </div>
-                    </div>
-
-                    <div class="kpi-card rounded-2xl p-5 border-t-2 border-t-[#B9A4FF]">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold text-muted">Avg. Deal Size</span>
-                            <span class="w-8 h-8 rounded-xl bg-pPurpleSoft text-indigoBrand border border-[#DDD4FF] flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
-                        </div>
-                        <p id="kpiAvg" class="text-3xl font-extrabold tracking-tight tabular text-ink">$242K</p>
-                        <div class="flex items-center gap-2 mt-2.5 text-[11px]">
-                            <span class="font-semibold text-ink bg-canvas border border-line px-1.5 py-0.5 rounded-md">28 days</span>
-                            <span class="text-muted">median close cycle</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MIDDLE ROW: Revenue Chart (8) + Clickable Stage Funnel (4) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div class="lg:col-span-8 card rounded-2xl p-5 sm:p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                            <div>
-                                <h2 class="text-base font-bold text-ink">Revenue vs. Target Trajectory</h2>
-                                <p class="text-xs text-muted">Closed revenue trend overlaid against targets</p>
-                            </div>
-                            <div class="flex items-center gap-4 text-[11px] font-semibold text-muted bg-canvas border border-line px-3 py-1.5 rounded-lg">
-                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigoBrand"></span>Closed</span>
-                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B9A4FF]"></span>Target</span>
-                            </div>
-                        </div>
-                        <div class="relative h-64 w-full">
-                            <canvas id="revenueChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-4 card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <!-- Header + Period Switcher -->
+                    <div class="frame-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
                         <div>
+                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-indigoBrand mb-1">Admin Command</p>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
+                                Sales Team Dashboard
+                            </h1>
+                            <p class="text-xs text-muted mt-1">
+                                Press <kbd class="font-mono text-[10px] bg-canvas border border-line px-1 rounded">⌘K</kbd> to jump, create deals, or export CSV.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-1 bg-canvas border border-line p-1 rounded-xl font-mono text-[11px] font-bold">
+                            <button onclick="switchPeriod('FY', this)" class="period-btn px-3.5 py-1.5 rounded-lg bg-ink text-white transition">FY 2026</button>
+                            <button onclick="switchPeriod('Q4', this)" class="period-btn px-3.5 py-1.5 rounded-lg text-muted hover:text-ink transition">Q4</button>
+                            <button onclick="switchPeriod('Q3', this)" class="period-btn px-3.5 py-1.5 rounded-lg text-muted hover:text-ink transition">Q3</button>
+                        </div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-indigoBrand">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Total Sales</span>
+                                <span class="w-8 h-8 rounded-lg bg-pBlueSoft border border-pBlue text-indigoBrand flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+                            </div>
+                            <p id="kpiSales" class="text-3xl font-extrabold tracking-tight tabular text-ink">$3.6M</p>
+                            <p class="font-mono text-[10px] text-emerald-700 font-bold mt-2">+14.2% vs prior period</p>
+                        </div>
+
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-violetBrand">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Open Pipeline</span>
+                                <span class="w-8 h-8 rounded-lg bg-pPurpleSoft border border-[#DDD4FF] text-violetBrand flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+                            </div>
+                            <p id="kpiPipeline" class="text-3xl font-extrabold tracking-tight tabular text-ink">$1.2M</p>
+                            <p id="kpiOppCount" class="font-mono text-[10px] text-violetBrand font-bold mt-2">5 deals live</p>
+                        </div>
+
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-blue-400">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Weighted Forecast</span>
+                                <span class="w-8 h-8 rounded-lg bg-pBlueSoft border border-pBlue text-blue-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
+                            </div>
+                            <p id="kpiExpected" class="text-3xl font-extrabold tracking-tight tabular text-ink">$824K</p>
+                            <p class="font-mono text-[10px] text-muted mt-2">Based on stage probability</p>
+                        </div>
+
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-[#B9A4FF]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Avg. Deal Size</span>
+                                <span class="w-8 h-8 rounded-lg bg-pPurpleSoft border border-[#DDD4FF] text-indigoBrand flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+                            </div>
+                            <p id="kpiAvg" class="text-3xl font-extrabold tracking-tight tabular text-ink">$242K</p>
+                            <p class="font-mono text-[10px] text-muted mt-2">28d median close cycle</p>
+                        </div>
+                    </div>
+
+                    <!-- Chart + Stage Funnel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-8 soft-card rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h2 class="text-base font-extrabold text-ink">Revenue vs. Target</h2>
+                                    <p class="text-xs text-muted">Closed revenue trend overlaid against targets</p>
+                                </div>
+                                <div class="flex items-center gap-3 font-mono text-[10px] font-bold text-muted bg-canvas border border-line px-3 py-1.5 rounded-lg">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigoBrand"></span>Closed</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B9A4FF]"></span>Target</span>
+                                </div>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-4 soft-card rounded-2xl p-5 sm:p-6">
                             <div class="flex items-center justify-between mb-4">
                                 <div>
-                                    <h2 class="text-base font-bold text-ink">Pipeline by Stage</h2>
+                                    <h2 class="text-base font-extrabold text-ink">Pipeline by Stage</h2>
                                     <p class="text-xs text-muted">Click a stage to filter deals</p>
                                 </div>
-                                <button id="clearStageBtn" onclick="setStageFilter(null)" class="hidden text-[11px] font-semibold text-indigoBrand bg-pBlueSoft border border-pBlue px-2 py-0.5 rounded-md hover:bg-pBlue transition">Clear</button>
+                                <button id="clearStageBtn" onclick="setStageFilter(null)" class="hidden font-mono text-[10px] font-bold text-indigoBrand bg-pBlueSoft border border-pBlue px-2 py-0.5 rounded">Clear</button>
                             </div>
                             <div id="stageFunnel" class="space-y-2.5"></div>
                         </div>
                     </div>
-                </div>
 
-                <!-- BOTTOM ROW: Deals Table (8) + Region Donut (4) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div class="lg:col-span-8 card rounded-2xl overflow-hidden">
-                        <div class="px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h2 class="text-base font-bold text-ink">Active Opportunities</h2>
-                                <p class="text-xs text-muted">Click any row to inspect or advance its stage</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <div class="relative">
-                                    <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                                    <input id="searchBox" oninput="renderDeals()" type="text" placeholder="Filter table..."
-                                        class="w-40 sm:w-44 h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs focus:outline-none focus:bg-white focus:border-indigoBrand transition">
+                    <!-- Deals Table + Region Donut -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-8 soft-card rounded-2xl overflow-hidden">
+                            <div class="px-5 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-base font-extrabold text-ink">Active Opportunities</h2>
+                                    <p class="text-xs text-muted">Click any row to inspect or advance its stage</p>
                                 </div>
-                                <button onclick="sortByAmount()" class="h-8 px-2.5 rounded-lg bg-white border border-line hover:border-indigoBrand/40 text-[11px] font-semibold text-muted hover:text-ink flex items-center gap-1 transition">
-                                    <i data-lucide="arrow-up-down" class="w-3 h-3"></i>
-                                    Amount
-                                </button>
+                                <div class="flex items-center gap-2">
+                                    <input id="searchBox" oninput="renderDeals()" type="text" placeholder="Filter table..."
+                                        class="w-40 h-8 px-3 rounded-lg bg-canvas border border-line text-xs focus:outline-none focus:bg-white focus:border-ink transition">
+                                    <button onclick="sortByAmount()" class="h-8 px-2.5 rounded-lg bg-white border border-line hover:border-ink font-mono text-[10px] font-bold text-muted hover:text-ink flex items-center gap-1 transition">
+                                        <i data-lucide="arrow-up-down" class="w-3 h-3"></i>
+                                        Amount
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-canvas text-muted border-b border-line font-mono text-[10px] uppercase tracking-wider">
+                                        <tr>
+                                            <th class="px-5 py-3 font-semibold">Account</th>
+                                            <th class="px-4 py-3 font-semibold">Stage</th>
+                                            <th class="px-4 py-3 font-semibold">Source</th>
+                                            <th class="px-4 py-3 font-semibold">Owner</th>
+                                            <th class="px-5 py-3 font-semibold text-right">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dealsBody" class="divide-y divide-line"></tbody>
+                                </table>
                             </div>
                         </div>
+
+                        <div class="lg:col-span-4 soft-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-base font-extrabold text-ink">Sales by Region</h2>
+                                <p class="text-xs text-muted">Combined closed & open pipeline</p>
+                            </div>
+                            <div class="relative h-56 w-full flex items-center justify-center my-2">
+                                <canvas id="regionChart"></canvas>
+                                <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-7">
+                                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Total</span>
+                                    <span class="text-2xl font-extrabold tabular text-ink">$5.8M</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. LEAVE APPROVALS (Connects to Employee Portal!) -->
+                <section id="section-approvals" class="page-section space-y-5">
+                    <div>
+                        <h1 class="text-2xl font-extrabold tracking-tight text-ink">Leave Approvals</h1>
+                        <p class="text-xs text-muted mt-0.5">Review and action employee time-off requests.</p>
+                    </div>
+                    <div id="approvalsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </section>
+
+                <!-- 3. TEAM & ACCESS MANAGEMENT -->
+                <section id="section-staff" class="page-section space-y-5">
+                    <div>
+                        <h1 class="text-2xl font-extrabold tracking-tight text-ink">Team & Access</h1>
+                        <p class="text-xs text-muted mt-0.5">Toggle member roles or suspend access instantly.</p>
+                    </div>
+                    <div class="soft-card rounded-2xl overflow-hidden">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left text-xs">
                                 <thead class="bg-canvas text-muted border-b border-line font-mono text-[10px] uppercase tracking-wider">
                                     <tr>
-                                        <th class="px-6 py-3 font-semibold">Account</th>
-                                        <th class="px-4 py-3 font-semibold">Stage</th>
-                                        <th class="px-4 py-3 font-semibold">Source</th>
-                                        <th class="px-4 py-3 font-semibold">Owner</th>
-                                        <th class="px-6 py-3 font-semibold text-right">Amount</th>
+                                        <th class="px-5 py-3 font-semibold">Employee</th>
+                                        <th class="px-4 py-3 font-semibold">Role</th>
+                                        <th class="px-4 py-3 font-semibold">Status</th>
+                                        <th class="px-5 py-3 font-semibold text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody id="dealsBody" class="divide-y divide-line/70"></tbody>
+                                <tbody id="staffBody" class="divide-y divide-line"></tbody>
                             </table>
                         </div>
                     </div>
+                </section>
 
-                    <div class="lg:col-span-4 card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-                        <div>
-                            <h2 class="text-base font-bold text-ink">Sales by Region</h2>
-                            <p class="text-xs text-muted">Combined closed & open pipeline</p>
-                        </div>
-                        <div class="relative h-56 w-full flex items-center justify-center my-2">
-                            <canvas id="regionChart"></canvas>
-                            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-7">
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Total</span>
-                                <span class="text-2xl font-extrabold tabular text-ink">$5.8M</span>
+                <!-- 4. COMPANY NOTICES PUBLISHER -->
+                <section id="section-notices" class="page-section space-y-5">
+                    <div>
+                        <h1 class="text-2xl font-extrabold tracking-tight text-ink">Company Notices</h1>
+                        <p class="text-xs text-muted mt-0.5">Publish announcements for the Employee Portal.</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <form onsubmit="publishNotice(event)" class="lg:col-span-5 frame-card rounded-2xl p-6 space-y-3.5 text-xs">
+                            <h2 class="text-sm font-extrabold text-ink">Post Announcement</h2>
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Title</label>
+                                <input id="noticeTitle" type="text" required placeholder="e.g. Q1 Kickoff Meeting" class="w-full h-10 px-3 rounded-xl bg-canvas border border-line focus:outline-none focus:border-ink">
                             </div>
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Message</label>
+                                <textarea id="noticeBody" rows="3" required placeholder="Share key details, dates, or reminders..." class="w-full p-3 rounded-xl bg-canvas border border-line focus:outline-none focus:border-ink resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="tactile-btn w-full h-10 rounded-xl font-bold">Publish Notice</button>
+                        </form>
+                        <div class="lg:col-span-7 soft-card rounded-2xl p-6">
+                            <h2 class="text-sm font-extrabold text-ink mb-4">Published Notices</h2>
+                            <div id="noticesList" class="space-y-3 text-xs"></div>
                         </div>
                     </div>
-                </div>
+                </section>
+
             </main>
         </div>
     </div>
 
-    <!-- DEAL BRIEF SLIDE-OVER DRAWER -->
-    <aside id="dealDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white border-l border-line shadow-2xl translate-x-full z-50 flex flex-col justify-between p-6">
+    <!-- DEAL BRIEF DRAWER -->
+    <aside id="dealDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white border-l border-ink shadow-2xl translate-x-full z-50 flex flex-col justify-between p-6">
         <div>
             <div class="flex items-center justify-between pb-4 border-b border-line">
                 <div>
-                    <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">Deal Brief</p>
+                    <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Deal Brief</p>
                     <h3 id="drawerAccount" class="text-lg font-extrabold text-ink">Account</h3>
                 </div>
-                <button onclick="closeDrawer()" class="w-8 h-8 rounded-lg hover:bg-canvas text-muted hover:text-ink flex items-center justify-center">
+                <button onclick="closeDrawer()" class="w-8 h-8 rounded-lg border border-line hover:border-ink text-muted hover:text-ink flex items-center justify-center">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <div class="mt-5 space-y-4">
                 <div class="p-4 rounded-xl bg-pBlueSoft border border-pBlue flex items-center justify-between">
-                    <span class="text-xs font-semibold text-indigoBrand">Deal Value</span>
+                    <span class="font-mono text-[11px] font-bold uppercase text-indigoBrand">Value</span>
                     <span id="drawerAmount" class="text-2xl font-extrabold tabular text-ink">$0</span>
                 </div>
 
                 <div>
-                    <div class="flex justify-between text-xs mb-1.5">
-                        <span class="text-muted font-medium">Win Probability</span>
+                    <div class="flex justify-between font-mono text-[11px] mb-1.5">
+                        <span class="text-muted">Win Probability</span>
                         <span id="drawerProb" class="font-bold text-indigoBrand tabular">0%</span>
                     </div>
-                    <div class="w-full h-2 bg-canvas rounded-full overflow-hidden">
-                        <div id="drawerProbBar" class="h-full bg-indigoBrand rounded-full transition-all duration-300" style="width:0%"></div>
+                    <div class="w-full h-2 bg-canvas border border-line rounded-full overflow-hidden">
+                        <div id="drawerProbBar" class="h-full bg-indigoBrand transition-all duration-300" style="width:0%"></div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 text-xs">
                     <div class="p-3 rounded-xl bg-canvas border border-line">
-                        <p class="text-muted mb-0.5">Stage</p>
+                        <p class="font-mono text-[10px] text-muted mb-0.5">Stage</p>
                         <p id="drawerStage" class="font-bold text-ink">—</p>
                     </div>
                     <div class="p-3 rounded-xl bg-canvas border border-line">
-                        <p class="text-muted mb-0.5">Owner</p>
+                        <p class="font-mono text-[10px] text-muted mb-0.5">Owner</p>
                         <p id="drawerOwner" class="font-bold text-ink">—</p>
                     </div>
                     <div class="p-3 rounded-xl bg-canvas border border-line col-span-2">
-                        <p class="text-muted mb-0.5">Lead Source</p>
+                        <p class="font-mono text-[10px] text-muted mb-0.5">Lead Source</p>
                         <p id="drawerSource" class="font-bold text-ink">—</p>
                     </div>
                 </div>
@@ -478,11 +533,11 @@
         </div>
 
         <div class="space-y-2">
-            <button onclick="advanceDealStage()" class="w-full h-10 rounded-xl bg-indigoBrand hover:bg-ink text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <button onclick="advanceDealStage()" class="tactile-btn w-full h-10 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
                 <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
                 Advance Stage
             </button>
-            <button onclick="closeDrawer()" class="w-full h-9 rounded-xl border border-line text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
+            <button onclick="closeDrawer()" class="w-full h-9 rounded-xl border border-line hover:border-ink text-xs font-semibold text-muted hover:text-ink transition">
                 Close
             </button>
         </div>
@@ -490,24 +545,24 @@
 
     <!-- NEW DEAL MODAL -->
     <div id="newDealModal" class="fixed inset-0 bg-ink/35 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-        <div class="bg-white border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl">
+        <div class="frame-card rounded-2xl w-full max-w-md p-6">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-base font-extrabold text-ink">Create New Deal</h3>
-                <button onclick="closeNewDealModal()" class="text-muted hover:text-ink p-1 rounded"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button onclick="closeNewDealModal()" class="text-muted hover:text-ink p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <form onsubmit="submitNewDeal(event)" class="space-y-3.5 text-xs">
                 <div>
-                    <label class="block font-semibold text-ink mb-1">Account Name</label>
-                    <input id="ndAccount" type="text" required placeholder="e.g. Horizon Cloud Inc." class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:bg-white focus:border-indigoBrand">
+                    <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Account Name</label>
+                    <input id="ndAccount" type="text" required placeholder="e.g. Horizon Cloud Inc." class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:border-ink">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold text-ink mb-1">Amount ($)</label>
-                        <input id="ndAmount" type="number" min="1000" step="1000" required placeholder="150000" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:bg-white focus:border-indigoBrand">
+                        <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Amount ($)</label>
+                        <input id="ndAmount" type="number" min="1000" step="1000" required placeholder="150000" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:border-ink">
                     </div>
                     <div>
-                        <label class="block font-semibold text-ink mb-1">Stage</label>
-                        <select id="ndStage" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:bg-white focus:border-indigoBrand">
+                        <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Stage</label>
+                        <select id="ndStage" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:border-ink">
                             <option>Prospecting</option>
                             <option>Qualification</option>
                             <option>Value Prop</option>
@@ -518,17 +573,17 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold text-ink mb-1">Lead Source</label>
-                        <input id="ndSource" type="text" required placeholder="Partner Referral" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:bg-white focus:border-indigoBrand">
+                        <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Lead Source</label>
+                        <input id="ndSource" type="text" required placeholder="Partner Referral" class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:border-ink">
                     </div>
                     <div>
-                        <label class="block font-semibold text-ink mb-1">Owner</label>
-                        <input id="ndOwner" type="text" required placeholder="Alex M." class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:bg-white focus:border-indigoBrand">
+                        <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Owner</label>
+                        <input id="ndOwner" type="text" required placeholder="Alex M." class="w-full h-9 px-3 rounded-lg bg-canvas border border-line focus:outline-none focus:border-ink">
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeNewDealModal()" class="h-9 px-3.5 rounded-lg border border-line font-semibold text-muted hover:text-ink">Cancel</button>
-                    <button type="submit" class="h-9 px-4 rounded-lg bg-indigoBrand hover:bg-ink text-white font-semibold">Add Deal</button>
+                    <button type="submit" class="tactile-btn h-9 px-4 rounded-lg font-bold">Add Deal</button>
                 </div>
             </form>
         </div>
@@ -536,23 +591,23 @@
 
     <!-- COMMAND PALETTE (⌘K) -->
     <div id="cmdModal" onclick="if(event.target===this) closeCmd()" class="fixed inset-0 bg-ink/35 backdrop-blur-[2px] hidden items-start justify-center pt-24 p-4 z-50">
-        <div class="bg-white border border-line rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+        <div class="frame-card rounded-2xl w-full max-w-md overflow-hidden">
             <div class="px-4 py-3 border-b border-line flex items-center gap-2.5">
                 <i data-lucide="command" class="w-4 h-4 text-muted"></i>
-                <input id="cmdInput" oninput="filterCmds()" type="text" placeholder="Type a command or action..." class="flex-1 text-sm focus:outline-none">
+                <input id="cmdInput" oninput="filterCmds()" type="text" placeholder="Type a command..." class="flex-1 text-sm focus:outline-none">
                 <kbd class="font-mono text-[10px] text-muted bg-canvas border border-line px-1.5 py-0.5 rounded">ESC</kbd>
             </div>
             <div id="cmdList" class="p-2 text-xs space-y-0.5">
-                <button onclick="closeCmd(); openNewDealModal()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-medium text-ink"><span>Create new deal</span><span class="text-muted font-mono text-[10px]">Action</span></button>
-                <button onclick="closeCmd(); exportCSV()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-medium text-ink"><span>Export active deals to CSV</span><span class="text-muted font-mono text-[10px]">Download</span></button>
-                <button onclick="closeCmd(); handleSidebarToggle()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-medium text-ink"><span>Toggle sidebar</span><span class="text-muted font-mono text-[10px]">Menu</span></button>
-                <button onclick="closeCmd(); refreshDashboard()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-medium text-ink"><span>Refresh dashboard data</span><span class="text-muted font-mono text-[10px]">Sync</span></button>
+                <button onclick="closeCmd(); openNewDealModal()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Create new deal</span><span class="text-muted font-mono text-[10px]">Deal</span></button>
+                <button onclick="closeCmd(); exportCSV()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Export active deals to CSV</span><span class="text-muted font-mono text-[10px]">CSV</span></button>
+                <button onclick="closeCmd(); switchPage('approvals', document.querySelectorAll('.nav-item')[1], 'Approvals')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Open leave approvals</span><span class="text-muted font-mono text-[10px]">HR</span></button>
+                <button onclick="closeCmd(); switchPage('staff', document.querySelectorAll('.nav-item')[2], 'Team & Access')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Manage team & access</span><span class="text-muted font-mono text-[10px]">Team</span></button>
             </div>
         </div>
     </div>
 
     <!-- TOAST -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    <div id="toast" class="fixed bottom-5 right-5 bg-ink text-white font-mono text-[11px] px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
         Done
     </div>
 
@@ -570,30 +625,123 @@
             { id: 5, account: 'Northstar Systems', initials: 'NS', amount: 185000, stage: 'Prospecting', source: 'Partner Referral', owner: 'Chris T.', prob: 25 }
         ];
 
+        // ----- Leave Approvals -----
+        let approvals = [
+            { id: 101, employee: 'Alex M.', type: 'Vacation Leave (PTO)', dates: '2026-12-26 → 2026-12-27', status: 'Pending' },
+            { id: 102, employee: 'Sam R.', type: 'Sick Leave', dates: '2026-12-21', status: 'Pending' }
+        ];
+
+        function renderApprovals() {
+            const pendingCount = approvals.filter(a => a.status === 'Pending').length;
+            document.getElementById('sidebarPendingBadge').textContent = pendingCount;
+            document.getElementById('tickerPending').textContent = `${pendingCount} pending approval${pendingCount === 1 ? '' : 's'}`;
+
+            document.getElementById('approvalsList').innerHTML = approvals.map(a => {
+                const badgeCls = a.status === 'Approved'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : a.status === 'Declined'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : 'bg-pPurpleSoft text-violetBrand border-[#DDD4FF]';
+                return `
+                    <div class="soft-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-extrabold text-ink">${a.employee}</p>
+                                <p class="text-xs text-muted mt-0.5">${a.type}</p>
+                                <p class="font-mono text-[10px] text-indigoBrand font-bold mt-1.5">${a.dates}</p>
+                            </div>
+                            <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded border ${badgeCls}">${a.status}</span>
+                        </div>
+                        ${a.status === 'Pending' ? `
+                            <div class="flex gap-2">
+                                <button onclick="setApproval(${a.id}, 'Approved')" class="tactile-btn flex-1 h-9 rounded-lg text-xs font-bold">Approve</button>
+                                <button onclick="setApproval(${a.id}, 'Declined')" class="flex-1 h-9 rounded-lg border border-line hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 text-xs font-semibold text-muted transition">Decline</button>
+                            </div>` : ''}
+                    </div>`;
+            }).join('');
+        }
+
+        function setApproval(id, status) {
+            const item = approvals.find(a => a.id === id);
+            if (!item) return;
+            item.status = status;
+            renderApprovals();
+            showToast(`${item.employee} request ${status.toLowerCase()}`);
+        }
+
+        // ----- Staff Directory & Access -----
+        let staff = [
+            { id: 1, name: 'Alex M.', email: 'user@placeholder.ph', role: 'User', active: true },
+            { id: 2, name: 'Jamie D.', email: 'admin@placeholder.ph', role: 'Admin', active: true },
+            { id: 3, name: 'Sam R.', email: 'sam.r@placeholder.ph', role: 'User', active: true },
+            { id: 4, name: 'Maya K.', email: 'maya.k@placeholder.ph', role: 'Admin', active: true }
+        ];
+
+        function renderStaff() {
+            document.getElementById('staffBody').innerHTML = staff.map(s => `
+                <tr class="hover:bg-canvas/70 transition">
+                    <td class="px-5 py-3.5">
+                        <p class="font-bold text-ink">${s.name}</p>
+                        <p class="font-mono text-[10px] text-muted">${s.email}</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${s.role === 'Admin' ? 'bg-pPurpleSoft text-violetBrand border-[#DDD4FF]' : 'bg-pBlueSoft text-indigoBrand border-pBlue'}">${s.role}</span>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${s.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">${s.active ? 'Active' : 'Suspended'}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right space-x-1.5">
+                        <button onclick="toggleRole(${s.id})" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-line hover:border-ink text-ink transition">Switch Role</button>
+                        <button onclick="toggleActive(${s.id})" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-line hover:border-rose-300 text-muted hover:text-rose-700 transition">${s.active ? 'Suspend' : 'Restore'}</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function toggleRole(id) {
+            const s = staff.find(x => x.id === id);
+            s.role = s.role === 'Admin' ? 'User' : 'Admin';
+            renderStaff();
+            showToast(`${s.name} is now ${s.role}`);
+        }
+        function toggleActive(id) {
+            const s = staff.find(x => x.id === id);
+            s.active = !s.active;
+            renderStaff();
+            showToast(`${s.name} ${s.active ? 'restored' : 'suspended'}`);
+        }
+
+        // ----- Company Notices -----
+        let notices = [
+            { id: 1, title: 'Holiday Schedule Updated', body: 'Office closed Dec 24–25 and Jan 1. File leaves before Dec 20.', date: 'Dec 18, 2026' },
+            { id: 2, title: 'Submit Timesheets Early', body: 'Dec 25 cutoff for the Dec 30 payroll release.', date: 'Dec 16, 2026' }
+        ];
+
+        function renderNotices() {
+            document.getElementById('noticesList').innerHTML = notices.map(n => `
+                <div class="p-4 rounded-xl bg-canvas border border-line">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-bold text-ink">${escapeHtml(n.title)}</p>
+                        <span class="font-mono text-[10px] text-muted">${n.date}</span>
+                    </div>
+                    <p class="text-xs text-muted">${escapeHtml(n.body)}</p>
+                </div>`).join('');
+        }
+
+        function publishNotice(e) {
+            e.preventDefault();
+            const title = document.getElementById('noticeTitle').value.trim();
+            const body = document.getElementById('noticeBody').value.trim();
+            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            notices.unshift({ id: Date.now(), title, body, date });
+            e.target.reset();
+            renderNotices();
+            showToast('Announcement published');
+        }
+
+        // ----- Deals / Revenue OS -----
         let activeStageFilter = null;
         let sortDesc = true;
         let activeDealId = null;
-
-        // Sidebar Controls (Matches user-dashboard.html)
-        function handleSidebarToggle() {
-            if (window.innerWidth < 1024) {
-                toggleMobileSidebar();
-            } else {
-                toggleDesktopSidebar();
-            }
-        }
-
-        function toggleDesktopSidebar() {
-            document.getElementById('sidebar').classList.toggle('collapsed');
-        }
-
-        function toggleMobileSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('mobileBackdrop');
-            const isClosed = sidebar.classList.contains('-translate-x-full');
-            sidebar.classList.toggle('-translate-x-full', !isClosed);
-            backdrop.classList.toggle('hidden', !isClosed);
-        }
 
         function fmtK(num) {
             if (num >= 1000000) return '$' + (num / 1000000).toFixed(1) + 'M';
@@ -607,20 +755,18 @@
         }
 
         function renderFunnel() {
-            const container = document.getElementById('stageFunnel');
             const widths = ['w-full', 'w-[92%]', 'w-[84%]', 'w-[76%]', 'w-[68%]'];
             const colors = ['bg-ink', 'bg-indigoBrand', 'bg-violetBrand', 'bg-blue-400', 'bg-[#C4B5FD]'];
-            container.innerHTML = STAGES.map((stage, i) => {
+            document.getElementById('stageFunnel').innerHTML = STAGES.map((stage, i) => {
                 const subset = deals.filter(d => d.stage === stage);
                 const sum = subset.reduce((a, b) => a + b.amount, 0);
-                const isActive = activeStageFilter === stage;
                 return `
-                    <div onclick="setStageFilter('${stage}')" class="funnel-bar ${widths[i]} ${isActive ? 'active-stage' : ''} cursor-pointer bg-white border border-line rounded-xl p-2.5 flex items-center justify-between">
+                    <div onclick="setStageFilter('${stage}')" class="funnel-bar ${widths[i]} ${activeStageFilter === stage ? 'active-stage' : ''} cursor-pointer bg-white border border-line rounded-xl p-2.5 flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
                             <span class="w-1.5 h-6 rounded-full ${colors[i]}"></span>
                             <div>
-                                <p class="text-xs font-semibold text-ink leading-none">${stage}</p>
-                                <p class="text-[10px] text-muted mt-0.5">${subset.length} deal${subset.length === 1 ? '' : 's'}</p>
+                                <p class="text-xs font-bold text-ink leading-none">${stage}</p>
+                                <p class="font-mono text-[10px] text-muted mt-0.5">${subset.length} deal${subset.length === 1 ? '' : 's'}</p>
                             </div>
                         </div>
                         <span class="font-mono text-xs font-bold tabular text-ink">${fmtK(sum)}</span>
@@ -636,41 +782,35 @@
                 .filter(d => `${d.account} ${d.stage} ${d.source} ${d.owner}`.toLowerCase().includes(q))
                 .sort((a, b) => sortDesc ? b.amount - a.amount : a.amount - b.amount);
 
-            const tbody = document.getElementById('dealsBody');
-            tbody.innerHTML = list.length ? list.map(d => `
+            document.getElementById('dealsBody').innerHTML = list.length ? list.map(d => `
                 <tr onclick="openDrawer(${d.id})" class="cursor-pointer hover:bg-pBlueSoft/45 transition">
-                    <td class="px-6 py-3.5 font-semibold text-ink flex items-center gap-2.5">
-                        <span class="w-7 h-7 rounded-lg bg-pBlueSoft border border-pBlue text-indigoBrand font-bold text-[10px] flex items-center justify-center shrink-0">${d.initials}</span>
+                    <td class="px-5 py-3.5 font-bold text-ink flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-pBlueSoft border border-pBlue text-indigoBrand font-mono font-bold text-[10px] flex items-center justify-center shrink-0">${d.initials}</span>
                         ${d.account}
                     </td>
-                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-md ${stageBadge(d.stage)} font-semibold">${d.stage}</span></td>
+                    <td class="px-4 py-3.5"><span class="font-mono text-[10px] px-2 py-0.5 rounded ${stageBadge(d.stage)} font-bold">${d.stage}</span></td>
                     <td class="px-4 py-3.5 text-muted">${d.source}</td>
                     <td class="px-4 py-3.5 text-muted">${d.owner}</td>
-                    <td class="px-6 py-3.5 text-right font-mono font-bold tabular text-ink">$${d.amount.toLocaleString()}</td>
-                </tr>`).join('') : `<tr><td colspan="5" class="px-6 py-8 text-center text-muted text-xs">No matching deals found.</td></tr>`;
+                    <td class="px-5 py-3.5 text-right font-mono font-bold tabular text-ink">$${d.amount.toLocaleString()}</td>
+                </tr>`).join('') : `<tr><td colspan="5" class="px-5 py-8 text-center font-mono text-xs text-muted">No matching deals.</td></tr>`;
 
             const totalPipe = deals.reduce((a, b) => a + b.amount, 0);
             const weighted = deals.reduce((a, b) => a + (b.amount * b.prob / 100), 0);
             const avg = deals.length ? totalPipe / deals.length : 0;
 
             document.getElementById('kpiPipeline').textContent = fmtK(totalPipe);
-            document.getElementById('kpiOppCount').textContent = `${deals.length} deals`;
+            document.getElementById('kpiOppCount').textContent = `${deals.length} deals live`;
             document.getElementById('sidebarDealCount').textContent = deals.length;
             document.getElementById('kpiExpected').textContent = fmtK(weighted);
             document.getElementById('kpiAvg').textContent = fmtK(avg);
         }
 
         function setStageFilter(stage) {
-            activeStageFilter = (activeStageFilter === stage) ? null : stage;
+            activeStageFilter = activeStageFilter === stage ? null : stage;
             renderFunnel();
             renderDeals();
-            if (activeStageFilter) showToast(`Filtered: ${activeStageFilter}`);
         }
-
-        function sortByAmount() {
-            sortDesc = !sortDesc;
-            renderDeals();
-        }
+        function sortByAmount() { sortDesc = !sortDesc; renderDeals(); }
 
         function openDrawer(id) {
             const d = deals.find(x => x.id === id);
@@ -690,7 +830,6 @@
             document.getElementById('drawerBackdrop').classList.add('opacity-0', 'pointer-events-none');
             document.getElementById('dealDrawer').classList.add('translate-x-full');
         }
-
         function advanceDealStage() {
             const d = deals.find(x => x.id === activeDealId);
             if (!d) return;
@@ -698,13 +837,9 @@
             if (idx < STAGES.length - 1) {
                 d.stage = STAGES[idx + 1];
                 d.prob = STAGE_PROB[d.stage];
-                renderFunnel();
-                renderDeals();
-                openDrawer(d.id);
-                showToast(`${d.account} moved to ${d.stage}`);
-            } else {
-                showToast(`${d.account} is already in final stage`);
-            }
+                renderFunnel(); renderDeals(); openDrawer(d.id);
+                showToast(`${d.account} → ${d.stage}`);
+            } else showToast('Already in final stage');
         }
 
         function openNewDealModal() {
@@ -725,17 +860,14 @@
             const initials = account.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
             deals.unshift({ id: Date.now(), account, initials, amount, stage, source, owner, prob: STAGE_PROB[stage] });
             e.target.reset();
-            closeNewDealModal();
-            renderFunnel();
-            renderDeals();
-            showToast(`Added ${account} ($${amount.toLocaleString()})`);
+            closeNewDealModal(); renderFunnel(); renderDeals();
+            showToast(`Added ${account}`);
         }
 
         function openCmd() {
             const m = document.getElementById('cmdModal');
             m.classList.remove('hidden'); m.classList.add('flex');
-            document.getElementById('cmdInput').value = '';
-            filterCmds();
+            document.getElementById('cmdInput').value = ''; filterCmds();
             setTimeout(() => document.getElementById('cmdInput').focus(), 50);
         }
         function closeCmd() {
@@ -749,20 +881,6 @@
             });
         }
 
-        document.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                openCmd();
-            }
-            if (e.key === 'Escape') {
-                closeDrawer(); closeNewDealModal(); closeCmd();
-                if (window.innerWidth < 1024) {
-                    document.getElementById('sidebar').classList.add('-translate-x-full');
-                    document.getElementById('mobileBackdrop').classList.add('hidden');
-                }
-            }
-        });
-
         function exportCSV() {
             const rows = [['Account', 'Stage', 'Source', 'Owner', 'Amount', 'Probability']];
             deals.forEach(d => rows.push([`"${d.account}"`, d.stage, `"${d.source}"`, `"${d.owner}"`, d.amount, `${d.prob}%`]));
@@ -771,7 +889,7 @@
             a.href = URL.createObjectURL(blob);
             a.download = 'placeholder_deals_2026.csv';
             a.click();
-            showToast('Downloaded placeholder_deals_2026.csv');
+            showToast('Exported CSV');
         }
 
         // Charts
@@ -779,14 +897,13 @@
         Chart.defaults.color = '#64748B';
         Chart.defaults.font.size = 11;
 
-        const revCtx = document.getElementById('revenueChart').getContext('2d');
         const periodData = {
             FY: { sales: '$3.6M', labels: ['Q1', 'Q2', 'Q3', 'Q4'], closed: [1600, 345, 1100, 595], target: [1400, 750, 1200, 900] },
             Q4: { sales: '$595K', labels: ['Oct', 'Nov', 'Dec'], closed: [180, 210, 205], target: [250, 280, 320] },
             Q3: { sales: '$1.1M', labels: ['Jul', 'Aug', 'Sep'], closed: [320, 410, 370], target: [350, 380, 400] }
         };
 
-        const revenueChart = new Chart(revCtx, {
+        const revenueChart = new Chart(document.getElementById('revenueChart').getContext('2d'), {
             type: 'line',
             data: {
                 labels: periodData.FY.labels,
@@ -817,37 +934,57 @@
 
         function switchPeriod(key, btn) {
             document.querySelectorAll('.period-btn').forEach(b => b.className = 'period-btn px-3.5 py-1.5 rounded-lg text-muted hover:text-ink transition');
-            btn.className = 'period-btn px-3.5 py-1.5 rounded-lg bg-indigoBrand text-white transition';
+            btn.className = 'period-btn px-3.5 py-1.5 rounded-lg bg-ink text-white transition';
             const d = periodData[key];
             document.getElementById('kpiSales').textContent = d.sales;
             revenueChart.data.labels = d.labels;
             revenueChart.data.datasets[0].data = d.closed;
             revenueChart.data.datasets[1].data = d.target;
             revenueChart.update();
-            showToast(`Switched view to ${key}`);
         }
 
-        function setNav(btn, label) {
-            document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas border border-transparent transition');
-            btn.className = 'nav-btn w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-pBlueSoft text-indigoBrand border border-pBlue transition';
+        // Sidebar & Nav
+        function handleSidebarToggle() {
+            if (window.innerWidth < 1024) toggleMobileSidebar();
+            else toggleDesktopSidebar();
+        }
+        function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('mobileBackdrop');
+            const closed = sb.classList.contains('-translate-x-full');
+            sb.classList.toggle('-translate-x-full', !closed);
+            bd.classList.toggle('hidden', !closed);
+        }
+
+        function switchPage(pageId, btn, label) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section-' + pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.className = 'nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition';
+            });
+            btn.className = 'nav-item nav-active sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition';
             document.getElementById('pageBreadcrumb').textContent = label;
-            if (window.innerWidth < 1024) {
-                document.getElementById('sidebar').classList.add('-translate-x-full');
-                document.getElementById('mobileBackdrop').classList.add('hidden');
-            }
-            showToast(`Switched to ${label}`);
+            if (window.innerWidth < 1024) toggleMobileSidebar();
         }
 
-        function refreshDashboard() {
-            const icon = document.getElementById('refreshIcon');
-            icon.classList.add('animate-spin');
-            setTimeout(() => {
-                icon.classList.remove('animate-spin');
-                const now = new Date();
-                document.getElementById('syncStamp').textContent =
-                    `Updated ${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} at ${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · Press ⌘K for quick commands`;
-                showToast('Data synced');
-            }, 450);
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+            if (e.key === 'Escape') { closeDrawer(); closeNewDealModal(); closeCmd(); }
+        });
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').textContent =
+                now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+                ' · ' +
+                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
         let toastTimer = null;
@@ -855,12 +992,15 @@
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.remove('opacity-0');
-            if (toastTimer) clearTimeout(toastTimer);
+            clearTimeout(toastTimer);
             toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800);
         }
 
         renderFunnel();
         renderDeals();
+        renderApprovals();
+        renderStaff();
+        renderNotices();
     </script>
 </body>
 </html>
