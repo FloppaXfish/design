@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — PLACEHOLDER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#07225C',
+                        ocean: '#0057FF',
+                        cyanGlow: '#00D2FF',
+                        purplePop: '#6D5CFF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #B9E9FF 0%, #D9E6FF 45%, #CFC6FF 100%);
+            min-height: 100vh;
+            color: #07225C;
+        }
+        .outer-frame {
+            background:
+                radial-gradient(620px circle at 84% 76%, rgba(109, 92, 255, 0.48), transparent 60%),
+                radial-gradient(500px circle at 14% 18%, rgba(0, 210, 255, 0.44), transparent 58%),
+                linear-gradient(125deg, #CBEFFF 0%, #E7F2FF 46%, #BFC8FF 100%);
+            box-shadow: 0 32px 80px -24px rgba(17, 48, 138, 0.34);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+        }
+        .auth-card {
+            box-shadow: 0 24px 60px -18px rgba(14, 48, 138, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+        }
+        .cta-pill {
+            background: linear-gradient(90deg, #0044FF 0%, #0095FF 50%, #00D9FF 100%);
+            box-shadow: 0 12px 26px -8px rgba(0, 102, 255, 0.55);
+            transition: transform 0.15s ease, filter 0.15s ease, background 0.25s ease;
+        }
+        .cta-pill:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+        .cta-pill:active {
+            transform: translateY(0);
+        }
+        .cta-pill.admin-mode {
+            background: linear-gradient(90deg, #4F46E5 0%, #7C5CFF 52%, #B56CFF 100%);
+            box-shadow: 0 12px 26px -8px rgba(109, 92, 255, 0.58);
+        }
+        .tab-btn {
+            background: #F1F5FC;
+            color: #7D90B2;
+            border-bottom: 2.5px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: #FFFFFF;
+            color: #07225C;
+            border-bottom-color: #0066FF;
+        }
+        body.mode-admin .tab-btn.active {
+            border-bottom-color: #6D5CFF;
+        }
+        .field-wrap {
+            background: #F0F5FD;
+            border: 1.5px solid #D4E2F7;
+            transition: all 0.2s ease;
+        }
+        .field-wrap:focus-within {
+            background: #FFFFFF;
+            border-color: #0066FF;
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.14);
+        }
+        body.mode-admin .field-wrap:focus-within {
+            border-color: #6D5CFF;
+            box-shadow: 0 0 0 4px rgba(109, 92, 255, 0.14);
+        }
+        .field-wrap.valid {
+            background: #FFFFFF;
+            border-color: #16A34A;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+        }
+        .field-wrap.invalid {
+            background: #FFFFFF;
+            border-color: #E11D48;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.10);
+        }
+        .role-pill {
+            color: #6B7FA3;
+            transition: all 0.2s ease;
+        }
+        .role-pill.active-user {
+            background: linear-gradient(90deg, #0057FF, #00B8FF);
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px -6px rgba(0, 102, 255, 0.6);
+        }
+        .role-pill.active-admin {
+            background: linear-gradient(90deg, #5B45FF, #9B6CFF);
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px -6px rgba(109, 92, 255, 0.65);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeUp 0.22s ease; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex items-center justify-center p-4 sm:p-8">
+
+    <!-- MAIN ROUNDED FRAME -->
+    <div class="outer-frame w-full max-w-[1140px] rounded-[28px] p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden">
+
+        <!-- ========================================================= -->
+        <!-- LEFT: 2-TAB AUTH CARD (Sign In / Password recovery)       -->
+        <!-- ========================================================= -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-start z-10">
+            <div class="auth-card w-full max-w-[400px] bg-white rounded-[24px] overflow-hidden">
+
+                <!-- 2-Tab Top Bar (Sign Up removed) -->
+                <div class="grid grid-cols-2 text-xs font-semibold border-b border-[#E5EDF8]">
+                    <button type="button" id="tab-signin" onclick="switchTab('signin', this)" class="tab-btn active py-3.5 flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                        Sign In
+                    </button>
+                    <button type="button" id="tab-recover" onclick="switchTab('recover', this)" class="tab-btn py-3.5 flex items-center justify-center gap-2">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                        Password recovery
+                    </button>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-7">
+                    <!-- Mini Brand Row + Mode Badge -->
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div id="miniLogo" class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0047FF] to-[#00D2FF] text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                                P
+                            </div>
+                            <div class="leading-none">
+                                <p class="text-xs font-bold text-navy tracking-tight">PLACEHOLDER</p>
+                                <p class="text-[8px] font-semibold text-[#7084A8] tracking-[0.2em] uppercase mt-0.5">Portal</p>
+                            </div>
+                        </div>
+                        <span id="roleRouteBadge" class="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E8F1FF] text-ocean border border-[#C6DDFF]">
+                            User Mode
+                        </span>
+                    </div>
+
+                    <!-- ==================== SIGN IN PANEL ==================== -->
+                    <div id="panel-signin" class="tab-panel active">
+                        <h2 class="text-xl font-extrabold text-navy text-center mb-3">Sign In</h2>
+
+                        <!-- USER / ADMIN ROLE TOGGLE -->
+                        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#EFF4FC] border border-[#D7E3F7] mb-4 text-[11px] font-semibold">
+                            <button type="button" onclick="setRole('user')" class="role-pill active-user py-1.5 rounded-full flex items-center justify-center gap-1.5" id="si-role-user">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                User Login
+                            </button>
+                            <button type="button" onclick="setRole('admin')" class="role-pill py-1.5 rounded-full flex items-center justify-center gap-1.5" id="si-role-admin">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                Admin Login
+                            </button>
+                        </div>
+
+                        <div class="h-px bg-[#EBF0F7] mb-4"></div>
+
+                        <form onsubmit="handleSignIn(event)" class="space-y-4">
+                            <div>
+                                <label for="si-email" class="block text-[11px] font-semibold text-navy mb-1.5">Login / Email</label>
+                                <div id="si-email-wrap" class="field-wrap valid rounded-full h-10 flex items-center overflow-hidden">
+                                    <span class="field-icon w-10 h-full flex items-center justify-center text-ocean border-r border-[#DCE6F5] shrink-0">
+                                        <i data-lucide="user-round" class="w-4 h-4"></i>
+                                    </span>
+                                    <input id="si-email" type="email" required value="user@placeholder.ph" placeholder="name@placeholder.ph"
+                                        oninput="validateEmailField('si-email', 'si-email-wrap', 'si-email-status')"
+                                        class="w-full h-full bg-transparent px-3 text-xs font-medium text-navy placeholder:text-[#9AA8C0] focus:outline-none">
+                                    <span id="si-email-status" class="pr-3 text-[#16A34A] shrink-0">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="si-pass" class="block text-[11px] font-semibold text-navy">Password</label>
+                                    <button type="button" onclick="switchTab('recover', document.getElementById('tab-recover'))" class="text-[10px] font-semibold text-ocean hover:underline" id="forgotLink">
+                                        Forgot password?
+                                    </button>
+                                </div>
+                                <div class="field-wrap rounded-full h-10 flex items-center overflow-hidden">
+                                    <span class="field-icon w-10 h-full flex items-center justify-center text-ocean border-r border-[#DCE6F5] shrink-0">
+                                        <i data-lucide="lock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input id="si-pass" type="password" required value="user123" placeholder="••••••"
+                                        onkeyup="checkCaps(event)" onkeydown="checkCaps(event)"
+                                        class="w-full h-full bg-transparent px-3 text-xs font-medium text-navy placeholder:text-[#9AA8C0] focus:outline-none">
+                                    <button type="button" onclick="togglePass('si-pass', 'si-eye')" class="w-10 h-full flex items-center justify-center text-navy/70 hover:text-ocean border-l border-[#DCE6F5] shrink-0" aria-label="Toggle password">
+                                        <i id="si-eye" data-lucide="eye-off" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <p id="capsWarning" class="hidden mt-1.5 text-[10px] font-medium text-amber-600 flex items-center gap-1 pl-2">
+                                    <i data-lucide="arrow-up-circle" class="w-3 h-3"></i>
+                                    Caps Lock is on
+                                </p>
+                            </div>
+
+                            <!-- reCAPTCHA Box -->
+                            <div class="border border-[#D5DCE8] bg-[#F8FAFD] rounded-lg px-3 py-2.5 flex items-center justify-between">
+                                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input id="si-captcha" type="checkbox" class="w-5 h-5 rounded-sm border-[#C1C1C1] accent-[#0066FF]">
+                                    <span class="text-xs font-medium text-[#2E2E2E]">I'm not a robot</span>
+                                </label>
+                                <div class="text-center leading-none">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4 text-[#1C3AA9] mx-auto mb-0.5"></i>
+                                    <p class="text-[8px] font-semibold text-[#555]">reCAPTCHA</p>
+                                    <p class="text-[6px] text-[#777]">Privacy - Terms</p>
+                                </div>
+                            </div>
+
+                            <label class="flex items-center gap-2 text-[10px] text-[#4C5E7D] cursor-pointer select-none">
+                                <input id="si-terms" type="checkbox" checked class="w-4 h-4 rounded-full accent-[#16A34A]">
+                                <span>I agree to Placeholder <a href="#" class="text-ocean font-medium underline">Terms of use</a></span>
+                            </label>
+
+                            <button id="si-submit-btn" type="submit" class="cta-pill w-full h-11 rounded-full text-white text-xs font-bold tracking-wide">
+                                Sign In as User
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ==================== PASSWORD RECOVERY PANEL ==================== -->
+                    <div id="panel-recover" class="tab-panel">
+                        <h2 class="text-xl font-extrabold text-navy text-center mb-3">Password recovery</h2>
+
+                        <!-- USER / ADMIN ROLE TOGGLE FOR RECOVERY -->
+                        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#EFF4FC] border border-[#D7E3F7] mb-4 text-[11px] font-semibold">
+                            <button type="button" onclick="setRole('user')" class="role-pill active-user py-1.5 rounded-full flex items-center justify-center gap-1.5" id="rc-role-user">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                User Account
+                            </button>
+                            <button type="button" onclick="setRole('admin')" class="role-pill py-1.5 rounded-full flex items-center justify-center gap-1.5" id="rc-role-admin">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                Admin Account
+                            </button>
+                        </div>
+
+                        <div class="h-px bg-[#EBF0F7] mb-4"></div>
+
+                        <!-- Recovery Form View -->
+                        <form id="recoverForm" onsubmit="handleRecovery(event)" class="space-y-4">
+                            <div>
+                                <label for="rc-email" class="block text-[11px] font-semibold text-navy mb-1.5">Registered Email</label>
+                                <div id="rc-email-wrap" class="field-wrap valid rounded-full h-10 flex items-center overflow-hidden">
+                                    <span class="field-icon w-10 h-full flex items-center justify-center text-ocean border-r border-[#DCE6F5] shrink-0">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                    </span>
+                                    <input id="rc-email" type="email" required value="user@placeholder.ph" placeholder="name@placeholder.ph"
+                                        oninput="validateEmailField('rc-email', 'rc-email-wrap', 'rc-email-status')"
+                                        class="w-full h-full bg-transparent px-3 text-xs font-medium text-navy focus:outline-none">
+                                    <span id="rc-email-status" class="pr-3 text-[#16A34A] shrink-0">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                                <p id="rc-helper" class="text-[10px] text-[#64748B] mt-1.5 pl-2">
+                                    We'll send a password reset link for your <strong class="text-navy">User</strong> account.
+                                </p>
+                            </div>
+
+                            <!-- reCAPTCHA Box -->
+                            <div class="border border-[#D5DCE8] bg-[#F8FAFD] rounded-lg px-3 py-2.5 flex items-center justify-between">
+                                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input id="rc-captcha" type="checkbox" class="w-5 h-5 rounded-sm border-[#C1C1C1] accent-[#0066FF]">
+                                    <span class="text-xs font-medium text-[#2E2E2E]">I'm not a robot</span>
+                                </label>
+                                <div class="text-center leading-none">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4 text-[#1C3AA9] mx-auto mb-0.5"></i>
+                                    <p class="text-[8px] font-semibold text-[#555]">reCAPTCHA</p>
+                                    <p class="text-[6px] text-[#777]">Privacy - Terms</p>
+                                </div>
+                            </div>
+
+                            <label class="flex items-center gap-2 text-[10px] text-[#4C5E7D] cursor-pointer select-none">
+                                <input id="rc-terms" type="checkbox" checked class="w-4 h-4 rounded-full accent-[#16A34A]">
+                                <span>I agree to Placeholder <a href="#" class="text-ocean font-medium underline">Terms of use</a></span>
+                            </label>
+
+                            <button id="rc-submit-btn" type="submit" class="cta-pill w-full h-11 rounded-full text-white text-xs font-bold tracking-wide">
+                                Send User Reset Link
+                            </button>
+                        </form>
+
+                        <!-- Recovery Success State View -->
+                        <div id="recoverSuccess" class="hidden text-center py-4 space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="mail-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-navy">Reset link sent</h3>
+                            <p class="text-xs text-[#5B729E] leading-relaxed">
+                                We sent a recovery link for your <span id="rcSuccessRole" class="font-semibold text-navy">User</span> account to
+                                <br>
+                                <span id="rcSuccessEmail" class="font-semibold text-ocean">user@placeholder.ph</span>
+                            </p>
+                            <div class="pt-2 flex flex-col gap-2">
+                                <button type="button" onclick="resetRecoveryForm(); switchTab('signin', document.getElementById('tab-signin'))" class="cta-pill w-full h-10 rounded-full text-white text-xs font-bold">
+                                    Back to Sign In
+                                </button>
+                                <button type="button" onclick="resetRecoveryForm()" class="text-[11px] font-semibold text-[#5B729E] hover:text-navy transition">
+                                    Try a different email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- RIGHT: BRAND LOGO + WELCOME HEADING + VISUAL PLACEHOLDER  -->
+        <!-- ========================================================= -->
+        <div class="lg:col-span-7 hidden lg:flex flex-col items-center justify-center text-center z-10 px-6">
+            <!-- Brand Logo Mark -->
+            <div id="heroLogo" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0047FF] via-[#0095FF] to-[#00D9FF] p-[3px] shadow-lg shadow-[#0066FF]/25 mb-6 transition-all duration-300">
+                <div class="w-full h-full rounded-[13px] bg-white/95 flex items-center justify-center">
+                    <span id="heroLogoText" class="text-3xl font-extrabold bg-gradient-to-br from-[#0047FF] to-[#00D2FF] bg-clip-text text-transparent">P</span>
+                </div>
+            </div>
+
+            <h1 class="text-2xl xl:text-[32px] font-extrabold text-navy leading-snug max-w-md tracking-tight">
+                Welcome to the Placeholder workspace portal
+            </h1>
+            <p class="text-xs font-medium text-[#466196] mt-2">
+                Switch between <span class="text-ocean font-semibold">User</span> and <span class="text-purplePop font-semibold">Admin</span> access for sign in and password recovery.
+            </p>
+
+            <!-- Clean Isometric Artwork Slot -->
+            <div class="mt-9 w-full max-w-[430px] h-[250px] rounded-3xl border-2 border-dashed border-[#6D90EA]/60 bg-white/45 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E2EEFF] to-[#ECE5FF] text-ocean flex items-center justify-center mb-3 shadow-sm">
+                    <i data-lucide="image" class="w-6 h-6"></i>
+                </div>
+                <p class="text-xs font-bold text-navy">Illustration Slot</p>
+                <p class="text-[11px] text-[#4F6899] mt-1">Drop your isometric SVG/PNG artwork here</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INLINE TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+        Done
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentRole = 'user';
+
+        function setRole(role) {
+            currentRole = role;
+            const isAdmin = role === 'admin';
+            document.body.classList.toggle('mode-admin', isAdmin);
+
+            // Update toggle pills in BOTH Sign In & Password Recovery
+            ['si', 'rc'].forEach(prefix => {
+                const u = document.getElementById(`${prefix}-role-user`);
+                const a = document.getElementById(`${prefix}-role-admin`);
+                if (u && a) {
+                    u.className = `role-pill py-1.5 rounded-full flex items-center justify-center gap-1.5 ${!isAdmin ? 'active-user' : ''}`;
+                    a.className = `role-pill py-1.5 rounded-full flex items-center justify-center gap-1.5 ${isAdmin ? 'active-admin' : ''}`;
+                }
+            });
+
+            // Sync demo credentials for both forms
+            const defaultEmail = isAdmin ? 'admin@placeholder.ph' : 'user@placeholder.ph';
+            document.getElementById('si-email').value = defaultEmail;
+            document.getElementById('si-pass').value = isAdmin ? 'admin123' : 'user123';
+            document.getElementById('rc-email').value = defaultEmail;
+
+            validateEmailField('si-email', 'si-email-wrap', 'si-email-status');
+            validateEmailField('rc-email', 'rc-email-wrap', 'rc-email-status');
+
+            // Update badge, icons, helper text, and CTA buttons
+            const badge = document.getElementById('roleRouteBadge');
+            const siBtn = document.getElementById('si-submit-btn');
+            const rcBtn = document.getElementById('rc-submit-btn');
+            const miniLogo = document.getElementById('miniLogo');
+            const heroLogo = document.getElementById('heroLogo');
+            const heroLogoText = document.getElementById('heroLogoText');
+            const forgotLink = document.getElementById('forgotLink');
+            const rcHelper = document.getElementById('rc-helper');
+
+            document.querySelectorAll('.field-icon').forEach(el => {
+                el.classList.toggle('text-purplePop', isAdmin);
+                el.classList.toggle('text-ocean', !isAdmin);
+            });
+
+            if (isAdmin) {
+                badge.textContent = 'Admin Mode';
+                badge.className = 'text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EFEAFF] text-purplePop border border-[#D4C6FF]';
+                siBtn.textContent = 'Sign In as Admin';
+                rcBtn.textContent = 'Send Admin Reset Link';
+                siBtn.classList.add('admin-mode');
+                rcBtn.classList.add('admin-mode');
+                miniLogo.className = 'w-8 h-8 rounded-xl bg-gradient-to-br from-[#5B45FF] to-[#B56CFF] text-white font-bold text-xs flex items-center justify-center shadow-sm';
+                heroLogo.className = 'w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4F46E5] via-[#7C5CFF] to-[#B56CFF] p-[3px] shadow-lg shadow-[#6D5CFF]/30 mb-6 transition-all duration-300';
+                heroLogoText.className = 'text-3xl font-extrabold bg-gradient-to-br from-[#4F46E5] to-[#B56CFF] bg-clip-text text-transparent';
+                forgotLink.className = 'text-[10px] font-semibold text-purplePop hover:underline';
+                rcHelper.innerHTML = 'We\'ll send a password reset link for your <strong class="text-purplePop">Admin</strong> account.';
+            } else {
+                badge.textContent = 'User Mode';
+                badge.className = 'text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E8F1FF] text-ocean border border-[#C6DDFF]';
+                siBtn.textContent = 'Sign In as User';
+                rcBtn.textContent = 'Send User Reset Link';
+                siBtn.classList.remove('admin-mode');
+                rcBtn.classList.remove('admin-mode');
+                miniLogo.className = 'w-8 h-8 rounded-xl bg-gradient-to-br from-[#0047FF] to-[#00D2FF] text-white font-bold text-xs flex items-center justify-center shadow-sm';
+                heroLogo.className = 'w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0047FF] via-[#0095FF] to-[#00D9FF] p-[3px] shadow-lg shadow-[#0066FF]/25 mb-6 transition-all duration-300';
+                heroLogoText.className = 'text-3xl font-extrabold bg-gradient-to-br from-[#0047FF] to-[#00D2FF] bg-clip-text text-transparent';
+                forgotLink.className = 'text-[10px] font-semibold text-ocean hover:underline';
+                rcHelper.innerHTML = 'We\'ll send a password reset link for your <strong class="text-ocean">User</strong> account.';
+            }
+
+            // Reset recovery success view if user switches role
+            resetRecoveryForm();
+        }
+
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+        }
+
+        function validateEmailField(inputId, wrapId, statusId) {
+            const val = document.getElementById(inputId).value.trim();
+            const wrap = document.getElementById(wrapId);
+            const status = document.getElementById(statusId);
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+
+            wrap.classList.remove('valid', 'invalid');
+            if (!val) {
+                status.innerHTML = '';
+                return false;
+            }
+            if (isValid) {
+                wrap.classList.add('valid');
+                status.className = 'pr-3 text-[#16A34A] shrink-0';
+                status.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i>';
+            } else {
+                wrap.classList.add('invalid');
+                status.className = 'pr-3 text-[#E11D48] shrink-0';
+                status.innerHTML = '<i data-lucide="x-circle" class="w-4 h-4"></i>';
+            }
+            lucide.createIcons();
+            return isValid;
+        }
+
+        function togglePass(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            icon.setAttribute('data-lucide', isHidden ? 'eye' : 'eye-off');
+            lucide.createIcons();
+        }
+
+        function checkCaps(e) {
+            const warn = document.getElementById('capsWarning');
+            warn.classList.toggle('hidden', !(e.getModifierState && e.getModifierState('CapsLock')));
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            if (!validateEmailField('si-email', 'si-email-wrap', 'si-email-status')) {
+                showToast('Please enter a valid email address');
+                return;
+            }
+            const btn = document.getElementById('si-submit-btn');
+            btn.disabled = true;
+            btn.textContent = `Signing in as ${currentRole === 'admin' ? 'Admin' : 'User'}...`;
+
+            const target = currentRole === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
+            setTimeout(() => { window.location.href = target; }, 450);
+        }
+
+        function handleRecovery(e) {
+            e.preventDefault();
+            if (!validateEmailField('rc-email', 'rc-email-wrap', 'rc-email-status')) {
+                showToast('Please enter a valid registered email');
+                return;
+            }
+            const email = document.getElementById('rc-email').value.trim();
+            const roleName = currentRole === 'admin' ? 'Admin' : 'User';
+            document.getElementById('rcSuccessRole').textContent = roleName;
+            document.getElementById('rcSuccessEmail').textContent = email;
+
+            document.getElementById('recoverForm').classList.add('hidden');
+            document.getElementById('recoverSuccess').classList.remove('hidden');
+            lucide.createIcons();
+            showToast(`${roleName} reset link sent to ${email}`);
+        }
+
+        function resetRecoveryForm() {
+            document.getElementById('recoverForm').classList.remove('hidden');
+            document.getElementById('recoverSuccess').classList.add('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2400);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLACEHOLDER — User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#07225C',
+                        ocean: '#0057FF',
+                        cyanGlow: '#00D2FF',
+                        purplePop: '#6D5CFF',
+                        softBg: '#F0F6FF',
+                        line: '#D6E4F7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background:
+                radial-gradient(640px circle at 92% 8%, rgba(109, 92, 255, 0.16), transparent 58%),
+                radial-gradient(560px circle at 6% 10%, rgba(0, 210, 255, 0.22), transparent 55%),
+                linear-gradient(135deg, #D9F2FF 0%, #EDF4FF 48%, #E4E1FF 100%);
+            background-attachment: fixed;
+            color: #07225C;
+        }
+        .tabular { font-variant-numeric: tabular-nums; }
+        .pop-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 42px -20px rgba(14, 48, 138, 0.20);
+        }
+        .pop-sidebar {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(214, 228, 247, 0.9);
+            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .cta-pill {
+            background: linear-gradient(90deg, #0044FF 0%, #0095FF 55%, #00D9FF 100%);
+            box-shadow: 0 10px 22px -8px rgba(0, 102, 255, 0.5);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .cta-pill:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+        .nav-active {
+            background: linear-gradient(90deg, #0057FF 0%, #00B8FF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -8px rgba(0, 102, 255, 0.55);
+        }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeUp 0.22s ease; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Collapsed Desktop Sidebar */
+        #sidebar.collapsed { width: 78px; }
+        #sidebar.collapsed .sb-text,
+        #sidebar.collapsed .sb-section-label,
+        #sidebar.collapsed .sb-sprint-card,
+        #sidebar.collapsed .sb-badge,
+        #sidebar.collapsed .sb-brand-text,
+        #sidebar.collapsed .sb-user-meta,
+        #sidebar.collapsed .sb-signout-link {
+            display: none;
+        }
+        #sidebar.collapsed .nav-item,
+        #sidebar.collapsed .sb-header,
+        #sidebar.collapsed .sb-footer-row {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        #sidebar.collapsed .sb-collapse-btn {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-sm min-h-screen">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-navy/30 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
+
+    <div class="min-h-screen flex">
+
+        <!-- ========================================================= -->
+        <!-- SIDEBAR (Matches Login Card Aesthetic)                    -->
+        <!-- ========================================================= -->
+        <aside id="sidebar" class="w-64 shrink-0 pop-sidebar flex flex-col justify-between fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen">
+            <div>
+                <!-- Brand Header + Edge Collapse Button -->
+                <div class="sb-header h-16 px-5 border-b border-line flex items-center justify-between relative">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0047FF] to-[#00D2FF] text-white font-bold text-sm flex items-center justify-center shadow-md shadow-[#0066FF]/25 shrink-0">
+                            P
+                        </div>
+                        <div class="sb-brand-text leading-none">
+                            <p class="font-bold text-sm tracking-tight text-navy">PLACEHOLDER</p>
+                            <p class="text-[9px] font-semibold text-[#7084A8] tracking-[0.18em] uppercase mt-1">User Portal</p>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-full border border-line bg-white text-navy/70 flex items-center justify-center" aria-label="Close sidebar">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Desktop Floating Collapse Pill -->
+                    <button onclick="toggleDesktopSidebar()" title="Collapse sidebar"
+                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-line text-ocean hover:bg-[#E8F1FF] shadow-md items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation -->
+                <div class="p-3.5 space-y-5" id="userNav">
+                    <div>
+                        <p class="sb-section-label px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-[#7A8FB2]">Workspace</p>
+                        <div class="space-y-1.5">
+                            <button onclick="switchPage('home', this, 'Dashboard')" title="Dashboard"
+                                class="nav-item nav-active w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-semibold transition">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                                <span class="sb-text">Dashboard</span>
+                            </button>
+                            <button onclick="switchPage('tasks', this, 'My Tasks')" title="My Tasks"
+                                class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-text">My Tasks</span>
+                                </span>
+                                <span id="sidebarTaskBadge" class="sb-badge text-[10px] tabular font-bold text-purplePop bg-[#F0EBFF] border border-[#D8CCFF] px-2 py-0.5 rounded-full">4</span>
+                            </button>
+                            <button onclick="switchPage('projects', this, 'Projects')" title="Projects"
+                                class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
+                                <span class="sb-text">Projects</span>
+                            </button>
+                            <button onclick="switchPage('schedule', this, 'Schedule')" title="Schedule"
+                                class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                                <span class="sb-text">Schedule</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="sb-section-label px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-[#7A8FB2]">Collaboration</p>
+                        <div class="space-y-1.5">
+                            <button onclick="switchPage('messages', this, 'Messages')" title="Messages"
+                                class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
+                                    <span class="sb-text">Messages</span>
+                                </span>
+                                <span class="sb-badge w-2 h-2 rounded-full bg-ocean"></span>
+                            </button>
+                            <button onclick="switchPage('files', this, 'Shared Files')" title="Shared Files"
+                                class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                                <span class="sb-text">Shared Files</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="sb-section-label px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-[#7A8FB2]">Account</p>
+                        <div class="space-y-1.5">
+                            <button onclick="switchPage('profile', this, 'Profile & Settings')" title="Profile & Settings"
+                                class="nav-item w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition">
+                                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                                <span class="sb-text">Profile & Settings</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sprint Card + User Footer -->
+            <div class="p-3.5 space-y-3 border-t border-line">
+                <div class="sb-sprint-card rounded-2xl bg-gradient-to-br from-[#E9F3FF] to-[#F1ECFF] border border-[#CFE0FF] p-3.5">
+                    <div class="flex items-center justify-between text-[11px] mb-2">
+                        <span class="font-bold text-navy">Sprint #4 Progress</span>
+                        <span class="tabular font-bold text-ocean">67%</span>
+                    </div>
+                    <div class="w-full h-2 bg-white rounded-full overflow-hidden shadow-inner">
+                        <div class="w-2/3 h-full rounded-full bg-gradient-to-r from-[#0057FF] via-[#00A3FF] to-[#6D5CFF]"></div>
+                    </div>
+                    <p class="text-[10px] font-medium text-[#5B729E] mt-2">3 days remaining</p>
+                </div>
+
+                <div class="sb-footer-row flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-[#F0F6FF] transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#0057FF] to-[#00D2FF] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                            AM
+                        </div>
+                        <div class="sb-user-meta leading-tight truncate">
+                            <p class="text-xs font-bold text-navy truncate">Alex M.</p>
+                            <p class="text-[10px] text-[#6B7FA3] truncate">User Mode</p>
+                        </div>
+                    </div>
+                    <a href="login.html" title="Sign out" class="sb-signout-link text-[#6B7FA3] hover:text-ocean p-1.5 rounded-full hover:bg-white transition">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ========================================================= -->
+        <!-- MAIN CONTENT                                              -->
+        <!-- ========================================================= -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- TOP BAR -->
+            <header class="h-16 bg-white/75 backdrop-blur-md border-b border-line px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 shrink-0">
+                <div class="flex items-center gap-3 text-[13px]">
+                    <button onclick="handleSidebarToggle()" title="Toggle sidebar"
+                        class="w-9 h-9 rounded-full border border-line bg-white text-ocean hover:bg-[#E8F1FF] flex items-center justify-center shadow-sm transition">
+                        <i data-lucide="panel-left" class="w-4 h-4"></i>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#7A8FB2] font-medium hidden sm:inline">Portal</span>
+                        <span class="text-line hidden sm:inline">/</span>
+                        <span id="pageBreadcrumb" class="font-bold text-navy">Dashboard</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="relative hidden sm:block">
+                        <i data-lucide="search" class="w-4 h-4 text-ocean absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="taskSearch" oninput="filterTasks()" type="text" placeholder="Search tasks, projects..."
+                            class="w-60 h-9 pl-10 pr-4 rounded-full bg-[#F0F5FD] border border-line text-xs font-medium text-navy placeholder:text-[#8A9BB8] focus:outline-none focus:bg-white focus:border-ocean focus:ring-4 focus:ring-[#0066FF]/10 transition">
+                    </div>
+                    <button onclick="showToast('No new notifications')" class="w-9 h-9 rounded-full border border-line bg-white text-navy/70 hover:text-ocean hover:bg-[#E8F1FF] flex items-center justify-center relative shadow-sm transition" title="Notifications">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span class="w-2 h-2 rounded-full bg-ocean absolute top-2 right-2"></span>
+                    </button>
+                    <button onclick="switchPage('tasks', document.querySelectorAll('.nav-item')[1], 'My Tasks')" class="cta-pill h-9 px-4 rounded-full text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">New task</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- BODY -->
+            <main class="flex-1 p-5 sm:p-6 max-w-7xl w-full mx-auto">
+
+                <!-- 1. DASHBOARD HOME -->
+                <section id="section-home" class="page-section active space-y-6">
+
+                    <!-- Vibrant Welcome Banner (Echoes Login Outer Frame) -->
+                    <div class="rounded-[24px] p-6 sm:p-7 text-white relative overflow-hidden shadow-xl shadow-[#0057FF]/15"
+                        style="background: linear-gradient(115deg, #0044FF 0%, #0095FF 52%, #7C5CFF 100%);">
+                        <div class="pointer-events-none absolute -right-10 -bottom-16 w-64 h-64 rounded-full bg-white/15 blur-2xl"></div>
+                        <div class="relative flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider bg-white/20 backdrop-blur px-3 py-1 rounded-full mb-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"></span>
+                                    Friday, December 18, 2026
+                                </span>
+                                <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight">Welcome back, Alex</h1>
+                                <p class="text-xs text-white/85 mt-1">You have <span class="font-bold text-white">2 tasks due today</span> and 1 UI review at 2:00 PM.</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="switchPage('schedule', document.querySelectorAll('.nav-item')[3], 'Schedule')" class="h-9 px-4 rounded-full bg-white text-navy text-xs font-bold shadow-sm hover:bg-[#F0F6FF] transition">
+                                    View schedule
+                                </button>
+                                <button onclick="switchPage('projects', document.querySelectorAll('.nav-item')[2], 'Projects')" class="h-9 px-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold backdrop-blur transition">
+                                    Open projects
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="pop-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-[#5B729E]">Open tasks</span>
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0057FF] to-[#00C2FF] text-white flex items-center justify-center shadow-sm">
+                                    <i data-lucide="list-todo" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="statOpenTasks" class="text-3xl font-extrabold tabular text-navy">4</span>
+                                <span class="text-[10px] font-bold text-ocean bg-[#E8F1FF] px-2.5 py-0.5 rounded-full">2 high</span>
+                            </div>
+                            <p class="text-[11px] text-[#7084A8] mt-2">Assigned across 3 projects</p>
+                        </div>
+
+                        <div class="pop-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-[#5B729E]">Completed</span>
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#10B981] to-[#34D399] text-white flex items-center justify-center shadow-sm">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="statCompletedTasks" class="text-3xl font-extrabold tabular text-navy">8</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">+3 wk</span>
+                            </div>
+                            <p class="text-[11px] text-[#7084A8] mt-2">67% of sprint goal reached</p>
+                        </div>
+
+                        <div class="pop-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-[#5B729E]">Hours logged</span>
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6D5CFF] to-[#A855F7] text-white flex items-center justify-center shadow-sm">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-3xl font-extrabold tabular text-navy">26.5h</span>
+                                <span class="text-[10px] font-bold text-purplePop bg-[#F1ECFF] px-2.5 py-0.5 rounded-full">Week</span>
+                            </div>
+                            <p class="text-[11px] text-[#7084A8] mt-2">Target: 40h weekly capacity</p>
+                        </div>
+
+                        <div class="pop-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-[#5B729E]">Team messages</span>
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0095FF] to-[#00E0FF] text-white flex items-center justify-center shadow-sm">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-3xl font-extrabold tabular text-navy">3</span>
+                                <span class="text-[10px] font-bold text-ocean bg-[#E8F1FF] px-2.5 py-0.5 rounded-full">Unread</span>
+                            </div>
+                            <p class="text-[11px] text-[#7084A8] mt-2">Latest from Jamie D.</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+                        <!-- Left 2/3 -->
+                        <div class="xl:col-span-2 space-y-5">
+
+                            <!-- Tasks Table -->
+                            <div class="pop-card rounded-[22px] overflow-hidden">
+                                <div class="px-5 py-4 border-b border-line/80 flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h2 class="text-sm font-bold text-navy">My assigned tasks</h2>
+                                        <p class="text-[11px] text-[#7084A8]">Check off items as you complete them.</p>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-[#F0F5FD] p-1 rounded-full border border-line text-[11px]">
+                                        <button onclick="filterPriority('all', this)" class="prio-tab px-3 py-1 rounded-full font-semibold bg-white text-ocean shadow-sm">All</button>
+                                        <button onclick="filterPriority('High', this)" class="prio-tab px-3 py-1 rounded-full font-medium text-[#6B7FA3] hover:text-navy">High</button>
+                                        <button onclick="filterPriority('Normal', this)" class="prio-tab px-3 py-1 rounded-full font-medium text-[#6B7FA3] hover:text-navy">Normal</button>
+                                    </div>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-xs">
+                                        <thead class="bg-[#F4F8FF] text-[#6B7FA3] border-b border-line text-[10px] uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-5 py-3 font-bold">Task</th>
+                                                <th class="px-4 py-3 font-bold">Project</th>
+                                                <th class="px-4 py-3 font-bold">Priority</th>
+                                                <th class="px-4 py-3 font-bold">Due</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-line/70">
+                                            <tr data-priority="High" class="task-row hover:bg-[#F3F8FF] transition">
+                                                <td class="px-5 py-3.5">
+                                                    <label class="flex items-center gap-3 cursor-pointer">
+                                                        <input type="checkbox" onchange="updateTaskCounts()" class="task-check w-4 h-4 rounded accent-[#0066FF]">
+                                                        <div>
+                                                            <p class="font-semibold text-navy">Send updated HTML templates to backend</p>
+                                                            <p class="text-[10px] text-[#7A8FB2] font-medium">TSK-104</p>
+                                                        </div>
+                                                    </label>
+                                                </td>
+                                                <td class="px-4 py-3.5 text-[#526890]">Portal UI</td>
+                                                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#F1ECFF] text-purplePop border border-[#D9CCFF] font-semibold">High</span></td>
+                                                <td class="px-4 py-3.5 font-bold text-navy tabular">Today</td>
+                                            </tr>
+                                            <tr data-priority="High" class="task-row hover:bg-[#F3F8FF] transition">
+                                                <td class="px-5 py-3.5">
+                                                    <label class="flex items-center gap-3 cursor-pointer">
+                                                        <input type="checkbox" onchange="updateTaskCounts()" class="task-check w-4 h-4 rounded accent-[#0066FF]">
+                                                        <div>
+                                                            <p class="font-semibold text-navy">Review login screen mobile responsiveness</p>
+                                                            <p class="text-[10px] text-[#7A8FB2] font-medium">TSK-108</p>
+                                                        </div>
+                                                    </label>
+                                                </td>
+                                                <td class="px-4 py-3.5 text-[#526890]">Auth Flow</td>
+                                                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#F1ECFF] text-purplePop border border-[#D9CCFF] font-semibold">High</span></td>
+                                                <td class="px-4 py-3.5 font-bold text-navy tabular">Today</td>
+                                            </tr>
+                                            <tr data-priority="Normal" class="task-row hover:bg-[#F3F8FF] transition">
+                                                <td class="px-5 py-3.5">
+                                                    <label class="flex items-center gap-3 cursor-pointer">
+                                                        <input type="checkbox" onchange="updateTaskCounts()" class="task-check w-4 h-4 rounded accent-[#0066FF]">
+                                                        <div>
+                                                            <p class="font-semibold text-navy">Convert sidebar layout into Blade component</p>
+                                                            <p class="text-[10px] text-[#7A8FB2] font-medium">TSK-112</p>
+                                                        </div>
+                                                    </label>
+                                                </td>
+                                                <td class="px-4 py-3.5 text-[#526890]">Portal UI</td>
+                                                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#E8F1FF] text-ocean border border-[#C6DDFF] font-semibold">Normal</span></td>
+                                                <td class="px-4 py-3.5 text-[#6B7FA3] tabular">Dec 19</td>
+                                            </tr>
+                                            <tr data-priority="Normal" class="task-row hover:bg-[#F3F8FF] transition">
+                                                <td class="px-5 py-3.5">
+                                                    <label class="flex items-center gap-3 cursor-pointer">
+                                                        <input type="checkbox" onchange="updateTaskCounts()" class="task-check w-4 h-4 rounded accent-[#0066FF]">
+                                                        <div>
+                                                            <p class="font-semibold text-navy">Document Tailwind color tokens for team</p>
+                                                            <p class="text-[10px] text-[#7A8FB2] font-medium">TSK-115</p>
+                                                        </div>
+                                                    </label>
+                                                </td>
+                                                <td class="px-4 py-3.5 text-[#526890]">Design System</td>
+                                                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#E8F1FF] text-ocean border border-[#C6DDFF] font-semibold">Normal</span></td>
+                                                <td class="px-4 py-3.5 text-[#6B7FA3] tabular">Dec 21</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Active Projects -->
+                            <div class="pop-card rounded-[22px] p-5">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h2 class="text-sm font-bold text-navy">Active projects</h2>
+                                    <button onclick="switchPage('projects', document.querySelectorAll('.nav-item')[2], 'Projects')" class="text-xs text-ocean font-semibold hover:underline">See all</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="p-4 rounded-2xl bg-[#EEF5FF] border border-[#CFE2FF]">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-xs font-bold text-navy">Portal UI Refresh</span>
+                                            <span class="text-[11px] tabular font-bold text-ocean">75%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-white rounded-full overflow-hidden mb-2">
+                                            <div class="w-3/4 h-full rounded-full bg-gradient-to-r from-[#0057FF] to-[#00D2FF]"></div>
+                                        </div>
+                                        <p class="text-[11px] text-[#5B729E]">Due Dec 22 · 3 members</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-[#F3EEFF] border border-[#DDD0FF]">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-xs font-bold text-navy">Auth Integration</span>
+                                            <span class="text-[11px] tabular font-bold text-purplePop">45%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-white rounded-full overflow-hidden mb-2">
+                                            <div class="w-[45%] h-full rounded-full bg-gradient-to-r from-[#6D5CFF] to-[#B56CFF]"></div>
+                                        </div>
+                                        <p class="text-[11px] text-[#5B729E]">Due Dec 26 · 2 members</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 1/3 -->
+                        <div class="space-y-5">
+                            <!-- Today's Schedule -->
+                            <div class="pop-card rounded-[22px] p-5">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h2 class="text-sm font-bold text-navy">Today's schedule</h2>
+                                    <i data-lucide="calendar" class="w-4 h-4 text-ocean"></i>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="p-3.5 rounded-2xl bg-[#EEF5FF] border border-[#CFE2FF]">
+                                        <div class="flex items-center justify-between text-[11px] text-ocean font-bold mb-1">
+                                            <span class="tabular">09:30 AM</span>
+                                            <span>30 min</span>
+                                        </div>
+                                        <p class="text-xs font-bold text-navy">Frontend daily sync</p>
+                                        <p class="text-[11px] text-[#5B729E] mt-0.5">Google Meet · 4 attendees</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-[#F3EEFF] border border-[#DDD0FF]">
+                                        <div class="flex items-center justify-between text-[11px] text-purplePop font-bold mb-1">
+                                            <span class="tabular">02:00 PM</span>
+                                            <span>45 min</span>
+                                        </div>
+                                        <p class="text-xs font-bold text-navy">UI draft review with PM</p>
+                                        <p class="text-[11px] text-[#5B729E] mt-0.5">Screen share walkthrough</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-[#F4F8FF] border border-line">
+                                        <div class="flex items-center justify-between text-[11px] text-[#6B7FA3] font-bold mb-1">
+                                            <span class="tabular">04:30 PM</span>
+                                            <span>Deadline</span>
+                                        </div>
+                                        <p class="text-xs font-bold text-navy">Commit HTML templates</p>
+                                        <p class="text-[11px] text-[#5B729E] mt-0.5">GitHub repo · main branch</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Team Activity -->
+                            <div class="pop-card rounded-[22px] p-5">
+                                <h2 class="text-sm font-bold text-navy mb-4">Recent team activity</h2>
+                                <div class="space-y-3.5 text-xs">
+                                    <div class="flex gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#0057FF] to-[#00D2FF] text-white font-bold text-[10px] flex items-center justify-center shrink-0">JD</div>
+                                        <div>
+                                            <p class="text-navy"><span class="font-bold">Jamie D.</span> commented on <span class="font-semibold text-ocean">TSK-104</span></p>
+                                            <p class="text-[10px] text-[#7A8FB2] mt-0.5">15 minutes ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#6D5CFF] to-[#B56CFF] text-white font-bold text-[10px] flex items-center justify-center shrink-0">SR</div>
+                                        <div>
+                                            <p class="text-navy"><span class="font-bold">Sam R.</span> uploaded <span class="font-semibold">wireframes_v2.fig</span></p>
+                                            <p class="text-[10px] text-[#7A8FB2] mt-0.5">1 hour ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#10B981] to-[#34D399] text-white font-bold text-[10px] flex items-center justify-center shrink-0">MK</div>
+                                        <div>
+                                            <p class="text-navy"><span class="font-bold">Maya K.</span> approved the color palette</p>
+                                            <p class="text-[10px] text-[#7A8FB2] mt-0.5">3 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Secondary Views -->
+                <section id="section-tasks" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">My Tasks</h1>
+                    <div class="pop-card rounded-2xl p-6 text-xs text-[#5B729E]">Full task list view will render here.</div>
+                </section>
+                <section id="section-projects" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">Projects</h1>
+                    <div class="pop-card rounded-2xl p-6 text-xs text-[#5B729E]">Project boards and milestones will render here.</div>
+                </section>
+                <section id="section-schedule" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">Schedule</h1>
+                    <div class="pop-card rounded-2xl p-6 text-xs text-[#5B729E]">Weekly calendar view goes here.</div>
+                </section>
+                <section id="section-messages" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">Messages</h1>
+                    <div class="pop-card rounded-2xl p-6 text-xs text-[#5B729E]">Team chat and mentions will appear here.</div>
+                </section>
+                <section id="section-files" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">Shared Files</h1>
+                    <div class="pop-card rounded-2xl p-6 text-xs text-[#5B729E]">Uploaded specs and design assets go here.</div>
+                </section>
+                <section id="section-profile" class="page-section space-y-4">
+                    <h1 class="text-2xl font-extrabold text-navy">Profile & Settings</h1>
+                    <div class="pop-card rounded-2xl p-6 max-w-md space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-navy mb-1.5">Display name</label>
+                            <input type="text" value="Alex M." class="w-full h-10 px-4 rounded-full bg-[#F0F5FD] border border-line text-xs text-navy focus:outline-none focus:bg-white focus:border-ocean">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-navy mb-1.5">Email</label>
+                            <input type="email" value="user@placeholder.ph" class="w-full h-10 px-4 rounded-full bg-[#F0F5FD] border border-line text-xs text-navy focus:outline-none focus:bg-white focus:border-ocean">
+                        </div>
+                        <button onclick="showToast('Profile saved')" class="cta-pill h-10 px-6 rounded-full text-white text-xs font-semibold">Save changes</button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+        Done
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function handleSidebarToggle() {
+            if (window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            } else {
+                document.getElementById('sidebar').classList.toggle('collapsed');
+            }
+        }
+
+        function toggleDesktopSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('mobileBackdrop');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            sidebar.classList.toggle('-translate-x-full', !isClosed);
+            backdrop.classList.toggle('hidden', !isClosed);
+        }
+
+        function switchPage(pageId, btn, label) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('section-' + pageId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.className = 'nav-item w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-medium text-[#526890] hover:bg-[#EEF5FF] hover:text-navy transition';
+            });
+            if (btn) {
+                btn.className = 'nav-item nav-active w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-full text-[13px] font-semibold transition';
+            }
+            document.getElementById('pageBreadcrumb').textContent = label;
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('mobileBackdrop').classList.add('hidden');
+            }
+        }
+
+        function filterTasks() {
+            const q = document.getElementById('taskSearch').value.toLowerCase();
+            document.querySelectorAll('.task-row').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+
+        function filterPriority(prio, btn) {
+            document.querySelectorAll('.prio-tab').forEach(b => {
+                b.className = 'prio-tab px-3 py-1 rounded-full font-medium text-[#6B7FA3] hover:text-navy';
+            });
+            btn.className = 'prio-tab px-3 py-1 rounded-full font-semibold bg-white text-ocean shadow-sm';
+            document.querySelectorAll('.task-row').forEach(row => {
+                row.style.display = (prio === 'all' || row.dataset.priority === prio) ? '' : 'none';
+            });
+        }
+
+        function updateTaskCounts() {
+            const checks = document.querySelectorAll('.task-check');
+            let open = 0;
+            let done = 8;
+            checks.forEach(c => { if (c.checked) done++; else open++; });
+            document.getElementById('statOpenTasks').textContent = open;
+            document.getElementById('statCompletedTasks').textContent = done;
+            document.getElementById('sidebarTaskBadge').textContent = open;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+        }
+    </script>
+</body>
+</html>
