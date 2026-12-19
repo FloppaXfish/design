@@ -6,7 +6,7 @@
     <title>PLACEHOLDER — Sign In</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
@@ -15,7 +15,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
                         canvas: '#F2F6FE',
@@ -24,7 +23,6 @@
                         line: '#D3E0F7',
                         pSky: '#DCE7FE',
                         pSkySoft: '#EBF2FF',
-                        pPeri: '#E6EBFE',
                         blueBrand: '#3451D1',
                         periBrand: '#5D6BE0',
                     }
@@ -40,222 +38,141 @@
             background-size: 24px 24px;
             color: #0B1528;
         }
-        .tactile-btn {
-            background-color: #0B1528;
-            color: #FFFFFF;
-            box-shadow: 0 0 0 #5D6BE0;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
-        }
-        .tactile-btn:hover {
-            background-color: #3451D1;
-            box-shadow: 4px 4px 0 #8BA0F2;
-            transform: translate(-2px, -2px);
-        }
-        .tactile-btn:active {
-            box-shadow: 0 0 0 #8BA0F2;
-            transform: translate(0, 0);
+        .frame-card {
+            box-shadow: 0 12px 32px -12px rgba(52, 81, 209, 0.14), 0 0 0 1px #D3E0F7;
         }
         .sso-btn {
             background-color: #FFFFFF;
             border: 1px solid #D3E0F7;
-            transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
         .sso-btn:hover {
-            border-color: #0B1528;
+            border-color: #3451D1;
             background-color: #EBF2FF;
-            transform: translateY(-1px);
         }
-        .frame-card {
-            box-shadow: 8px 8px 0 #DCE7FE;
+        .primary-btn {
+            background-color: #3451D1;
+            color: #FFFFFF;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .primary-btn:hover {
+            background-color: #2640B8;
+        }
+        .primary-btn:active {
+            transform: scale(0.99);
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="font-sans antialiased min-h-screen flex items-center justify-center p-4">
 
-    <!-- Top Single-Line Status Ticker -->
-    <div class="w-full bg-white border-b border-line px-5 h-9 flex items-center justify-between font-mono text-[10px] tracking-wider uppercase text-muted">
-        <div class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span class="text-ink font-semibold">System Online</span>
-            <span class="hidden sm:inline text-line">|</span>
-            <span class="hidden sm:inline">PLACEHOLDER Workspace v2.0</span>
+    <main class="frame-card w-full max-w-[400px] bg-white rounded-2xl p-7 sm:p-8">
+
+        <!-- Brand + Heading -->
+        <div class="flex flex-col items-center text-center mb-6">
+            <div class="w-11 h-11 rounded-xl bg-blueBrand text-white font-extrabold text-lg flex items-center justify-center mb-4">
+                P
+            </div>
+            <h1 id="formHeading" class="text-xl font-extrabold tracking-tight text-ink">
+                Log in to your account
+            </h1>
         </div>
-        <div id="liveClock" class="tabular-nums font-semibold text-ink">Dec 19, 2026</div>
-    </div>
 
-    <!-- Centered Split Card -->
-    <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div class="frame-card w-full max-w-4xl bg-white border border-ink rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- STEP 1: SSO Stack + Email -->
+        <div id="stepEmail">
+            <div class="space-y-2.5">
+                <button type="button" onclick="ssoLogin('Google')" class="sso-btn w-full h-11 px-4 rounded-xl flex items-center relative text-xs font-semibold text-ink">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span class="flex-1 text-center pr-4">Continue with Google</span>
+                </button>
 
-            <!-- LEFT: 2-Step Sign-In Form + SSO Methods -->
-            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                <button type="button" onclick="ssoLogin('GitHub')" class="sso-btn w-full h-11 px-4 rounded-xl flex items-center relative text-xs font-semibold text-ink">
+                    <svg class="w-4 h-4 shrink-0 fill-ink" viewBox="0 0 24 24">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    <span class="flex-1 text-center pr-4">Continue with GitHub</span>
+                </button>
+
+                <button type="button" onclick="ssoLogin('Facebook')" class="sso-btn w-full h-11 px-4 rounded-xl flex items-center relative text-xs font-semibold text-ink">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#1877F2" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                    </svg>
+                    <span class="flex-1 text-center pr-4">Continue with Facebook</span>
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-5 flex items-center gap-3 text-[11px] font-medium text-muted">
+                <span class="flex-1 h-px bg-line"></span>
+                <span>Or</span>
+                <span class="flex-1 h-px bg-line"></span>
+            </div>
+
+            <!-- Email Form -->
+            <form onsubmit="goToPasswordStep(event)" class="space-y-3.5">
                 <div>
-                    <!-- Brand (AUTH badge removed) -->
-                    <div class="flex items-center gap-2.5 mb-7">
-                        <div class="w-9 h-9 rounded-lg bg-ink text-white font-mono font-bold text-sm flex items-center justify-center">
-                            P
-                        </div>
-                        <span class="font-extrabold text-sm tracking-tight text-ink">PLACEHOLDER</span>
-                    </div>
-
-                    <!-- Heading -->
-                    <h1 id="formHeading" class="text-3xl font-extrabold tracking-[-0.04em] text-ink leading-none">
-                        Welcome back.
-                    </h1>
-                    <p id="formSubtext" class="text-xs text-muted mt-2">
-                        Sign in to continue to your workspace.
-                    </p>
-
-                    <!-- STEP 1: SSO + EMAIL ONLY -->
-                    <div id="stepEmail" class="mt-6">
-                        <!-- 3 SSO Login Methods (Google, GitHub, Facebook) -->
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" onclick="ssoLogin('Google')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                                </svg>
-                                <span class="hidden sm:inline">Google</span>
-                            </button>
-
-                            <button type="button" onclick="ssoLogin('GitHub')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
-                                <svg class="w-4 h-4 shrink-0 fill-ink" viewBox="0 0 24 24">
-                                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
-                                </svg>
-                                <span class="hidden sm:inline">GitHub</span>
-                            </button>
-
-                            <button type="button" onclick="ssoLogin('Facebook')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                                    <path fill="#1877F2" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
-                                </svg>
-                                <span class="hidden sm:inline">Facebook</span>
-                            </button>
-                        </div>
-
-                        <!-- Divider -->
-                        <div class="my-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
-                            <span class="flex-1 h-px bg-line"></span>
-                            <span>or email</span>
-                            <span class="flex-1 h-px bg-line"></span>
-                        </div>
-
-                        <!-- Email Form -->
-                        <form onsubmit="goToPasswordStep(event)" class="space-y-4">
-                            <div>
-                                <label class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-muted mb-1.5">
-                                    Email Address
-                                </label>
-                                <input id="emailInput" type="email" required value="user@placeholder.ph"
-                                    placeholder="name@placeholder.ph"
-                                    class="w-full h-11 px-3.5 rounded-xl bg-canvas border border-line text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-ink transition">
-                            </div>
-
-                            <button type="submit"
-                                class="tactile-btn w-full h-11 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
-                                <span>Next</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- STEP 2: PASSWORD ONLY (hidden until Next is clicked) -->
-                    <div id="stepPassword" class="mt-6 hidden">
-                        <!-- Signed-in email pill with Back button -->
-                        <div class="flex items-center justify-between gap-2 p-2.5 pl-3.5 rounded-xl bg-pSkySoft border border-pSky mb-4">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <i data-lucide="mail" class="w-4 h-4 text-blueBrand shrink-0"></i>
-                                <span id="confirmedEmail" class="text-xs font-bold text-ink truncate">user@placeholder.ph</span>
-                            </div>
-                            <button type="button" onclick="backToEmailStep()"
-                                class="font-mono text-[10px] font-bold text-blueBrand hover:underline px-2 py-1 rounded">
-                                Change
-                            </button>
-                        </div>
-
-                        <form onsubmit="handleLogin(event)" class="space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label class="font-mono text-[10px] uppercase tracking-wider font-semibold text-muted">
-                                        Password
-                                    </label>
-                                    <a href="#" onclick="event.preventDefault(); showToast('Password reset link sent (demo)')"
-                                        class="font-mono text-[10px] text-blueBrand hover:underline font-semibold">
-                                        Forgot?
-                                    </a>
-                                </div>
-                                <div class="relative">
-                                    <input id="passwordInput" type="password" required
-                                        placeholder="Enter your password"
-                                        class="w-full h-11 pl-3.5 pr-11 rounded-xl bg-canvas border border-line text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-ink transition">
-                                    <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
-                                        class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink transition">
-                                        <i id="eyeIcon" data-lucide="eye" class="w-4 h-4"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <label class="flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
-                                <input type="checkbox" checked class="w-4 h-4 rounded accent-[#0B1528]">
-                                Keep me signed in
-                            </label>
-
-                            <button type="submit"
-                                class="tactile-btn w-full h-11 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
-                                <span>Sign In</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </form>
-                    </div>
+                    <label for="emailInput" class="block text-xs font-semibold text-ink mb-1.5">Email</label>
+                    <input id="emailInput" type="email" required value="user@placeholder.ph"
+                        placeholder="name@placeholder.ph"
+                        class="w-full h-11 px-3.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-blueBrand focus:ring-2 focus:ring-blueBrand/15 transition">
                 </div>
 
-                <p class="font-mono text-[10px] text-muted mt-7">
-                    Role is detected automatically from your credentials
-                </p>
-            </div>
-
-            <!-- RIGHT: Bold Typographic Feature Panel -->
-            <div class="lg:col-span-6 bg-pPeri border-t lg:border-t-0 lg:border-l border-ink p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px]">
-                <div class="pointer-events-none select-none absolute -right-10 -bottom-16 text-[260px] font-extrabold leading-none text-pSky">
-                    P
-                </div>
-
-                <div class="relative flex items-center justify-between">
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-white border border-ink text-ink">
-                        Workspace
-                    </span>
-                    <span id="stepIndicator" class="font-mono text-[10px] font-semibold text-muted">Step 1 / 2</span>
-                </div>
-
-                <div class="relative my-10">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] text-ink leading-[1.02]">
-                        Built for<br>focus &amp;<br>speed.
-                    </h2>
-                    <p class="text-xs text-muted max-w-xs mt-4 leading-relaxed">
-                        One clean workspace for your daily tasks, shift logs, and team operations—zero clutter.
-                    </p>
-                </div>
-
-                <div class="relative flex items-center gap-4 pt-4 border-t border-line font-mono text-[11px]">
-                    <div>
-                        <p class="text-[9px] uppercase tracking-wider text-muted">Uptime</p>
-                        <p class="font-bold text-ink">99.9%</p>
-                    </div>
-                    <span class="h-6 w-px bg-line"></span>
-                    <div>
-                        <p class="text-[9px] uppercase tracking-wider text-muted">Active</p>
-                        <p class="font-bold text-blueBrand">FY 2026</p>
-                    </div>
-                </div>
-            </div>
-
+                <button type="submit" class="primary-btn w-full h-11 rounded-xl text-sm font-bold">
+                    Next
+                </button>
+            </form>
         </div>
+
+        <!-- STEP 2: Password -->
+        <div id="stepPassword" class="hidden">
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-pSkySoft border border-pSky mb-4">
+                <span id="confirmedEmail" class="text-xs font-semibold text-ink truncate">user@placeholder.ph</span>
+                <button type="button" onclick="backToEmailStep()" class="text-xs font-bold text-blueBrand hover:underline shrink-0">
+                    Change
+                </button>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="passwordInput" class="text-xs font-semibold text-ink">Password</label>
+                        <a href="#" onclick="event.preventDefault(); showToast('Reset link sent (demo)')" class="text-xs font-semibold text-blueBrand hover:underline">
+                            Forgot?
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <input id="passwordInput" type="password" required placeholder="Enter your password"
+                            class="w-full h-11 pl-3.5 pr-10 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-blueBrand focus:ring-2 focus:ring-blueBrand/15 transition">
+                        <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink transition">
+                            <i id="eyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn w-full h-11 rounded-xl text-sm font-bold">
+                    Sign In
+                </button>
+            </form>
+        </div>
+
+        <!-- Help Link (No Sign Up for internal portal) -->
+        <p class="mt-5 text-center text-xs text-muted">
+            Can't log in?
+            <a href="mailto:it@placeholder.ph?subject=Login%20Help"
+                class="font-semibold text-blueBrand hover:underline">
+                Contact admin
+            </a>
+        </p>
+
     </main>
 
     <!-- Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-ink text-white font-mono text-[11px] px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    <div id="toast" class="fixed bottom-5 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
         Done
     </div>
 
@@ -273,9 +190,7 @@
             document.getElementById('confirmedEmail').textContent = email;
             document.getElementById('stepEmail').classList.add('hidden');
             document.getElementById('stepPassword').classList.remove('hidden');
-            document.getElementById('formHeading').textContent = 'Enter password.';
-            document.getElementById('formSubtext').textContent = 'Verify your account to continue.';
-            document.getElementById('stepIndicator').textContent = 'Step 2 / 2';
+            document.getElementById('formHeading').textContent = 'Enter your password';
             document.getElementById('passwordInput').focus();
             lucide.createIcons();
         }
@@ -283,9 +198,7 @@
         function backToEmailStep() {
             document.getElementById('stepPassword').classList.add('hidden');
             document.getElementById('stepEmail').classList.remove('hidden');
-            document.getElementById('formHeading').textContent = 'Welcome back.';
-            document.getElementById('formSubtext').textContent = 'Sign in to continue to your workspace.';
-            document.getElementById('stepIndicator').textContent = 'Step 1 / 2';
+            document.getElementById('formHeading').textContent = 'Log in to your account';
             document.getElementById('emailInput').focus();
         }
 
@@ -298,36 +211,21 @@
             lucide.createIcons();
         }
 
-        function detectRoleAndRedirect(email) {
-            const isAdmin = email.toLowerCase().includes('admin');
-            const target = isAdmin ? 'admin-dashboard.html' : 'user-dashboard.html';
-            showToast(isAdmin ? 'Admin account detected. Redirecting...' : 'Signing in...');
-            setTimeout(() => {
-                window.location.href = target;
-            }, 450);
-        }
-
         function ssoLogin(provider) {
             showToast(`Continuing with ${provider}...`);
             setTimeout(() => {
                 window.location.href = 'user-dashboard.html';
-            }, 450);
+            }, 400);
         }
 
         function handleLogin(e) {
             e.preventDefault();
-            detectRoleAndRedirect(enteredEmail);
+            const isAdmin = enteredEmail.toLowerCase().includes('admin');
+            showToast(isAdmin ? 'Signing in to Admin OS...' : 'Signing in...');
+            setTimeout(() => {
+                window.location.href = isAdmin ? 'admin-dashboard.html' : 'user-dashboard.html';
+            }, 400);
         }
-
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('liveClock').textContent =
-                now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
-                ' · ' +
-                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-        }
-        updateClock();
-        setInterval(updateClock, 30000);
 
         let toastTimer = null;
         function showToast(msg) {
