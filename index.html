@@ -71,6 +71,14 @@
 
     <main class="frame-card w-full max-w-[400px] bg-white rounded-2xl p-6 sm:p-8">
 
+        <!-- Top Back Link (shown only on Step 2: Password) -->
+        <div id="stepBackLink" class="hidden mb-4">
+            <button type="button" onclick="backToEmailStep()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-blueBrand transition">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                Back
+            </button>
+        </div>
+
         <!-- Brand + Heading -->
         <div class="flex flex-col items-center text-center mb-6">
             <div class="w-11 h-11 rounded-xl bg-blueBrand text-white font-extrabold text-lg flex items-center justify-center mb-4">
@@ -234,6 +242,7 @@
             document.getElementById('confirmedEmail').textContent = email;
             document.getElementById('stepEmail').classList.add('hidden');
             document.getElementById('stepPassword').classList.remove('hidden');
+            document.getElementById('stepBackLink').classList.remove('hidden');
             document.getElementById('formHeading').textContent = 'Enter your password';
             clearError('passwordInput', 'passwordError');
             document.getElementById('passwordInput').value = '';
@@ -243,6 +252,7 @@
 
         function backToEmailStep() {
             document.getElementById('stepPassword').classList.add('hidden');
+            document.getElementById('stepBackLink').classList.add('hidden');
             document.getElementById('stepEmail').classList.remove('hidden');
             document.getElementById('formHeading').textContent = 'Log in to your account';
             document.getElementById('emailInput').focus();
