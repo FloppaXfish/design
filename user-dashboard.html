@@ -18,16 +18,15 @@
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        canvas: '#F3F6FD',
-                        ink: '#0B1221',
-                        muted: '#64748B',
-                        line: '#D6E2F5',
-                        pBlue: '#DCE8FF',
-                        pBlueSoft: '#EEF4FF',
-                        pPurple: '#E9E0FF',
-                        pPurpleSoft: '#F6F2FF',
-                        indigoBrand: '#434CE8',
-                        violetBrand: '#7C5CFF',
+                        canvas: '#F2F6FE',
+                        ink: '#0B1528',
+                        muted: '#5A6B89',
+                        line: '#D3E0F7',
+                        pSky: '#DCE7FE',
+                        pSkySoft: '#EBF2FF',
+                        pPeri: '#E6EBFE',
+                        blueBrand: '#3451D1',
+                        periBrand: '#5D6BE0',
                     }
                 }
             }
@@ -36,44 +35,43 @@
 
     <style>
         body {
-            background-color: #F3F6FD;
-            background-image: radial-gradient(#C7D7FE 1.15px, transparent 1.15px);
+            background-color: #F2F6FE;
+            background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px);
             background-size: 24px 24px;
-            color: #0B1221;
+            color: #0B1528;
         }
         .tabular { font-variant-numeric: tabular-nums; }
         .frame-card {
             background: #FFFFFF;
-            border: 1px solid #0B1221;
-            box-shadow: 5px 5px 0 #DCE8FF;
+            border: 1px solid #0B1528;
+            box-shadow: 5px 5px 0 #DCE7FE;
         }
         .soft-card {
             background: #FFFFFF;
-            border: 1px solid #D6E2F5;
-            box-shadow: 0 2px 0 rgba(11, 18, 33, 0.04);
+            border: 1px solid #D3E0F7;
+            box-shadow: 0 2px 0 rgba(11, 21, 40, 0.04);
         }
         .tactile-btn {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
             transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
         }
         .tactile-btn:hover {
-            background-color: #434CE8;
-            box-shadow: 3px 3px 0 #7C5CFF;
+            background-color: #3451D1;
+            box-shadow: 3px 3px 0 #8BA0F2;
             transform: translate(-1.5px, -1.5px);
         }
         .tactile-btn:active {
-            box-shadow: 0 0 0 #7C5CFF;
+            box-shadow: 0 0 0 #8BA0F2;
             transform: translate(0, 0);
         }
         .nav-active {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
         }
         .page-section { display: none; }
         .page-section.active { display: block; }
 
-        /* Collapsed Desktop Sidebar */
         #sidebar {
             transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -88,7 +86,7 @@
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #C7D7FE; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: #C2D4F8; border-radius: 999px; }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -99,9 +97,9 @@
             <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
             <span id="tickerShiftStatus" class="text-ink font-semibold">Clocked Out</span>
             <span class="hidden sm:inline text-line">|</span>
-            <span id="tickerTaskSummary" class="hidden sm:inline text-indigoBrand font-semibold">0 open tasks</span>
+            <span id="tickerTaskSummary" class="hidden sm:inline text-blueBrand font-semibold">0 open tasks</span>
         </div>
-        <div id="liveClock" class="tabular font-semibold text-ink">Dec 18, 2026</div>
+        <div id="liveClock" class="tabular font-semibold text-ink">Dec 19, 2026</div>
     </div>
 
     <!-- Mobile Backdrop -->
@@ -109,9 +107,7 @@
 
     <div class="flex-1 flex">
 
-        <!-- ========================================================= -->
-        <!-- COLLAPSIBLE SIDEBAR                                       -->
-        <!-- ========================================================= -->
+        <!-- COLLAPSIBLE SIDEBAR -->
         <aside id="sidebar" class="w-64 shrink-0 bg-white border-r border-line flex flex-col justify-between fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:sticky lg:top-8 lg:h-[calc(100vh-2rem)]">
             <div>
                 <!-- Brand + Edge Collapse -->
@@ -131,7 +127,7 @@
                     </button>
 
                     <button onclick="toggleDesktopSidebar()" title="Collapse sidebar"
-                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-ink text-ink hover:bg-pBlueSoft items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
+                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-ink text-ink hover:bg-pSkySoft items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
                         <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -154,7 +150,7 @@
                                     <i data-lucide="plane" class="w-4 h-4 shrink-0"></i>
                                     <span class="sb-hide">Time Off</span>
                                 </span>
-                                <span class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]">12d</span>
+                                <span class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-pPeri text-blueBrand border border-line">12d</span>
                             </button>
                             <button onclick="switchPage('directory', this, 'Team')" title="Team Directory"
                                 class="nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
@@ -174,9 +170,9 @@
                     </div>
 
                     <!-- Built-In Focus Timer -->
-                    <div class="sb-hide rounded-xl border border-ink bg-pPurpleSoft p-3.5">
+                    <div class="sb-hide rounded-xl border border-ink bg-pPeri p-3.5">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-indigoBrand">Focus Timer</span>
+                            <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-blueBrand">Focus Timer</span>
                             <div class="flex gap-1 font-mono text-[9px]">
                                 <button onclick="setTimerPreset(25)" class="px-1.5 py-0.5 rounded bg-white border border-line hover:border-ink text-ink font-semibold">25m</button>
                                 <button onclick="setTimerPreset(15)" class="px-1.5 py-0.5 rounded bg-white border border-line hover:border-ink text-ink font-semibold">15m</button>
@@ -185,7 +181,7 @@
                         </div>
                         <p id="timerDisplay" class="font-mono text-2xl font-extrabold tabular text-ink text-center tracking-tight my-1">25:00</p>
                         <div class="flex items-center gap-1.5 mt-2.5">
-                            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 h-8 rounded-lg bg-ink hover:bg-indigoBrand text-white font-mono text-[10px] font-bold uppercase tracking-wider transition">
+                            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 h-8 rounded-lg bg-ink hover:bg-blueBrand text-white font-mono text-[10px] font-bold uppercase tracking-wider transition">
                                 Start
                             </button>
                             <button onclick="resetTimer()" class="w-8 h-8 rounded-lg bg-white border border-line hover:border-ink text-muted hover:text-ink flex items-center justify-center transition" title="Reset">
@@ -200,7 +196,7 @@
             <div class="p-3.5 border-t border-line">
                 <div class="sb-center flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-canvas transition">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-lg bg-pBlue text-indigoBrand border border-indigoBrand/20 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-pSky text-blueBrand border border-blueBrand/20 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                             AM
                         </div>
                         <div class="sb-hide leading-tight truncate">
@@ -215,9 +211,7 @@
             </div>
         </aside>
 
-        <!-- ========================================================= -->
-        <!-- MAIN CONTENT                                              -->
-        <!-- ========================================================= -->
+        <!-- MAIN CONTENT -->
         <div class="flex-1 flex flex-col min-w-0">
 
             <!-- Slim Header -->
@@ -240,15 +234,15 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-5 sm:p-7 max-w-6xl w-full mx-auto">
+            <main class="flex-1 p-5 sm:p-6 max-w-6xl w-full mx-auto">
 
                 <!-- 1. OVERVIEW -->
                 <section id="section-overview" class="page-section active space-y-5">
 
                     <!-- Hero + Attendance Clock In/Out -->
-                    <div class="frame-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-6">
+                    <div class="frame-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-5">
                         <div>
-                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-indigoBrand mb-1">Employee Desk</p>
+                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-blueBrand mb-1">Employee Desk</p>
                             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
                                 Good evening, Alex.
                             </h1>
@@ -258,7 +252,7 @@
                         </div>
 
                         <!-- Live Shift Clock-In Widget -->
-                        <div class="flex items-center gap-4 bg-pBlueSoft border border-pBlue rounded-xl p-3.5">
+                        <div class="flex items-center gap-4 bg-pSkySoft border border-pSky rounded-xl p-3.5">
                             <div>
                                 <p class="font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Shift Timer</p>
                                 <p id="shiftTimer" class="font-mono text-xl font-extrabold tabular text-ink leading-tight">00:00:00</p>
@@ -279,7 +273,7 @@
                                 <p id="progressPercent" class="text-2xl font-extrabold tabular text-ink mt-0.5">0%</p>
                                 <p id="progressMeta" class="font-mono text-[10px] text-muted mt-0.5 tabular">0 of 0 done</p>
                             </div>
-                            <span class="w-10 h-10 rounded-xl bg-pBlueSoft border border-pBlue text-indigoBrand flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-xl bg-pSkySoft border border-pSky text-blueBrand flex items-center justify-center">
                                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                             </span>
                         </div>
@@ -288,9 +282,9 @@
                             <div>
                                 <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Leave Balance</p>
                                 <p class="text-2xl font-extrabold tabular text-ink mt-0.5">12 days</p>
-                                <p class="font-mono text-[10px] text-violetBrand mt-0.5">8 PTO · 4 Sick</p>
+                                <p class="font-mono text-[10px] text-periBrand font-semibold mt-0.5">8 PTO · 4 Sick</p>
                             </div>
-                            <span class="w-10 h-10 rounded-xl bg-pPurpleSoft border border-[#DDD4FF] text-violetBrand flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-xl bg-pPeri border border-line text-periBrand flex items-center justify-center">
                                 <i data-lucide="plane" class="w-5 h-5"></i>
                             </span>
                         </div>
@@ -323,10 +317,8 @@
                         </button>
                     </form>
 
-                    <!-- Task List + Right Column (Schedule + Announcements) -->
+                    <!-- Task List + Right Column -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-                        <!-- Task Board (8 cols) -->
                         <div class="lg:col-span-8 soft-card rounded-2xl overflow-hidden">
                             <div class="px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-1.5 font-mono text-[10px] font-bold">
@@ -342,23 +334,22 @@
                             <div id="taskList" class="divide-y divide-line"></div>
                         </div>
 
-                        <!-- Right Rail: Today + Announcements (4 cols) -->
                         <div class="lg:col-span-4 space-y-4">
                             <div class="soft-card rounded-2xl p-5">
                                 <div class="flex items-center justify-between mb-3">
                                     <h2 class="text-sm font-extrabold text-ink">Next up today</h2>
-                                    <span class="font-mono text-[10px] font-bold text-indigoBrand">DEC 18</span>
+                                    <span class="font-mono text-[10px] font-bold text-blueBrand">DEC 19</span>
                                 </div>
                                 <div class="space-y-2.5 text-xs">
-                                    <div class="p-3 rounded-xl bg-pBlueSoft border border-pBlue">
-                                        <div class="flex justify-between font-mono text-[10px] font-bold text-indigoBrand mb-1">
+                                    <div class="p-3 rounded-xl bg-pSkySoft border border-pSky">
+                                        <div class="flex justify-between font-mono text-[10px] font-bold text-blueBrand mb-1">
                                             <span>09:30 AM</span><span>30m</span>
                                         </div>
                                         <p class="font-bold text-ink">Frontend daily sync</p>
                                         <p class="text-[11px] text-muted mt-0.5">Google Meet</p>
                                     </div>
-                                    <div class="p-3 rounded-xl bg-pPurpleSoft border border-[#DDD4FF]">
-                                        <div class="flex justify-between font-mono text-[10px] font-bold text-violetBrand mb-1">
+                                    <div class="p-3 rounded-xl bg-pPeri border border-line">
+                                        <div class="flex justify-between font-mono text-[10px] font-bold text-periBrand mb-1">
                                             <span>02:00 PM</span><span>45m</span>
                                         </div>
                                         <p class="font-bold text-ink">UI draft review with PM</p>
@@ -367,7 +358,6 @@
                                 </div>
                             </div>
 
-                            <!-- Company Announcements -->
                             <div class="soft-card rounded-2xl p-5">
                                 <div class="flex items-center justify-between mb-3">
                                     <h2 class="text-sm font-extrabold text-ink">Company Notices</h2>
@@ -442,7 +432,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div class="soft-card rounded-2xl p-5 flex flex-col justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-pBlue text-indigoBrand font-mono font-bold text-xs flex items-center justify-center">PM</div>
+                                <div class="w-10 h-10 rounded-xl bg-pSky text-blueBrand font-mono font-bold text-xs flex items-center justify-center">PM</div>
                                 <div>
                                     <p class="text-sm font-extrabold text-ink">Project Manager</p>
                                     <p class="font-mono text-[10px] text-muted">Product & Sprints</p>
@@ -455,7 +445,7 @@
 
                         <div class="soft-card rounded-2xl p-5 flex flex-col justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-pPurple text-violetBrand font-mono font-bold text-xs flex items-center justify-center">HR</div>
+                                <div class="w-10 h-10 rounded-xl bg-pPeri text-periBrand font-mono font-bold text-xs flex items-center justify-center">HR</div>
                                 <div>
                                     <p class="text-sm font-extrabold text-ink">HR & Payroll</p>
                                     <p class="font-mono text-[10px] text-muted">Leaves & Benefits</p>
@@ -506,7 +496,7 @@
     <script>
         lucide.createIcons();
 
-        // ----- Attendance Clock In / Out (Persisted) -----
+        // Attendance Clock In / Out
         const SHIFT_KEY = 'placeholder_shift_start';
         let shiftInterval = null;
 
@@ -557,53 +547,53 @@
             updateShiftUI();
         }
 
-        // ----- Leave Requests (Persisted) -----
+        // Leave Requests
         const LEAVE_KEY = 'placeholder_leave_requests';
         let leaves = JSON.parse(localStorage.getItem(LEAVE_KEY) || 'null') || [
             { id: 1, type: 'Vacation Leave (PTO)', start: '2026-12-26', end: '2026-12-27', status: 'Pending' }
         ];
 
         function renderLeaves() {
-            const el = document.getElementById('leaveList');
-            el.innerHTML = leaves.map(l => `
+            document.getElementById('leaveList').innerHTML = leaves.map(l => `
                 <div class="p-3.5 rounded-xl bg-canvas border border-line flex items-center justify-between gap-3">
                     <div>
                         <p class="font-bold text-ink">${escapeHtml(l.type)}</p>
                         <p class="font-mono text-[10px] text-muted mt-0.5">${l.start} → ${l.end}</p>
                     </div>
-                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]">${l.status}</span>
+                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-pPeri text-blueBrand border border-line">${l.status}</span>
                 </div>
             `).join('');
         }
 
         function submitLeaveRequest(e) {
             e.preventDefault();
-            const type = document.getElementById('leaveType').value;
-            const start = document.getElementById('leaveStart').value;
-            const end = document.getElementById('leaveEnd').value;
-            leaves.unshift({ id: Date.now(), type, start, end, status: 'Pending' });
+            leaves.unshift({
+                id: Date.now(),
+                type: document.getElementById('leaveType').value,
+                start: document.getElementById('leaveStart').value,
+                end: document.getElementById('leaveEnd').value,
+                status: 'Pending'
+            });
             localStorage.setItem(LEAVE_KEY, JSON.stringify(leaves));
             e.target.reset();
             renderLeaves();
             showToast('Leave request submitted');
         }
 
-        // ----- Tasks (Persisted) -----
+        // Tasks
         const STORAGE_KEY = 'placeholder_user_tasks_v2';
         const NOTE_KEY = 'placeholder_user_scratchpad';
         const defaultTasks = [
             { id: 1, title: 'Send updated HTML templates to backend', project: 'Portal UI', priority: 'High', due: 'Today', done: false },
             { id: 2, title: 'Verify login screen mobile responsiveness', project: 'Auth Flow', priority: 'High', due: 'Today', done: false },
-            { id: 3, title: 'Convert sidebar layout into reusable component', project: 'Portal UI', priority: 'Normal', due: 'Dec 19', done: false },
+            { id: 3, title: 'Convert sidebar layout into reusable component', project: 'Portal UI', priority: 'Normal', due: 'Dec 20', done: false },
             { id: 4, title: 'Document color tokens for the dev team', project: 'Design System', priority: 'Normal', due: 'Dec 21', done: false }
         ];
 
         let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultTasks;
         let currentFilter = 'all';
 
-        function saveTasks() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        }
+        function saveTasks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
 
         function renderTasks() {
             const q = document.getElementById('searchInput').value.toLowerCase();
@@ -623,13 +613,13 @@
                     <div class="group px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-canvas/70 transition">
                         <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
                             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})"
-                                class="mt-0.5 w-4 h-4 rounded accent-[#0B1221] shrink-0">
+                                class="mt-0.5 w-4 h-4 rounded accent-[#0B1528] shrink-0">
                             <div class="min-w-0">
                                 <p class="text-xs font-bold ${t.done ? 'line-through text-muted' : 'text-ink'} truncate">${escapeHtml(t.title)}</p>
                                 <div class="flex items-center gap-2 mt-1 font-mono text-[10px]">
                                     <span class="text-muted">${escapeHtml(t.project)}</span>
                                     <span class="text-line">·</span>
-                                    <span class="${t.priority === 'High' ? 'text-violetBrand bg-pPurpleSoft border-[#DDD4FF]' : 'text-indigoBrand bg-pBlueSoft border-pBlue'} border px-1.5 py-0.5 rounded font-bold">${t.priority}</span>
+                                    <span class="${t.priority === 'High' ? 'text-periBrand bg-pPeri border-line' : 'text-blueBrand bg-pSkySoft border-pSky'} border px-1.5 py-0.5 rounded font-bold">${t.priority}</span>
                                     <span class="text-muted">${t.due}</span>
                                 </div>
                             </div>
@@ -658,9 +648,14 @@
             e.preventDefault();
             const title = document.getElementById('newTaskTitle').value.trim();
             if (!title) return;
-            const project = document.getElementById('newTaskProject').value.trim() || 'General';
-            const priority = document.getElementById('newTaskPriority').value;
-            tasks.unshift({ id: Date.now(), title, project, priority, due: 'Today', done: false });
+            tasks.unshift({
+                id: Date.now(),
+                title,
+                project: document.getElementById('newTaskProject').value.trim() || 'General',
+                priority: document.getElementById('newTaskPriority').value,
+                due: 'Today',
+                done: false
+            });
             e.target.reset();
             saveTasks();
             renderTasks();
@@ -692,17 +687,13 @@
 
         function setFilter(filter, btn) {
             currentFilter = filter;
-            document.querySelectorAll('.filter-tab').forEach(b => {
-                b.className = 'filter-tab px-3 py-1.5 rounded-lg text-muted hover:bg-canvas';
-            });
+            document.querySelectorAll('.filter-tab').forEach(b => b.className = 'filter-tab px-3 py-1.5 rounded-lg text-muted hover:bg-canvas');
             btn.className = 'filter-tab px-3 py-1.5 rounded-lg bg-ink text-white';
             renderTasks();
         }
 
-        // ----- Focus Timer -----
-        let timerMinutes = 25;
-        let secondsLeft = 25 * 60;
-        let timerInterval = null;
+        // Focus Timer
+        let timerMinutes = 25, secondsLeft = 25 * 60, timerInterval = null;
 
         function updateTimerDisplay() {
             const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -711,10 +702,8 @@
         }
 
         function setTimerPreset(mins) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            timerMinutes = mins;
-            secondsLeft = mins * 60;
+            clearInterval(timerInterval); timerInterval = null;
+            timerMinutes = mins; secondsLeft = mins * 60;
             document.getElementById('timerToggleBtn').textContent = 'Start';
             updateTimerDisplay();
         }
@@ -722,28 +711,20 @@
         function toggleTimer() {
             const btn = document.getElementById('timerToggleBtn');
             if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
+                clearInterval(timerInterval); timerInterval = null;
                 btn.textContent = 'Resume';
             } else {
                 btn.textContent = 'Pause';
                 timerInterval = setInterval(() => {
-                    if (secondsLeft > 0) {
-                        secondsLeft--;
-                        updateTimerDisplay();
-                    } else {
-                        clearInterval(timerInterval);
-                        timerInterval = null;
-                        btn.textContent = 'Start';
-                        showToast('Focus session complete!');
-                    }
+                    if (secondsLeft > 0) { secondsLeft--; updateTimerDisplay(); }
+                    else { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Start'; showToast('Focus session complete!'); }
                 }, 1000);
             }
         }
 
         function resetTimer() { setTimerPreset(timerMinutes); }
 
-        // ----- Scratchpad -----
+        // Scratchpad
         document.getElementById('scratchpadArea').value = localStorage.getItem(NOTE_KEY) || '';
         let saveNoteTimer = null;
         function saveNote() {
@@ -756,17 +737,14 @@
             }, 250);
         }
 
-        // ----- Sidebar & Navigation -----
+        // Sidebar & Nav
         function handleSidebarToggle() {
             if (window.innerWidth < 1024) toggleMobileSidebar();
             else toggleDesktopSidebar();
         }
-        function toggleDesktopSidebar() {
-            document.getElementById('sidebar').classList.toggle('collapsed');
-        }
+        function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
         function toggleMobileSidebar() {
-            const sb = document.getElementById('sidebar');
-            const bd = document.getElementById('mobileBackdrop');
+            const sb = document.getElementById('sidebar'), bd = document.getElementById('mobileBackdrop');
             const closed = sb.classList.contains('-translate-x-full');
             sb.classList.toggle('-translate-x-full', !closed);
             bd.classList.toggle('hidden', !closed);
@@ -783,9 +761,7 @@
             if (window.innerWidth < 1024) toggleMobileSidebar();
         }
 
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => showToast(`Copied ${text}`));
-        }
+        function copyText(text) { navigator.clipboard.writeText(text).then(() => showToast(`Copied ${text}`)); }
 
         document.addEventListener('keydown', (e) => {
             if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
@@ -801,25 +777,19 @@
                 ' · ' +
                 now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         }
-        updateClock();
-        setInterval(updateClock, 30000);
+        updateClock(); setInterval(updateClock, 30000);
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
+        function escapeHtml(str) { return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
         let toastTimer = null;
         function showToast(msg) {
             const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('opacity-0');
+            t.textContent = msg; t.classList.remove('opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800);
         }
 
-        updateShiftUI();
-        renderLeaves();
-        renderTasks();
+        updateShiftUI(); renderLeaves(); renderTasks();
     </script>
 </body>
 </html>
