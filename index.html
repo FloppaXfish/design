@@ -53,13 +53,17 @@
         .primary-btn {
             background-color: #3451D1;
             color: #FFFFFF;
-            transition: background-color 0.15s ease, transform 0.1s ease;
+            transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
         }
-        .primary-btn:hover {
+        .primary-btn:hover:not(:disabled) {
             background-color: #2640B8;
         }
-        .primary-btn:active {
+        .primary-btn:active:not(:disabled) {
             transform: scale(0.99);
+        }
+        .primary-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
         .input-error {
             border-color: #E11D48 !important;
@@ -67,9 +71,9 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex items-center justify-center p-4">
+<body class="font-sans antialiased min-h-[100dvh] flex items-center justify-center px-4 py-8 overflow-y-auto">
 
-    <main class="frame-card w-full max-w-[400px] bg-white rounded-2xl p-6 sm:p-8">
+    <main class="frame-card w-full max-w-[400px] bg-white rounded-2xl p-6 sm:p-8 my-auto">
 
         <!-- Top Back Link (shown only on Step 2: Password) -->
         <div id="stepBackLink" class="hidden mb-4">
@@ -128,7 +132,7 @@
             <form novalidate onsubmit="goToPasswordStep(event)" class="space-y-3.5">
                 <div>
                     <label for="emailInput" class="block text-xs font-semibold text-ink mb-1.5">Email</label>
-                    <input id="emailInput" type="email" value="user@placeholder.ph"
+                    <input id="emailInput" type="email" autocomplete="email" value="user@placeholder.ph"
                         placeholder="name@placeholder.ph" oninput="clearError('emailInput', 'emailError')"
                         class="w-full h-11 px-3.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-blueBrand focus:ring-2 focus:ring-blueBrand/15 transition">
                     <p id="emailError" class="hidden mt-1.5 text-[11px] font-semibold text-rose-600 flex items-center gap-1">
@@ -177,7 +181,7 @@
                         </a>
                     </div>
                     <div class="relative">
-                        <input id="passwordInput" type="password" placeholder="Enter your password" oninput="clearError('passwordInput', 'passwordError')"
+                        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" oninput="clearError('passwordInput', 'passwordError')"
                             class="w-full h-11 pl-3.5 pr-10 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-blueBrand focus:ring-2 focus:ring-blueBrand/15 transition">
                         <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
                             class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink transition">
@@ -190,7 +194,7 @@
                     </p>
                 </div>
 
-                <button type="submit" class="primary-btn w-full h-11 rounded-xl text-sm font-bold">
+                <button id="signInBtn" type="submit" class="primary-btn w-full h-11 rounded-xl text-sm font-bold">
                     Sign In
                 </button>
             </form>
@@ -291,11 +295,15 @@
                 return;
             }
 
+            const btn = document.getElementById('signInBtn');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+
             const isAdmin = enteredEmail.toLowerCase().includes('admin');
             showToast(isAdmin ? 'Signing in to Admin OS...' : 'Signing in...');
             setTimeout(() => {
                 window.location.href = isAdmin ? 'admin-dashboard.html' : 'user-dashboard.html';
-            }, 400);
+            }, 450);
         }
 
         let toastTimer = null;
