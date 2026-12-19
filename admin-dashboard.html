@@ -19,16 +19,15 @@
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        canvas: '#F3F6FD',
-                        ink: '#0B1221',
-                        muted: '#64748B',
-                        line: '#D6E2F5',
-                        pBlue: '#DCE8FF',
-                        pBlueSoft: '#EEF4FF',
-                        pPurple: '#E9E0FF',
-                        pPurpleSoft: '#F6F2FF',
-                        indigoBrand: '#434CE8',
-                        violetBrand: '#7C5CFF',
+                        canvas: '#F2F6FE',
+                        ink: '#0B1528',
+                        muted: '#5A6B89',
+                        line: '#D3E0F7',
+                        pSky: '#DCE7FE',
+                        pSkySoft: '#EBF2FF',
+                        pPeri: '#E6EBFE',
+                        blueBrand: '#3451D1',
+                        periBrand: '#5D6BE0',
                     }
                 }
             }
@@ -37,38 +36,38 @@
 
     <style>
         body {
-            background-color: #F3F6FD;
-            background-image: radial-gradient(#C7D7FE 1.15px, transparent 1.15px);
+            background-color: #F2F6FE;
+            background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px);
             background-size: 24px 24px;
-            color: #0B1221;
+            color: #0B1528;
         }
         .tabular { font-variant-numeric: tabular-nums; }
         .frame-card {
             background: #FFFFFF;
-            border: 1px solid #0B1221;
-            box-shadow: 5px 5px 0 #DCE8FF;
+            border: 1px solid #0B1528;
+            box-shadow: 5px 5px 0 #DCE7FE;
         }
         .soft-card {
             background: #FFFFFF;
-            border: 1px solid #D6E2F5;
-            box-shadow: 0 2px 0 rgba(11, 18, 33, 0.04);
+            border: 1px solid #D3E0F7;
+            box-shadow: 0 2px 0 rgba(11, 21, 40, 0.04);
         }
         .tactile-btn {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
             transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
         }
         .tactile-btn:hover {
-            background-color: #434CE8;
-            box-shadow: 3px 3px 0 #7C5CFF;
+            background-color: #3451D1;
+            box-shadow: 3px 3px 0 #8BA0F2;
             transform: translate(-1.5px, -1.5px);
         }
         .tactile-btn:active {
-            box-shadow: 0 0 0 #7C5CFF;
+            box-shadow: 0 0 0 #8BA0F2;
             transform: translate(0, 0);
         }
         .nav-active {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
         }
         .funnel-bar {
@@ -76,35 +75,27 @@
         }
         .funnel-bar:hover {
             transform: translateX(4px);
-            background-color: #F8FAFF;
-            border-color: #0B1221;
+            background-color: #F6F9FF;
+            border-color: #0B1528;
         }
         .funnel-bar.active-stage {
-            border-color: #434CE8 !important;
-            background-color: #EEF4FF !important;
-            box-shadow: 3px 3px 0 #DCE8FF;
+            border-color: #3451D1 !important;
+            background-color: #EBF2FF !important;
+            box-shadow: 3px 3px 0 #DCE7FE;
         }
         .page-section { display: none; }
         .page-section.active { display: block; }
 
-        #dealDrawer {
-            transition: transform 0.28s cubic-bezier(.22,1,.36,1);
-        }
-        #sidebar {
-            transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        #dealDrawer { transition: transform 0.28s cubic-bezier(.22,1,.36,1); }
+        #sidebar { transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
         #sidebar.collapsed { width: 76px; }
         #sidebar.collapsed .sb-hide { display: none; }
-        #sidebar.collapsed .sb-center {
-            justify-content: center;
-            padding-left: 0;
-            padding-right: 0;
-        }
+        #sidebar.collapsed .sb-center { justify-content: center; padding-left: 0; padding-right: 0; }
         #sidebar.collapsed .sb-collapse-btn { transform: rotate(180deg); }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #C7D7FE; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: #C2D4F8; border-radius: 999px; }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -115,9 +106,9 @@
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             <span class="text-ink font-semibold">Admin OS Online</span>
             <span class="hidden sm:inline text-line">|</span>
-            <span id="tickerPending" class="hidden sm:inline text-violetBrand font-semibold">0 pending approvals</span>
+            <span id="tickerPending" class="hidden sm:inline text-periBrand font-semibold">0 pending approvals</span>
         </div>
-        <div id="liveClock" class="tabular font-semibold text-ink">Dec 18, 2026</div>
+        <div id="liveClock" class="tabular font-semibold text-ink">Dec 19, 2026</div>
     </div>
 
     <!-- Backdrops -->
@@ -126,20 +117,17 @@
 
     <div class="flex-1 flex">
 
-        <!-- ========================================================= -->
-        <!-- COLLAPSIBLE SIDEBAR (Matches user-dashboard.html)         -->
-        <!-- ========================================================= -->
+        <!-- COLLAPSIBLE SIDEBAR -->
         <aside id="sidebar" class="w-64 shrink-0 bg-white border-r border-line flex flex-col justify-between fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:sticky lg:top-8 lg:h-[calc(100vh-2rem)]">
             <div>
-                <!-- Brand + Edge Collapse -->
                 <div class="sb-center h-16 px-5 border-b border-line flex items-center justify-between relative">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-indigoBrand text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-blueBrand text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
                             P
                         </div>
                         <div class="sb-hide leading-tight">
                             <p class="font-extrabold text-sm tracking-tight text-ink">PLACEHOLDER</p>
-                            <p class="font-mono text-[9px] font-semibold uppercase tracking-widest text-indigoBrand">Admin OS</p>
+                            <p class="font-mono text-[9px] font-semibold uppercase tracking-widest text-blueBrand">Admin OS</p>
                         </div>
                     </div>
 
@@ -148,12 +136,11 @@
                     </button>
 
                     <button onclick="toggleDesktopSidebar()" title="Collapse sidebar"
-                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-ink text-ink hover:bg-pBlueSoft items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
+                        class="sb-collapse-btn hidden lg:flex w-6 h-6 rounded-full bg-white border border-ink text-ink hover:bg-pSkySoft items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 z-50">
                         <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
 
-                <!-- Navigation -->
                 <div class="p-3.5 space-y-5 overflow-y-auto">
                     <div>
                         <p class="sb-hide px-3 mb-2 font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Operations</p>
@@ -172,7 +159,7 @@
                                     <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
                                     <span class="sb-hide">Approvals</span>
                                 </span>
-                                <span id="sidebarPendingBadge" class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]">2</span>
+                                <span id="sidebarPendingBadge" class="sb-hide font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-pPeri text-blueBrand border border-line">2</span>
                             </button>
                             <button onclick="switchPage('staff', this, 'Team & Access')" title="Team & Access"
                                 class="nav-item sb-center w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-canvas transition">
@@ -195,7 +182,7 @@
                         <p class="sb-hide px-3 mb-2 font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Quick Actions</p>
                         <div class="space-y-1">
                             <button onclick="openNewDealModal()" title="New Deal"
-                                class="sb-center w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-indigoBrand hover:bg-pBlueSoft transition">
+                                class="sb-center w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-blueBrand hover:bg-pSkySoft transition">
                                 <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
                                 <span class="sb-hide">New Deal</span>
                             </button>
@@ -219,20 +206,20 @@
 
             <!-- Quota + Admin Footer -->
             <div class="p-3.5 space-y-3 border-t border-line">
-                <div class="sb-hide p-3 rounded-xl bg-pBlueSoft border border-pBlue">
+                <div class="sb-hide p-3 rounded-xl bg-pSkySoft border border-pSky">
                     <div class="flex items-center justify-between font-mono text-[10px] font-bold mb-1.5">
                         <span class="text-ink uppercase tracking-wider">FY Quota</span>
-                        <span class="text-indigoBrand tabular">85%</span>
+                        <span class="text-blueBrand tabular">85%</span>
                     </div>
                     <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                        <div class="w-[85%] h-full bg-indigoBrand"></div>
+                        <div class="w-[85%] h-full bg-blueBrand"></div>
                     </div>
                     <p class="font-mono text-[10px] text-muted mt-1.5">$3.6M / $4.25M goal</p>
                 </div>
 
                 <div class="sb-center flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-canvas transition">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-lg bg-pPurple text-violetBrand border border-[#DDD4FF] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-pPeri text-blueBrand border border-line font-mono font-bold text-xs flex items-center justify-center shrink-0">
                             AD
                         </div>
                         <div class="sb-hide leading-tight truncate">
@@ -247,12 +234,9 @@
             </div>
         </aside>
 
-        <!-- ========================================================= -->
-        <!-- MAIN COLUMN                                               -->
-        <!-- ========================================================= -->
+        <!-- MAIN COLUMN -->
         <div class="flex-1 flex flex-col min-w-0">
 
-            <!-- Slim Top Bar -->
             <header class="h-14 px-4 sm:px-6 border-b border-line bg-white/85 backdrop-blur flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <button onclick="handleSidebarToggle()" class="w-8 h-8 rounded-lg border border-line bg-white hover:border-ink text-ink flex items-center justify-center transition" title="Toggle sidebar">
@@ -284,13 +268,12 @@
 
             <main class="flex-1 max-w-[1400px] w-full mx-auto p-5 sm:p-6">
 
-                <!-- 1. REVENUE OS (Default) -->
+                <!-- 1. REVENUE OS -->
                 <section id="section-revenue" class="page-section active space-y-5">
 
-                    <!-- Header + Period Switcher -->
                     <div class="frame-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
                         <div>
-                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-indigoBrand mb-1">Admin Command</p>
+                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-blueBrand mb-1">Admin Command</p>
                             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
                                 Sales Team Dashboard
                             </h1>
@@ -308,37 +291,37 @@
 
                     <!-- 4 KPI Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-indigoBrand">
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-blueBrand">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Total Sales</span>
-                                <span class="w-8 h-8 rounded-lg bg-pBlueSoft border border-pBlue text-indigoBrand flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-pSkySoft border border-pSky text-blueBrand flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
                             </div>
                             <p id="kpiSales" class="text-3xl font-extrabold tracking-tight tabular text-ink">$3.6M</p>
                             <p class="font-mono text-[10px] text-emerald-700 font-bold mt-2">+14.2% vs prior period</p>
                         </div>
 
-                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-violetBrand">
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-periBrand">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Open Pipeline</span>
-                                <span class="w-8 h-8 rounded-lg bg-pPurpleSoft border border-[#DDD4FF] text-violetBrand flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-pPeri border border-line text-periBrand flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
                             </div>
                             <p id="kpiPipeline" class="text-3xl font-extrabold tracking-tight tabular text-ink">$1.2M</p>
-                            <p id="kpiOppCount" class="font-mono text-[10px] text-violetBrand font-bold mt-2">5 deals live</p>
+                            <p id="kpiOppCount" class="font-mono text-[10px] text-periBrand font-bold mt-2">5 deals live</p>
                         </div>
 
-                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-blue-400">
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-sky-500">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Weighted Forecast</span>
-                                <span class="w-8 h-8 rounded-lg bg-pBlueSoft border border-pBlue text-blue-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-pSkySoft border border-pSky text-sky-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
                             </div>
                             <p id="kpiExpected" class="text-3xl font-extrabold tracking-tight tabular text-ink">$824K</p>
                             <p class="font-mono text-[10px] text-muted mt-2">Based on stage probability</p>
                         </div>
 
-                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-[#B9A4FF]">
+                        <div class="soft-card rounded-2xl p-5 border-t-2 border-t-[#8BA0F2]">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">Avg. Deal Size</span>
-                                <span class="w-8 h-8 rounded-lg bg-pPurpleSoft border border-[#DDD4FF] text-indigoBrand flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-pPeri border border-line text-blueBrand flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
                             </div>
                             <p id="kpiAvg" class="text-3xl font-extrabold tracking-tight tabular text-ink">$242K</p>
                             <p class="font-mono text-[10px] text-muted mt-2">28d median close cycle</p>
@@ -354,8 +337,8 @@
                                     <p class="text-xs text-muted">Closed revenue trend overlaid against targets</p>
                                 </div>
                                 <div class="flex items-center gap-3 font-mono text-[10px] font-bold text-muted bg-canvas border border-line px-3 py-1.5 rounded-lg">
-                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigoBrand"></span>Closed</span>
-                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B9A4FF]"></span>Target</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blueBrand"></span>Closed</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#8BA0F2]"></span>Target</span>
                                 </div>
                             </div>
                             <div class="relative h-64 w-full">
@@ -369,7 +352,7 @@
                                     <h2 class="text-base font-extrabold text-ink">Pipeline by Stage</h2>
                                     <p class="text-xs text-muted">Click a stage to filter deals</p>
                                 </div>
-                                <button id="clearStageBtn" onclick="setStageFilter(null)" class="hidden font-mono text-[10px] font-bold text-indigoBrand bg-pBlueSoft border border-pBlue px-2 py-0.5 rounded">Clear</button>
+                                <button id="clearStageBtn" onclick="setStageFilter(null)" class="hidden font-mono text-[10px] font-bold text-blueBrand bg-pSkySoft border border-pSky px-2 py-0.5 rounded">Clear</button>
                             </div>
                             <div id="stageFunnel" class="space-y-2.5"></div>
                         </div>
@@ -424,7 +407,7 @@
                     </div>
                 </section>
 
-                <!-- 2. LEAVE APPROVALS (Connects to Employee Portal!) -->
+                <!-- 2. LEAVE APPROVALS -->
                 <section id="section-approvals" class="page-section space-y-5">
                     <div>
                         <h1 class="text-2xl font-extrabold tracking-tight text-ink">Leave Approvals</h1>
@@ -433,7 +416,7 @@
                     <div id="approvalsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
 
-                <!-- 3. TEAM & ACCESS MANAGEMENT -->
+                <!-- 3. TEAM & ACCESS -->
                 <section id="section-staff" class="page-section space-y-5">
                     <div>
                         <h1 class="text-2xl font-extrabold tracking-tight text-ink">Team & Access</h1>
@@ -456,7 +439,7 @@
                     </div>
                 </section>
 
-                <!-- 4. COMPANY NOTICES PUBLISHER -->
+                <!-- 4. COMPANY NOTICES -->
                 <section id="section-notices" class="page-section space-y-5">
                     <div>
                         <h1 class="text-2xl font-extrabold tracking-tight text-ink">Company Notices</h1>
@@ -500,18 +483,18 @@
             </div>
 
             <div class="mt-5 space-y-4">
-                <div class="p-4 rounded-xl bg-pBlueSoft border border-pBlue flex items-center justify-between">
-                    <span class="font-mono text-[11px] font-bold uppercase text-indigoBrand">Value</span>
+                <div class="p-4 rounded-xl bg-pSkySoft border border-pSky flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-bold uppercase text-blueBrand">Value</span>
                     <span id="drawerAmount" class="text-2xl font-extrabold tabular text-ink">$0</span>
                 </div>
 
                 <div>
                     <div class="flex justify-between font-mono text-[11px] mb-1.5">
                         <span class="text-muted">Win Probability</span>
-                        <span id="drawerProb" class="font-bold text-indigoBrand tabular">0%</span>
+                        <span id="drawerProb" class="font-bold text-blueBrand tabular">0%</span>
                     </div>
                     <div class="w-full h-2 bg-canvas border border-line rounded-full overflow-hidden">
-                        <div id="drawerProbBar" class="h-full bg-indigoBrand transition-all duration-300" style="width:0%"></div>
+                        <div id="drawerProbBar" class="h-full bg-blueBrand transition-all duration-300" style="width:0%"></div>
                     </div>
                 </div>
 
@@ -598,10 +581,10 @@
                 <kbd class="font-mono text-[10px] text-muted bg-canvas border border-line px-1.5 py-0.5 rounded">ESC</kbd>
             </div>
             <div id="cmdList" class="p-2 text-xs space-y-0.5">
-                <button onclick="closeCmd(); openNewDealModal()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Create new deal</span><span class="text-muted font-mono text-[10px]">Deal</span></button>
-                <button onclick="closeCmd(); exportCSV()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Export active deals to CSV</span><span class="text-muted font-mono text-[10px]">CSV</span></button>
-                <button onclick="closeCmd(); switchPage('approvals', document.querySelectorAll('.nav-item')[1], 'Approvals')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Open leave approvals</span><span class="text-muted font-mono text-[10px]">HR</span></button>
-                <button onclick="closeCmd(); switchPage('staff', document.querySelectorAll('.nav-item')[2], 'Team & Access')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pBlueSoft text-left font-semibold text-ink"><span>Manage team & access</span><span class="text-muted font-mono text-[10px]">Team</span></button>
+                <button onclick="closeCmd(); openNewDealModal()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pSkySoft text-left font-semibold text-ink"><span>Create new deal</span><span class="text-muted font-mono text-[10px]">Deal</span></button>
+                <button onclick="closeCmd(); exportCSV()" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pSkySoft text-left font-semibold text-ink"><span>Export active deals to CSV</span><span class="text-muted font-mono text-[10px]">CSV</span></button>
+                <button onclick="closeCmd(); switchPage('approvals', document.querySelectorAll('.nav-item')[1], 'Approvals')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pSkySoft text-left font-semibold text-ink"><span>Open leave approvals</span><span class="text-muted font-mono text-[10px]">HR</span></button>
+                <button onclick="closeCmd(); switchPage('staff', document.querySelectorAll('.nav-item')[2], 'Team & Access')" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-pSkySoft text-left font-semibold text-ink"><span>Manage team & access</span><span class="text-muted font-mono text-[10px]">Team</span></button>
             </div>
         </div>
     </div>
@@ -625,7 +608,7 @@
             { id: 5, account: 'Northstar Systems', initials: 'NS', amount: 185000, stage: 'Prospecting', source: 'Partner Referral', owner: 'Chris T.', prob: 25 }
         ];
 
-        // ----- Leave Approvals -----
+        // Leave Approvals
         let approvals = [
             { id: 101, employee: 'Alex M.', type: 'Vacation Leave (PTO)', dates: '2026-12-26 → 2026-12-27', status: 'Pending' },
             { id: 102, employee: 'Sam R.', type: 'Sick Leave', dates: '2026-12-21', status: 'Pending' }
@@ -641,14 +624,14 @@
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : a.status === 'Declined'
                         ? 'bg-rose-50 text-rose-700 border-rose-200'
-                        : 'bg-pPurpleSoft text-violetBrand border-[#DDD4FF]';
+                        : 'bg-pPeri text-blueBrand border-line';
                 return `
                     <div class="soft-card rounded-2xl p-5 flex flex-col justify-between gap-4">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <p class="text-sm font-extrabold text-ink">${a.employee}</p>
                                 <p class="text-xs text-muted mt-0.5">${a.type}</p>
-                                <p class="font-mono text-[10px] text-indigoBrand font-bold mt-1.5">${a.dates}</p>
+                                <p class="font-mono text-[10px] text-blueBrand font-bold mt-1.5">${a.dates}</p>
                             </div>
                             <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded border ${badgeCls}">${a.status}</span>
                         </div>
@@ -669,7 +652,7 @@
             showToast(`${item.employee} request ${status.toLowerCase()}`);
         }
 
-        // ----- Staff Directory & Access -----
+        // Staff Directory
         let staff = [
             { id: 1, name: 'Alex M.', email: 'user@placeholder.ph', role: 'User', active: true },
             { id: 2, name: 'Jamie D.', email: 'admin@placeholder.ph', role: 'Admin', active: true },
@@ -685,7 +668,7 @@
                         <p class="font-mono text-[10px] text-muted">${s.email}</p>
                     </td>
                     <td class="px-4 py-3.5">
-                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${s.role === 'Admin' ? 'bg-pPurpleSoft text-violetBrand border-[#DDD4FF]' : 'bg-pBlueSoft text-indigoBrand border-pBlue'}">${s.role}</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${s.role === 'Admin' ? 'bg-pPeri text-periBrand border-line' : 'bg-pSkySoft text-blueBrand border-pSky'}">${s.role}</span>
                     </td>
                     <td class="px-4 py-3.5">
                         <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${s.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">${s.active ? 'Active' : 'Suspended'}</span>
@@ -700,17 +683,15 @@
         function toggleRole(id) {
             const s = staff.find(x => x.id === id);
             s.role = s.role === 'Admin' ? 'User' : 'Admin';
-            renderStaff();
-            showToast(`${s.name} is now ${s.role}`);
+            renderStaff(); showToast(`${s.name} is now ${s.role}`);
         }
         function toggleActive(id) {
             const s = staff.find(x => x.id === id);
             s.active = !s.active;
-            renderStaff();
-            showToast(`${s.name} ${s.active ? 'restored' : 'suspended'}`);
+            renderStaff(); showToast(`${s.name} ${s.active ? 'restored' : 'suspended'}`);
         }
 
-        // ----- Company Notices -----
+        // Notices
         let notices = [
             { id: 1, title: 'Holiday Schedule Updated', body: 'Office closed Dec 24–25 and Jan 1. File leaves before Dec 20.', date: 'Dec 18, 2026' },
             { id: 2, title: 'Submit Timesheets Early', body: 'Dec 25 cutoff for the Dec 30 payroll release.', date: 'Dec 16, 2026' }
@@ -729,34 +710,29 @@
 
         function publishNotice(e) {
             e.preventDefault();
-            const title = document.getElementById('noticeTitle').value.trim();
-            const body = document.getElementById('noticeBody').value.trim();
-            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            notices.unshift({ id: Date.now(), title, body, date });
-            e.target.reset();
-            renderNotices();
-            showToast('Announcement published');
+            notices.unshift({
+                id: Date.now(),
+                title: document.getElementById('noticeTitle').value.trim(),
+                body: document.getElementById('noticeBody').value.trim(),
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            });
+            e.target.reset(); renderNotices(); showToast('Announcement published');
         }
 
-        // ----- Deals / Revenue OS -----
-        let activeStageFilter = null;
-        let sortDesc = true;
-        let activeDealId = null;
+        // Deals / Revenue OS
+        let activeStageFilter = null, sortDesc = true, activeDealId = null;
 
-        function fmtK(num) {
-            if (num >= 1000000) return '$' + (num / 1000000).toFixed(1) + 'M';
-            return '$' + Math.round(num / 1000) + 'K';
-        }
+        function fmtK(num) { return num >= 1000000 ? '$' + (num / 1000000).toFixed(1) + 'M' : '$' + Math.round(num / 1000) + 'K'; }
 
         function stageBadge(stage) {
-            if (stage === 'Negotiation') return 'bg-pPurpleSoft text-violetBrand border border-[#DDD4FF]';
-            if (stage === 'Proposal' || stage === 'Value Prop') return 'bg-pBlueSoft text-indigoBrand border border-pBlue';
+            if (stage === 'Negotiation') return 'bg-pPeri text-periBrand border border-line';
+            if (stage === 'Proposal' || stage === 'Value Prop') return 'bg-pSkySoft text-blueBrand border border-pSky';
             return 'bg-canvas border border-line text-muted';
         }
 
         function renderFunnel() {
             const widths = ['w-full', 'w-[92%]', 'w-[84%]', 'w-[76%]', 'w-[68%]'];
-            const colors = ['bg-ink', 'bg-indigoBrand', 'bg-violetBrand', 'bg-blue-400', 'bg-[#C4B5FD]'];
+            const colors = ['bg-ink', 'bg-blueBrand', 'bg-periBrand', 'bg-sky-400', 'bg-[#8BA0F2]'];
             document.getElementById('stageFunnel').innerHTML = STAGES.map((stage, i) => {
                 const subset = deals.filter(d => d.stage === stage);
                 const sum = subset.reduce((a, b) => a + b.amount, 0);
@@ -783,9 +759,9 @@
                 .sort((a, b) => sortDesc ? b.amount - a.amount : a.amount - b.amount);
 
             document.getElementById('dealsBody').innerHTML = list.length ? list.map(d => `
-                <tr onclick="openDrawer(${d.id})" class="cursor-pointer hover:bg-pBlueSoft/45 transition">
+                <tr onclick="openDrawer(${d.id})" class="cursor-pointer hover:bg-pSkySoft/60 transition">
                     <td class="px-5 py-3.5 font-bold text-ink flex items-center gap-2.5">
-                        <span class="w-7 h-7 rounded-lg bg-pBlueSoft border border-pBlue text-indigoBrand font-mono font-bold text-[10px] flex items-center justify-center shrink-0">${d.initials}</span>
+                        <span class="w-7 h-7 rounded-lg bg-pSkySoft border border-pSky text-blueBrand font-mono font-bold text-[10px] flex items-center justify-center shrink-0">${d.initials}</span>
                         ${d.account}
                     </td>
                     <td class="px-4 py-3.5"><span class="font-mono text-[10px] px-2 py-0.5 rounded ${stageBadge(d.stage)} font-bold">${d.stage}</span></td>
@@ -805,16 +781,11 @@
             document.getElementById('kpiAvg').textContent = fmtK(avg);
         }
 
-        function setStageFilter(stage) {
-            activeStageFilter = activeStageFilter === stage ? null : stage;
-            renderFunnel();
-            renderDeals();
-        }
+        function setStageFilter(stage) { activeStageFilter = activeStageFilter === stage ? null : stage; renderFunnel(); renderDeals(); }
         function sortByAmount() { sortDesc = !sortDesc; renderDeals(); }
 
         function openDrawer(id) {
-            const d = deals.find(x => x.id === id);
-            if (!d) return;
+            const d = deals.find(x => x.id === id); if (!d) return;
             activeDealId = id;
             document.getElementById('drawerAccount').textContent = d.account;
             document.getElementById('drawerAmount').textContent = '$' + d.amount.toLocaleString();
@@ -831,25 +802,17 @@
             document.getElementById('dealDrawer').classList.add('translate-x-full');
         }
         function advanceDealStage() {
-            const d = deals.find(x => x.id === activeDealId);
-            if (!d) return;
+            const d = deals.find(x => x.id === activeDealId); if (!d) return;
             const idx = STAGES.indexOf(d.stage);
             if (idx < STAGES.length - 1) {
-                d.stage = STAGES[idx + 1];
-                d.prob = STAGE_PROB[d.stage];
+                d.stage = STAGES[idx + 1]; d.prob = STAGE_PROB[d.stage];
                 renderFunnel(); renderDeals(); openDrawer(d.id);
                 showToast(`${d.account} → ${d.stage}`);
             } else showToast('Already in final stage');
         }
 
-        function openNewDealModal() {
-            const m = document.getElementById('newDealModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeNewDealModal() {
-            const m = document.getElementById('newDealModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
+        function openNewDealModal() { const m = document.getElementById('newDealModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeNewDealModal() { const m = document.getElementById('newDealModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function submitNewDeal(e) {
             e.preventDefault();
             const account = document.getElementById('ndAccount').value.trim();
@@ -859,42 +822,31 @@
             const owner = document.getElementById('ndOwner').value.trim();
             const initials = account.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
             deals.unshift({ id: Date.now(), account, initials, amount, stage, source, owner, prob: STAGE_PROB[stage] });
-            e.target.reset();
-            closeNewDealModal(); renderFunnel(); renderDeals();
-            showToast(`Added ${account}`);
+            e.target.reset(); closeNewDealModal(); renderFunnel(); renderDeals(); showToast(`Added ${account}`);
         }
 
         function openCmd() {
-            const m = document.getElementById('cmdModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
+            const m = document.getElementById('cmdModal'); m.classList.remove('hidden'); m.classList.add('flex');
             document.getElementById('cmdInput').value = ''; filterCmds();
             setTimeout(() => document.getElementById('cmdInput').focus(), 50);
         }
-        function closeCmd() {
-            const m = document.getElementById('cmdModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
+        function closeCmd() { const m = document.getElementById('cmdModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function filterCmds() {
             const q = document.getElementById('cmdInput').value.toLowerCase();
-            document.querySelectorAll('.cmd-item').forEach(btn => {
-                btn.style.display = btn.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
-            });
+            document.querySelectorAll('.cmd-item').forEach(btn => btn.style.display = btn.textContent.toLowerCase().includes(q) ? 'flex' : 'none');
         }
 
         function exportCSV() {
             const rows = [['Account', 'Stage', 'Source', 'Owner', 'Amount', 'Probability']];
             deals.forEach(d => rows.push([`"${d.account}"`, d.stage, `"${d.source}"`, `"${d.owner}"`, d.amount, `${d.prob}%`]));
             const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'placeholder_deals_2026.csv';
-            a.click();
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'placeholder_deals_2026.csv'; a.click();
             showToast('Exported CSV');
         }
 
         // Charts
         Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-        Chart.defaults.color = '#64748B';
+        Chart.defaults.color = '#5A6B89';
         Chart.defaults.font.size = 11;
 
         const periodData = {
@@ -908,15 +860,15 @@
             data: {
                 labels: periodData.FY.labels,
                 datasets: [
-                    { label: 'Closed ($K)', data: periodData.FY.closed, borderColor: '#434CE8', backgroundColor: 'rgba(67, 76, 232, 0.08)', borderWidth: 2.5, fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#FFF', pointBorderColor: '#434CE8', pointBorderWidth: 2 },
-                    { label: 'Target ($K)', data: periodData.FY.target, borderColor: '#B9A4FF', borderWidth: 2, borderDash: [5, 5], tension: 0.35, pointRadius: 0 }
+                    { label: 'Closed ($K)', data: periodData.FY.closed, borderColor: '#3451D1', backgroundColor: 'rgba(52, 81, 209, 0.08)', borderWidth: 2.5, fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#FFF', pointBorderColor: '#3451D1', pointBorderWidth: 2 },
+                    { label: 'Target ($K)', data: periodData.FY.target, borderColor: '#8BA0F2', borderWidth: 2, borderDash: [5, 5], tension: 0.35, pointRadius: 0 }
                 ]
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
                 plugins: { legend: { display: false } },
-                scales: { x: { grid: { display: false }, border: { display: false } }, y: { grid: { color: '#EDF2FA' }, border: { display: false } } }
+                scales: { x: { grid: { display: false }, border: { display: false } }, y: { grid: { color: '#EAF0FB' }, border: { display: false } } }
             }
         });
 
@@ -924,7 +876,7 @@
             type: 'doughnut',
             data: {
                 labels: ['West Coast', 'East Coast', 'Midwest', 'Southwest'],
-                datasets: [{ data: [3700, 930, 695, 460], backgroundColor: ['#434CE8', '#7C5CFF', '#60A5FA', '#DDD4FF'], borderWidth: 3, borderColor: '#FFF', hoverOffset: 6 }]
+                datasets: [{ data: [3700, 930, 695, 460], backgroundColor: ['#3451D1', '#5D6BE0', '#60A5FA', '#DCE7FE'], borderWidth: 3, borderColor: '#FFF', hoverOffset: 6 }]
             },
             options: {
                 responsive: true, maintainAspectRatio: false, cutout: '70%',
@@ -937,24 +889,17 @@
             btn.className = 'period-btn px-3.5 py-1.5 rounded-lg bg-ink text-white transition';
             const d = periodData[key];
             document.getElementById('kpiSales').textContent = d.sales;
-            revenueChart.data.labels = d.labels;
-            revenueChart.data.datasets[0].data = d.closed;
-            revenueChart.data.datasets[1].data = d.target;
+            revenueChart.data.labels = d.labels; revenueChart.data.datasets[0].data = d.closed; revenueChart.data.datasets[1].data = d.target;
             revenueChart.update();
         }
 
         // Sidebar & Nav
-        function handleSidebarToggle() {
-            if (window.innerWidth < 1024) toggleMobileSidebar();
-            else toggleDesktopSidebar();
-        }
+        function handleSidebarToggle() { if (window.innerWidth < 1024) toggleMobileSidebar(); else toggleDesktopSidebar(); }
         function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
         function toggleMobileSidebar() {
-            const sb = document.getElementById('sidebar');
-            const bd = document.getElementById('mobileBackdrop');
+            const sb = document.getElementById('sidebar'), bd = document.getElementById('mobileBackdrop');
             const closed = sb.classList.contains('-translate-x-full');
-            sb.classList.toggle('-translate-x-full', !closed);
-            bd.classList.toggle('hidden', !closed);
+            sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
         }
 
         function switchPage(pageId, btn, label) {
@@ -980,27 +925,19 @@
                 ' · ' +
                 now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         }
-        updateClock();
-        setInterval(updateClock, 30000);
+        updateClock(); setInterval(updateClock, 30000);
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
+        function escapeHtml(str) { return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
         let toastTimer = null;
         function showToast(msg) {
             const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('opacity-0');
+            t.textContent = msg; t.classList.remove('opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800);
         }
 
-        renderFunnel();
-        renderDeals();
-        renderApprovals();
-        renderStaff();
-        renderNotices();
+        renderFunnel(); renderDeals(); renderApprovals(); renderStaff(); renderNotices();
     </script>
 </body>
 </html>
