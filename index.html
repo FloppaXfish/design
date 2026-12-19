@@ -18,16 +18,15 @@
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        canvas: '#F3F6FD',
-                        ink: '#0B1221',
-                        muted: '#64748B',
-                        line: '#D6E2F5',
-                        pBlue: '#DCE8FF',
-                        pBlueSoft: '#EEF4FF',
-                        pPurple: '#E9E0FF',
-                        pPurpleSoft: '#F6F2FF',
-                        indigoBrand: '#434CE8',
-                        violetBrand: '#7C5CFF',
+                        canvas: '#F2F6FE',
+                        ink: '#0B1528',
+                        muted: '#5A6B89',
+                        line: '#D3E0F7',
+                        pSky: '#DCE7FE',
+                        pSkySoft: '#EBF2FF',
+                        pPeri: '#E6EBFE',
+                        blueBrand: '#3451D1',
+                        periBrand: '#5D6BE0',
                     }
                 }
             }
@@ -36,35 +35,45 @@
 
     <style>
         body {
-            background-color: #F3F6FD;
-            background-image: radial-gradient(#C7D7FE 1.15px, transparent 1.15px);
+            background-color: #F2F6FE;
+            background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px);
             background-size: 24px 24px;
-            color: #0B1221;
+            color: #0B1528;
         }
         .tactile-btn {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
-            box-shadow: 0 0 0 #7C5CFF;
+            box-shadow: 0 0 0 #5D6BE0;
             transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
         }
         .tactile-btn:hover {
-            background-color: #434CE8;
-            box-shadow: 4px 4px 0 #7C5CFF;
+            background-color: #3451D1;
+            box-shadow: 4px 4px 0 #8BA0F2;
             transform: translate(-2px, -2px);
         }
         .tactile-btn:active {
-            box-shadow: 0 0 0 #7C5CFF;
+            box-shadow: 0 0 0 #8BA0F2;
             transform: translate(0, 0);
         }
+        .sso-btn {
+            background-color: #FFFFFF;
+            border: 1px solid #D3E0F7;
+            transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+        }
+        .sso-btn:hover {
+            border-color: #0B1528;
+            background-color: #EBF2FF;
+            transform: translateY(-1px);
+        }
         .frame-card {
-            box-shadow: 8px 8px 0 #DCE8FF;
+            box-shadow: 8px 8px 0 #DCE7FE;
         }
         .role-active {
-            background-color: #0B1221;
+            background-color: #0B1528;
             color: #FFFFFF;
         }
         .role-active-admin {
-            background-color: #434CE8;
+            background-color: #3451D1;
             color: #FFFFFF;
         }
     </style>
@@ -86,18 +95,18 @@
     <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
         <div class="frame-card w-full max-w-4xl bg-white border border-ink rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-            <!-- LEFT: Minimal Clean Sign-In Form -->
-            <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+            <!-- LEFT: Clean Sign-In Form + SSO Methods -->
+            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
                 <div>
                     <!-- Brand -->
-                    <div class="flex items-center justify-between mb-9">
+                    <div class="flex items-center justify-between mb-7">
                         <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-lg bg-ink text-white font-mono font-bold text-sm flex items-center justify-center">
                                 P
                             </div>
                             <span class="font-extrabold text-sm tracking-tight text-ink">PLACEHOLDER</span>
                         </div>
-                        <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded border border-line bg-pBlueSoft text-indigoBrand font-semibold">
+                        <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded border border-line bg-pSkySoft text-blueBrand font-semibold">
                             Auth
                         </span>
                     </div>
@@ -106,12 +115,12 @@
                     <h1 class="text-3xl font-extrabold tracking-[-0.04em] text-ink leading-none">
                         Welcome back.
                     </h1>
-                    <p class="text-xs text-muted mt-2.5">
-                        Sign in to continue to your workspace dashboard.
+                    <p class="text-xs text-muted mt-2">
+                        Sign in to continue to your workspace.
                     </p>
 
                     <!-- Role Toggle -->
-                    <div class="mt-6 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-canvas border border-line font-mono text-[11px] font-semibold">
+                    <div class="mt-5 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-canvas border border-line font-mono text-[11px] font-semibold">
                         <button type="button" id="roleUser" onclick="setRole('user')"
                             class="role-active h-9 rounded-lg transition">
                             User Portal
@@ -122,10 +131,47 @@
                         </button>
                     </div>
 
+                    <!-- Other Login Methods (SSO) -->
+                    <div class="mt-5 grid grid-cols-3 gap-2">
+                        <button type="button" onclick="ssoLogin('Google')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                            <span class="hidden sm:inline">Google</span>
+                        </button>
+
+                        <button type="button" onclick="ssoLogin('GitHub')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
+                            <svg class="w-4 h-4 shrink-0 fill-ink" viewBox="0 0 24 24">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
+                            </svg>
+                            <span class="hidden sm:inline">GitHub</span>
+                        </button>
+
+                        <button type="button" onclick="ssoLogin('Microsoft')" class="sso-btn h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold text-ink">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                                <path fill="#F25022" d="M1 1h10v10H1z"/>
+                                <path fill="#7FBA00" d="M13 1h10v10H13z"/>
+                                <path fill="#00A4EF" d="M1 13h10v10H1z"/>
+                                <path fill="#FFB900" d="M13 13h10v10H13z"/>
+                            </svg>
+                            <span class="hidden sm:inline">Microsoft</span>
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="my-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+                        <span class="flex-1 h-px bg-line"></span>
+                        <span>or email</span>
+                        <span class="flex-1 h-px bg-line"></span>
+                    </div>
+
                     <!-- Form -->
-                    <form onsubmit="handleLogin(event)" class="mt-5 space-y-4">
+                    <form onsubmit="handleLogin(event)" class="space-y-3.5">
                         <div>
-                            <label class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-muted mb-1.5">
+                            <label class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">
                                 Email Address
                             </label>
                             <input id="emailInput" type="email" required value="user@placeholder.ph"
@@ -134,12 +180,12 @@
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-1.5">
+                            <div class="flex items-center justify-between mb-1">
                                 <label class="font-mono text-[10px] uppercase tracking-wider font-semibold text-muted">
                                     Password
                                 </label>
                                 <a href="#" onclick="event.preventDefault(); showToast('Password reset link sent (demo)')"
-                                    class="font-mono text-[10px] text-indigoBrand hover:underline font-semibold">
+                                    class="font-mono text-[10px] text-blueBrand hover:underline font-semibold">
                                     Forgot?
                                 </a>
                             </div>
@@ -155,27 +201,27 @@
                         </div>
 
                         <label class="flex items-center gap-2 text-xs text-muted cursor-pointer select-none pt-0.5">
-                            <input type="checkbox" checked class="w-4 h-4 rounded accent-[#0B1221]">
+                            <input type="checkbox" checked class="w-4 h-4 rounded accent-[#0B1528]">
                             Keep me signed in
                         </label>
 
                         <button type="submit" id="submitBtn"
-                            class="tactile-btn w-full h-11 rounded-xl text-sm font-bold flex items-center justify-center gap-2 mt-2">
+                            class="tactile-btn w-full h-11 rounded-xl text-sm font-bold flex items-center justify-center gap-2 mt-1">
                             <span>Sign in to User Portal</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </form>
                 </div>
 
-                <p class="font-mono text-[10px] text-muted mt-8">
+                <p class="font-mono text-[10px] text-muted mt-6">
                     Demo credentials pre-filled · Redirects to local dashboard
                 </p>
             </div>
 
             <!-- RIGHT: Bold Typographic Feature Panel -->
-            <div class="lg:col-span-6 bg-pBlueSoft border-t lg:border-t-0 lg:border-l border-ink p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px]">
+            <div class="lg:col-span-6 bg-pPeri border-t lg:border-t-0 lg:border-l border-ink p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px]">
                 <!-- Oversized Watermark -->
-                <div class="pointer-events-none select-none absolute -right-10 -bottom-16 text-[260px] font-extrabold leading-none text-pBlue/80">
+                <div class="pointer-events-none select-none absolute -right-10 -bottom-16 text-[260px] font-extrabold leading-none text-pSky">
                     P
                 </div>
 
@@ -191,11 +237,11 @@
                         Built for<br>focus &amp;<br>speed.
                     </h2>
                     <p id="panelDesc" class="text-xs text-muted max-w-xs mt-4 leading-relaxed">
-                        One clean workspace for your daily tasks, active sprints, and team updates—zero clutter.
+                        One clean workspace for your daily tasks, shift logs, and team updates—zero clutter.
                     </p>
                 </div>
 
-                <div class="relative flex items-center gap-4 pt-4 border-t border-line/90 font-mono text-[11px]">
+                <div class="relative flex items-center gap-4 pt-4 border-t border-line font-mono text-[11px]">
                     <div>
                         <p class="text-[9px] uppercase tracking-wider text-muted">Uptime</p>
                         <p class="font-bold text-ink">99.9%</p>
@@ -203,7 +249,7 @@
                     <span class="h-6 w-px bg-line"></span>
                     <div>
                         <p class="text-[9px] uppercase tracking-wider text-muted">Active</p>
-                        <p class="font-bold text-indigoBrand">FY 2026</p>
+                        <p class="font-bold text-blueBrand">FY 2026</p>
                     </div>
                 </div>
             </div>
@@ -238,7 +284,7 @@
                 submitBtn.textContent = 'Sign in to Admin OS';
                 panelTag.textContent = 'Admin Access';
                 panelTitle.innerHTML = 'Control the<br>whole<br>pipeline.';
-                panelDesc.textContent = 'Track revenue targets, manage active deals, and oversee workspace members in real time.';
+                panelDesc.textContent = 'Track revenue targets, approve leaves, and manage workspace members in real time.';
             } else {
                 userBtn.className = 'role-active h-9 rounded-lg transition';
                 adminBtn.className = 'h-9 rounded-lg text-muted hover:text-ink transition';
@@ -246,7 +292,7 @@
                 submitBtn.textContent = 'Sign in to User Portal';
                 panelTag.textContent = 'Member Access';
                 panelTitle.innerHTML = 'Built for<br>focus &amp;<br>speed.';
-                panelDesc.textContent = 'One clean workspace for your daily tasks, active sprints, and team updates—zero clutter.';
+                panelDesc.textContent = 'One clean workspace for your daily tasks, shift logs, and team updates—zero clutter.';
             }
         }
 
@@ -257,6 +303,13 @@
             input.type = isPass ? 'text' : 'password';
             icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
             lucide.createIcons();
+        }
+
+        function ssoLogin(provider) {
+            showToast(`Continuing with ${provider} (${currentRole})...`);
+            setTimeout(() => {
+                window.location.href = currentRole === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
+            }, 450);
         }
 
         function handleLogin(e) {
