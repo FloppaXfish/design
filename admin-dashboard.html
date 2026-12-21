@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLACEHOLDER — Super Admin Dashboard</title>
+    <title>PLACEHOLDER — Super Admin OS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +15,7 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
                     colors: {
                         canvas: '#F2F6FE',
                         ink: '#0B1528',
@@ -50,39 +48,16 @@
             color: #3451D1;
             font-weight: 700;
         }
-        .sf-tab {
-            position: relative;
-            white-space: nowrap;
-        }
-        .sf-tab.active {
-            color: #3451D1;
-            font-weight: 700;
-        }
+        .sf-tab { position: relative; white-space: nowrap; }
+        .sf-tab.active { color: #3451D1; font-weight: 700; }
         .sf-tab.active::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 2.5px;
-            background-color: #3451D1;
-            border-radius: 2px 2px 0 0;
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+            height: 2.5px; background-color: #3451D1; border-radius: 2px 2px 0 0;
         }
-        .sidebar-collapsed .nav-label,
-        .sidebar-collapsed .brand-text {
-            display: none;
-        }
-        .sidebar-collapsed {
-            width: 68px;
-        }
-        .funnel-step {
-            transition: filter 0.15s ease, transform 0.15s ease;
-            cursor: pointer;
-        }
-        .funnel-step:hover {
-            filter: brightness(0.95);
-            transform: scale(1.015);
-        }
+        .sidebar-collapsed .nav-label, .sidebar-collapsed .brand-text { display: none; }
+        .sidebar-collapsed { width: 68px; }
+        .funnel-step { transition: filter 0.15s ease, transform 0.15s ease; cursor: pointer; }
+        .funnel-step:hover { filter: brightness(0.95); transform: scale(1.015); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -92,20 +67,17 @@
     <!-- Mobile Backdrop -->
     <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-ink/30 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
 
-    <!-- Collapsible Sidebar (Admin Controls) -->
+    <!-- Collapsible Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-[100dvh] w-56 bg-white border-r border-line flex flex-col z-40 transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0">
-        <!-- Brand -->
         <div class="h-12 px-3.5 border-b border-line flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-                <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-extrabold text-xs flex items-center justify-center shrink-0">
-                    P
-                </div>
+                <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-extrabold text-xs flex items-center justify-center shrink-0">P</div>
                 <div class="brand-text min-w-0">
                     <p class="text-xs font-extrabold text-ink truncate leading-tight">PLACEHOLDER</p>
                     <p class="text-[9px] font-bold text-blueBrand uppercase tracking-wide leading-tight">Super Admin</p>
                 </div>
             </div>
-            <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex w-7 h-7 rounded-lg items-center justify-center text-muted hover:bg-pSkySoft hover:text-blueBrand transition" title="Collapse sidebar">
+            <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex w-7 h-7 rounded-lg items-center justify-center text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <i data-lucide="panel-left" class="w-3.5 h-3.5"></i>
             </button>
             <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden w-7 h-7 rounded-lg inline-flex items-center justify-center text-muted hover:bg-pSkySoft transition">
@@ -113,23 +85,36 @@
             </button>
         </div>
 
-        <!-- Admin Navigation -->
         <nav class="flex-1 p-2.5 space-y-1 overflow-y-auto">
+            <p class="nav-label px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Revenue</p>
             <button type="button" onclick="switchTab('dashboard', this)" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Dashboards</span>
+                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Dashboards</span>
             </button>
+            <button type="button" onclick="switchTab('pipeline', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="kanban" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Pipeline & Deals</span>
+            </button>
+            <button type="button" onclick="switchTab('invoices', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Invoices</span>
+            </button>
+
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Operations</p>
+            <button type="button" onclick="switchTab('approvals', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Approvals</span></span>
+                <span id="navApprovalBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">2</span>
+            </button>
+            <button type="button" onclick="switchTab('tickets', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="life-buoy" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Support Tickets</span>
+            </button>
+
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Admin</p>
             <button type="button" onclick="switchTab('users', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Users & Roles</span>
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Users & Roles</span>
             </button>
             <button type="button" onclick="switchTab('audit', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Audit Log</span>
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Audit Log</span>
             </button>
             <button type="button" onclick="switchTab('settings', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Settings</span>
+                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Settings</span>
             </button>
         </nav>
 
@@ -150,7 +135,7 @@
     <!-- Main Area -->
     <div class="flex-1 min-w-0 flex flex-col">
 
-        <!-- TOP GLOBAL SEARCH + UTILITY BAR -->
+        <!-- TOP HEADER -->
         <header class="sticky top-0 z-20 bg-white border-b border-line">
             <div class="h-12 px-3 sm:px-5 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 flex-1 min-w-0">
@@ -159,34 +144,20 @@
                     </button>
                     <div class="relative flex-1 max-w-md">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input id="globalSearch" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search users, reports, audit logs..."
+                        <input id="globalSearch" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search users, deals, invoices, tickets..."
                             class="w-full h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs text-ink focus:outline-none focus:border-blueBrand focus:bg-white transition">
                     </div>
                 </div>
-
-                <!-- Utility Icons -->
                 <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 relative">
-                    <button type="button" id="favBtn" onclick="toggleFavorite()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-amber-500 flex items-center justify-center transition" title="Favorite Dashboard">
-                        <i data-lucide="star" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="openAddUserModal()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Quick Create User">
-                        <i data-lucide="plus-square" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="expandWidget('Super Admin Help', 'Use the Q1–Q4 / Weekly toggle and W1–W4 checkboxes inside Sales by Quarter to simulate live revenue updates. Click Edit on the dashboard header to reveal quick-adjust controls. All data is saved locally in your browser.')" class="hidden sm:flex w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand items-center justify-center transition" title="Help">
-                        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="switchTab('settings')" class="hidden sm:flex w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand items-center justify-center transition" title="Setup">
-                        <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                    </button>
+                    <button type="button" id="favBtn" onclick="toggleFavorite()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-amber-500 flex items-center justify-center transition" title="Favorite"><i data-lucide="star" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" onclick="openAddUserModal()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Quick Create User"><i data-lucide="plus-square" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" onclick="switchTab('settings')" class="hidden sm:flex w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand items-center justify-center transition" title="Settings"><i data-lucide="settings" class="w-3.5 h-3.5"></i></button>
                     <button type="button" onclick="toggleNotifPopover()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition relative" title="Notifications">
                         <i data-lucide="bell" class="w-3.5 h-3.5"></i>
                         <span id="notifDot" class="w-1.5 h-1.5 rounded-full bg-blueBrand absolute top-1.5 right-1.5"></span>
                     </button>
-                    <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-bold text-[10px] flex items-center justify-center ml-1 cursor-pointer" onclick="switchTab('users')" title="Super Admin">
-                        SA
-                    </div>
+                    <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-bold text-[10px] flex items-center justify-center ml-1 cursor-pointer" onclick="switchTab('users')">SA</div>
 
-                    <!-- Notifications Popover -->
                     <div id="notifPopover" class="hidden absolute right-0 top-10 w-72 panel-card rounded-2xl p-3 z-50 space-y-2">
                         <div class="flex items-center justify-between pb-1.5 border-b border-line">
                             <span class="text-xs font-extrabold text-ink">Notifications</span>
@@ -197,82 +168,53 @@
                 </div>
             </div>
 
-            <!-- HORIZONTAL MODULE NAV BAR -->
+            <!-- HORIZONTAL MODULE NAV -->
             <div class="h-10 px-3 sm:px-5 border-t border-line/70 flex items-center gap-4 overflow-x-auto no-scrollbar">
                 <div class="flex items-center gap-2 shrink-0 pr-2 border-r border-line">
-                    <button type="button" onclick="switchTab('dashboard')" class="text-muted hover:text-blueBrand transition" title="App Launcher">
-                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                    </button>
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-muted"></i>
                     <span class="text-xs font-extrabold text-ink">Sales</span>
                 </div>
-
                 <div class="flex items-center gap-4 h-full text-xs font-medium text-muted">
-                    <button type="button" onclick="sfModuleClick(this, 'Dashboards')" class="sf-tab h-full flex items-center hover:text-blueBrand transition">Home</button>
-                    <button type="button" onclick="sfModuleClick(this, 'Opportunities')" class="sf-tab h-full flex items-center gap-1 hover:text-blueBrand transition">Opportunities <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Leads')" class="sf-tab h-full flex items-center gap-1 hover:text-blueBrand transition">Leads <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Tasks')" class="sf-tab h-full flex items-center gap-1 hover:text-blueBrand transition">Tasks <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Users')" class="sf-tab h-full flex items-center hover:text-blueBrand transition">Accounts</button>
-                    <button type="button" onclick="sfModuleClick(this, 'Users')" class="sf-tab h-full flex items-center gap-1 hover:text-blueBrand transition">Contacts <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Dashboards')" class="sf-tab active h-full flex items-center gap-1 hover:text-blueBrand transition">Dashboards <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Reports')" class="sf-tab h-full flex items-center gap-1 hover:text-blueBrand transition">Reports <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i></button>
-                    <button type="button" onclick="sfModuleClick(this, 'Audit')" class="sf-tab h-full flex items-center hover:text-blueBrand transition">Chatter</button>
+                    <button type="button" onclick="sfModuleClick(this, 'dashboard')" class="sf-tab active h-full flex items-center">Dashboards</button>
+                    <button type="button" onclick="sfModuleClick(this, 'pipeline')" class="sf-tab h-full flex items-center">Pipeline</button>
+                    <button type="button" onclick="sfModuleClick(this, 'invoices')" class="sf-tab h-full flex items-center">Invoices</button>
+                    <button type="button" onclick="sfModuleClick(this, 'approvals')" class="sf-tab h-full flex items-center">Approvals</button>
+                    <button type="button" onclick="sfModuleClick(this, 'tickets')" class="sf-tab h-full flex items-center">Tickets</button>
+                    <button type="button" onclick="sfModuleClick(this, 'users')" class="sf-tab h-full flex items-center">Accounts & Users</button>
+                    <button type="button" onclick="sfModuleClick(this, 'audit')" class="sf-tab h-full flex items-center">Audit Log</button>
                 </div>
             </div>
         </header>
 
-        <!-- Main Content -->
+        <!-- CONTENT -->
         <main class="flex-1 p-3.5 sm:p-5 space-y-4 max-w-[1440px] w-full mx-auto">
 
-            <!-- TAB 1: SALES TEAM DREAM DASHBOARD -->
+            <!-- TAB 1: DASHBOARD -->
             <section id="tab-dashboard" class="space-y-4">
-
-                <!-- Dashboard Title Header Card -->
                 <div class="panel-card rounded-2xl p-4 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-blueBrand/10 border border-pSky text-blueBrand flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="pie-chart" class="w-5 h-5"></i>
-                        </div>
+                        <div class="w-9 h-9 rounded-lg bg-blueBrand/10 border border-pSky text-blueBrand flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="pie-chart" class="w-5 h-5"></i></div>
                         <div>
                             <p class="text-[11px] font-bold text-blueBrand leading-tight">Dashboard</p>
                             <h1 class="text-base sm:text-lg font-extrabold text-ink leading-snug">Sales Team Dream Dashboard</h1>
-                            <p class="text-[11px] text-muted">Track past sales and future sales by amount, close date, status, region, and lead source.</p>
-                            <p id="lastUpdated" class="text-[10px] text-muted mt-1">As of Dec 20, 2026 • Viewing as Super Admin</p>
+                            <p class="text-[11px] text-muted">Track past sales and future revenue by amount, stage, region, and lead source.</p>
+                            <p id="lastUpdated" class="text-[10px] text-muted mt-1">As of Dec 21, 2026 • Viewing as Super Admin</p>
                         </div>
                     </div>
-
-                    <!-- Split Button Group: Refresh | Edit | Subscribe | v -->
                     <div class="relative inline-flex rounded-lg border border-line bg-white overflow-visible shrink-0 self-start sm:self-center">
-                        <button type="button" onclick="refreshDashboard()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft rounded-l-lg transition border-r border-line">
-                            Refresh
-                        </button>
-                        <button type="button" id="editModeBtn" onclick="toggleEditMode()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft transition border-r border-line">
-                            Edit
-                        </button>
-                        <button type="button" id="subscribeBtn" onclick="toggleSubscribe()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft transition border-r border-line">
-                            Subscribe
-                        </button>
-                        <button type="button" onclick="toggleMoreMenu()" class="h-8 px-2 text-blueBrand hover:bg-pSkySoft rounded-r-lg transition flex items-center justify-center">
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                        </button>
-
-                        <!-- More Dropdown -->
+                        <button type="button" onclick="refreshDashboard()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft rounded-l-lg border-r border-line">Refresh</button>
+                        <button type="button" id="editModeBtn" onclick="toggleEditMode()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft border-r border-line">Edit</button>
+                        <button type="button" id="subscribeBtn" onclick="toggleSubscribe()" class="h-8 px-3 text-xs font-bold text-blueBrand hover:bg-pSkySoft border-r border-line">Subscribe</button>
+                        <button type="button" onclick="toggleMoreMenu()" class="h-8 px-2 text-blueBrand hover:bg-pSkySoft rounded-r-lg flex items-center"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
                         <div id="moreMenu" class="hidden absolute right-0 top-10 w-44 panel-card rounded-xl py-1 z-40 text-xs">
-                            <button type="button" onclick="exportDashboardCSV(); toggleMoreMenu()" class="w-full text-left px-3 py-2 font-semibold text-ink hover:bg-pSkySoft flex items-center gap-2">
-                                <i data-lucide="download" class="w-3.5 h-3.5 text-blueBrand"></i> Export CSV
-                            </button>
-                            <button type="button" onclick="resetDemoData(); toggleMoreMenu()" class="w-full text-left px-3 py-2 font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Demo Data
-                            </button>
+                            <button type="button" onclick="exportDashboardCSV(); toggleMoreMenu()" class="w-full text-left px-3 py-2 font-semibold text-ink hover:bg-pSkySoft flex items-center gap-2"><i data-lucide="download" class="w-3.5 h-3.5 text-blueBrand"></i> Export CSV</button>
+                            <button type="button" onclick="resetDemoData(); toggleMoreMenu()" class="w-full text-left px-3 py-2 font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Demo Data</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- EDIT MODE QUICK BAR (hidden until Edit clicked) -->
                 <div id="editModeBar" class="hidden panel-card rounded-2xl px-4 py-3 bg-pSkySoft/60 border-blueBrand/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="font-bold text-blueBrand flex items-center gap-1.5">
-                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                        Edit Mode Active — Adjust Q1–Q4 or add a quick deal
-                    </span>
+                    <span class="font-bold text-blueBrand flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Edit Mode — Adjust Q4 sales live</span>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="adjustQuarter(0.25)" class="h-7 px-2.5 rounded-lg bg-white border border-line font-bold text-emerald-700 hover:bg-emerald-50">+ $250k Deal</button>
                         <button type="button" onclick="adjustQuarter(-0.15)" class="h-7 px-2.5 rounded-lg bg-white border border-line font-bold text-rose-600 hover:bg-rose-50">- $150k Adj.</button>
@@ -280,131 +222,76 @@
                     </div>
                 </div>
 
-                <!-- ROW 1: Sales by Quarter | Funnel | Stacked Big KPIs -->
+                <!-- ROW 1 -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-                    <!-- Sales by Quarter (with Weekly Q-Check toggle & live bar controls) -->
                     <div class="panel-card rounded-2xl p-4 lg:col-span-5 flex flex-col">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <h2 id="quarterCardTitle" class="text-sm font-extrabold text-ink">Sales by Quarter</h2>
                             <div class="flex items-center gap-1.5">
                                 <div class="inline-flex rounded-lg border border-line bg-canvas p-0.5 text-[10px] font-bold">
-                                    <button type="button" id="btnViewQ" onclick="setSalesView('quarter')" class="px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm transition">
-                                        Q1–Q4
-                                    </button>
-                                    <button type="button" id="btnViewW" onclick="setSalesView('weekly')" class="px-2 py-0.5 rounded-md text-muted hover:text-blueBrand transition">
-                                        Weekly
-                                    </button>
+                                    <button type="button" id="btnViewQ" onclick="setSalesView('quarter')" class="px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm">Q1–Q4</button>
+                                    <button type="button" id="btnViewW" onclick="setSalesView('weekly')" class="px-2 py-0.5 rounded-md text-muted hover:text-blueBrand">Weekly</button>
                                 </div>
-                                <button type="button" onclick="expandWidget('Sales by Quarter', 'Toggle between Q1–Q4 and Weekly checks. Use the W1–W4 checkboxes below to simulate weekly sales rising or falling live.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Expand">
-                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                </button>
+                                <button type="button" onclick="expandWidget('Sales by Quarter', 'Toggle between Q1–Q4 and Weekly checks. W1–W4 checkboxes raise or drop bars live.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted flex items-center justify-center"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                         </div>
-                        <p class="text-[11px] font-semibold text-muted text-center mb-1">Sum of Amount</p>
-                        <div class="h-52 flex-1">
-                            <canvas id="quarterChart"></canvas>
-                        </div>
-
-                        <!-- Weekly Q-Check Strip -->
+                        <div class="h-52 flex-1 mt-1"><canvas id="quarterChart"></canvas></div>
                         <div class="mt-2.5 pt-2.5 border-t border-line flex flex-wrap items-center justify-between gap-2">
                             <span class="text-[10px] font-bold text-muted uppercase tracking-wide">Weekly Q-Check:</span>
                             <div class="flex flex-wrap items-center gap-1.5" id="weeklyCheckStrip"></div>
                         </div>
-
-                        <button type="button" onclick="openReport('Closed Won Opportunities by Quarter')" class="mt-2.5 text-left text-[11px] font-bold text-blueBrand hover:underline">
-                            View Report (Closed Won Opportunities by Quarter)
-                        </button>
                     </div>
 
-                    <!-- Potential Sales by Stage (8-Stage Funnel) -->
                     <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
                         <div class="flex items-center justify-between mb-1">
                             <h2 class="text-sm font-extrabold text-ink">Potential Sales by Stage</h2>
-                            <button type="button" onclick="expandWidget('Potential Sales by Stage', 'Sum of Amount: $2.1M across 8 active pipeline stages. Click any funnel bar to inspect that stage.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Expand">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                            </button>
+                            <span class="text-[11px] font-bold text-blueBrand">$2.1M</span>
                         </div>
-                        <p class="text-[11px] font-semibold text-muted text-center mb-2">Sum of Amount: <span class="text-ink font-bold">$2.1M</span></p>
-                        <div class="flex-1 flex items-center gap-3">
+                        <div class="flex-1 flex items-center gap-3 mt-2">
                             <div class="flex-1 flex flex-col items-center space-y-1">
-                                <div onclick="expandWidget('Prospecting', '$675k across 14 early-stage opportunities.')" class="funnel-step w-[100%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#3451D1">$675k</div>
-                                <div onclick="expandWidget('Qualification', '$120k across 6 qualified deals.')" class="funnel-step w-[90%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#4663DC">$120k</div>
-                                <div onclick="expandWidget('Needs Analysis', '$95k awaiting discovery sign-off.')" class="funnel-step w-[82%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#5D7CE6">$95k</div>
-                                <div onclick="expandWidget('Value Proposition', '$330k with proposal decks delivered.')" class="funnel-step w-[74%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#38BDF8">$330k</div>
-                                <div onclick="expandWidget('Id. Decision Makers', '$115k engaging executive sponsors.')" class="funnel-step w-[66%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#0EA5E9">$115k</div>
-                                <div onclick="expandWidget('Perception Analysis', '$105k in technical review.')" class="funnel-step w-[60%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#14B8A6">$105k</div>
-                                <div onclick="expandWidget('Proposal / Price Quote', '$370k awaiting final quote approval.')" class="funnel-step w-[54%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#0D9488">$370k</div>
-                                <div onclick="expandWidget('Negotiation / Review', '$395k in contract finalization.')" class="funnel-step w-[48%] py-1.5 rounded text-center text-[10px] font-bold text-ink" style="background:#DCE7FE">$395k</div>
+                                <div onclick="expandWidget('Prospecting', '$675k across 14 deals.')" class="funnel-step w-[100%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#3451D1">$675k</div>
+                                <div onclick="expandWidget('Qualification', '$120k across 6 deals.')" class="funnel-step w-[90%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#4663DC">$120k</div>
+                                <div onclick="expandWidget('Needs Analysis', '$95k in discovery.')" class="funnel-step w-[82%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#5D7CE6">$95k</div>
+                                <div onclick="expandWidget('Value Proposition', '$330k proposal decks sent.')" class="funnel-step w-[74%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#38BDF8">$330k</div>
+                                <div onclick="expandWidget('Id. Decision Makers', '$115k exec review.')" class="funnel-step w-[66%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#0EA5E9">$115k</div>
+                                <div onclick="expandWidget('Perception Analysis', '$105k technical review.')" class="funnel-step w-[60%] py-1 rounded text-center text-[10px] font-bold text-white" style="background:#14B8A6">$105k</div>
+                                <div onclick="expandWidget('Proposal / Price Quote', '$370k awaiting quote sign-off.')" class="funnel-step w-[54%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#0D9488">$370k</div>
+                                <div onclick="expandWidget('Negotiation / Review', '$395k closing soon.')" class="funnel-step w-[48%] py-1.5 rounded text-center text-[10px] font-bold text-ink" style="background:#DCE7FE">$395k</div>
                             </div>
                             <div class="hidden sm:flex flex-col space-y-1 text-[9.5px] font-semibold text-muted shrink-0">
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#3451D1"></i>Prospecting</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#4663DC"></i>Qualification</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#5D7CE6"></i>Needs Analysis</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#38BDF8"></i>Value Proposition</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#0EA5E9"></i>Id. Decision Makers</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#14B8A6"></i>Perception Analysis</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#0D9488"></i>Proposal/Price Quote</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm shrink-0" style="background:#DCE7FE"></i>Negotiation/Review</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#3451D1"></i>Prospecting</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#4663DC"></i>Qualification</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#5D7CE6"></i>Needs Analysis</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#38BDF8"></i>Value Prop.</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#0EA5E9"></i>Decision Makers</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#14B8A6"></i>Perception</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#0D9488"></i>Proposal/Quote</span>
+                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#DCE7FE"></i>Negotiation</span>
                             </div>
                         </div>
-                        <button type="button" onclick="openReport('Opportunities by Stage')" class="mt-3 text-left text-[11px] font-bold text-blueBrand hover:underline">
-                            View Report (Opportunities by Stage)
-                        </button>
                     </div>
 
-                    <!-- Stacked Big KPIs -->
                     <div class="lg:col-span-3 flex flex-col gap-4">
                         <div class="panel-card rounded-2xl p-4 flex-1 flex flex-col justify-between">
-                            <div class="flex items-center justify-between">
-                                <h2 class="text-sm font-extrabold text-ink">Total Sales</h2>
-                                <button type="button" onclick="expandWidget('Total Sales', 'Closed Won Opportunities total year-to-date. Updates live when you check/uncheck Weekly Q-Checks or use Edit Mode.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition">
-                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
+                            <h2 class="text-sm font-extrabold text-ink">Total Sales</h2>
                             <p id="totalSalesValue" class="text-4xl font-extrabold tracking-tight text-teal-600 text-center my-4">$3.6M</p>
-                            <button type="button" onclick="openReport('Closed Won Opportunities by Quarter')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">
-                                View Report (Closed Won Opportunities by Quarter)
-                            </button>
+                            <button type="button" onclick="switchTab('invoices')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">View Invoices →</button>
                         </div>
-
                         <div class="panel-card rounded-2xl p-4 flex-1 flex flex-col justify-between">
-                            <div class="flex items-center justify-between">
-                                <h2 class="text-sm font-extrabold text-ink">Total Potential Sales</h2>
-                                <button type="button" onclick="expandWidget('Total Potential Sales', 'Open pipeline opportunities weighted by stage: $2.1M.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition">
-                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
+                            <h2 class="text-sm font-extrabold text-ink">Total Potential Sales</h2>
                             <p class="text-4xl font-extrabold tracking-tight text-blueBrand text-center my-4">$2.1M</p>
-                            <button type="button" onclick="openReport('Opportunities by Stage')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">
-                                View Report (Opportunities by Stage)
-                            </button>
+                            <button type="button" onclick="switchTab('pipeline')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">Open Pipeline →</button>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- ROW 2: Region Donut | Lead Source Bar | Account Donut -->
+                <!-- ROW 2 -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-                    <!-- Region -->
                     <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <div class="flex items-center justify-between mb-1">
-                            <h2 class="text-sm font-extrabold text-ink">Sales & Potential Sales by Region</h2>
-                            <button type="button" onclick="expandWidget('Sales & Potential Sales by Region', 'Sum of Amount: $5.8M — East Coast ($3.7M), Midwest ($930k), Southwest ($695k), West Coast ($460k).')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <p class="text-[11px] font-semibold text-muted text-center mb-2">Sum of Amount</p>
+                        <h2 class="text-sm font-extrabold text-ink mb-2">Sales & Potential by Region</h2>
                         <div class="flex items-center gap-3 flex-1">
-                            <div class="relative h-48 flex-1 min-w-[160px] flex items-center justify-center">
-                                <canvas id="regionChart"></canvas>
-                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <span class="text-lg font-extrabold text-ink">$5.8M</span>
-                                </div>
-                            </div>
+                            <div class="relative h-48 flex-1 min-w-[150px]"><canvas id="regionChart"></canvas><div class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="text-lg font-extrabold text-ink">$5.8M</span></div></div>
                             <div class="space-y-1.5 text-[10px] font-semibold text-muted shrink-0">
-                                <p class="text-[10px] font-bold text-ink mb-1">Region</p>
                                 <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#3451D1]"></i>East Coast</span>
                                 <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#5D7CE6]"></i>Midwest</span>
                                 <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9]"></i>Southwest</span>
@@ -413,108 +300,127 @@
                         </div>
                     </div>
 
-                    <!-- Lead Source -->
                     <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <div class="flex items-center justify-between mb-1">
-                            <h2 class="text-sm font-extrabold text-ink">Sales & Potential Sales by Lead Source</h2>
-                            <button type="button" onclick="expandWidget('Sales & Potential Sales by Lead Source', 'Phone Inquiry ($790k) and Partner Referral ($540k) lead all acquisition channels.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <div class="h-52 flex-1 mt-2">
-                            <canvas id="sourceChart"></canvas>
-                        </div>
+                        <h2 class="text-sm font-extrabold text-ink mb-2">Sales by Lead Source</h2>
+                        <div class="h-52 flex-1"><canvas id="sourceChart"></canvas></div>
                     </div>
 
-                    <!-- Expected Revenue by Account -->
                     <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <div class="flex items-center justify-between mb-1">
-                            <h2 class="text-sm font-extrabold text-ink">Expected Revenue by Account</h2>
-                            <button type="button" onclick="expandWidget('Expected Revenue by Account', 'Sum of Expected Revenue: $1.1M across Express Logistics ($693k), GenePoint ($134k), Grand Hotels ($124k), United Oil ($75k), University of Ari. ($48k), and Other ($26k).')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <p class="text-[11px] font-semibold text-muted text-center mb-2">Sum of Expected Revenue</p>
+                        <h2 class="text-sm font-extrabold text-ink mb-2">Expected Revenue by Account</h2>
                         <div class="flex items-center gap-3 flex-1">
-                            <div class="relative h-48 flex-1 min-w-[160px] flex items-center justify-center">
-                                <canvas id="accountChart"></canvas>
-                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <span class="text-lg font-extrabold text-ink">$1.1M</span>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5 text-[10px] font-semibold text-muted shrink-0 max-w-[120px]">
-                                <p class="text-[10px] font-bold text-ink mb-1">Account Name</p>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#3451D1] shrink-0"></i>Express Logisti...</span>
+                            <div class="relative h-48 flex-1 min-w-[150px]"><canvas id="accountChart"></canvas><div class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="text-lg font-extrabold text-ink">$1.1M</span></div></div>
+                            <div class="space-y-1.5 text-[10px] font-semibold text-muted shrink-0 max-w-[115px]">
+                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#3451D1] shrink-0"></i>Express Logi.</span>
                                 <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#5D7CE6] shrink-0"></i>GenePoint</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9] shrink-0"></i>Grand Hotels & ...</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#14B8A6] shrink-0"></i>United Oil & Ga...</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></i>University of Ari...</span>
+                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9] shrink-0"></i>Grand Hotels</span>
+                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#14B8A6] shrink-0"></i>United Oil</span>
+                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></i>Univ. of Ari.</span>
                                 <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#93C5FD] shrink-0"></i>Other</span>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
-            <!-- TAB 2: USERS & ROLES -->
+            <!-- TAB 2: PIPELINE & DEALS -->
+            <section id="tab-pipeline" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-ink">Pipeline & Deals</h2>
+                        <p class="text-xs text-muted">Move opportunities from Prospecting to Closed Won.</p>
+                    </div>
+                    <form onsubmit="addDeal(event)" class="flex flex-wrap gap-2">
+                        <input id="dealTitle" type="text" required placeholder="Account / Deal name" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <input id="dealValue" type="number" required min="1" placeholder="Amount ($k)" class="w-28 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ Add Deal</button>
+                    </form>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Deal</th><th class="py-3 px-4">Owner</th><th class="py-3 px-4">Amount</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
+                    <tbody id="dealsTableBody" class="divide-y divide-line text-xs"></tbody>
+                </table></div></div>
+            </section>
+
+            <!-- TAB 3: INVOICES -->
+            <section id="tab-invoices" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-ink">Invoices & Payments</h2>
+                        <p class="text-xs text-muted">Track paid, pending, and overdue client invoices.</p>
+                    </div>
+                    <form onsubmit="addInvoice(event)" class="flex flex-wrap gap-2">
+                        <input id="invClient" type="text" required placeholder="Client name" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <input id="invAmount" type="number" required min="1" placeholder="Amount ($)" class="w-28 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ Create Invoice</button>
+                    </form>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[580px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Invoice</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Amount</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
+                    <tbody id="invoicesTableBody" class="divide-y divide-line text-xs"></tbody>
+                </table></div></div>
+            </section>
+
+            <!-- TAB 4: APPROVALS QUEUE -->
+            <section id="tab-approvals" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-line">
+                        <h2 class="text-sm font-extrabold text-ink">Approvals & Requests Queue</h2>
+                        <p class="text-xs text-muted">Leave requests, reimbursements, and access requests awaiting Super Admin sign-off.</p>
+                    </div>
+                    <div id="approvalsList" class="divide-y divide-line text-xs"></div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SUPPORT TICKETS -->
+            <section id="tab-tickets" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-ink">Support Tickets (Helpdesk)</h2>
+                        <p class="text-xs text-muted">Client issues and internal IT requests.</p>
+                    </div>
+                    <form onsubmit="addTicket(event)" class="flex flex-wrap gap-2">
+                        <input id="ticketSubject" type="text" required placeholder="Issue summary..." class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ New Ticket</button>
+                    </form>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div id="ticketsList" class="divide-y divide-line text-xs"></div></div>
+            </section>
+
+            <!-- TAB 6: USERS & ROLES -->
             <section id="tab-users" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                     <div class="relative flex-1 max-w-sm">
                         <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input id="userSearch" type="text" oninput="renderUsers()" placeholder="Search name or email..."
-                            class="w-full h-10 pl-9 pr-3.5 rounded-xl bg-white border border-line text-xs text-ink focus:outline-none focus:border-blueBrand">
+                        <input id="userSearch" type="text" oninput="renderUsers()" placeholder="Search name or email..." class="w-full h-10 pl-9 pr-3.5 rounded-xl bg-white border border-line text-xs focus:outline-none focus:border-blueBrand">
                     </div>
                     <div class="flex items-center gap-2">
-                        <select id="roleFilter" onchange="renderUsers()" class="h-10 px-3 rounded-xl bg-white border border-line text-xs font-semibold text-ink focus:outline-none focus:border-blueBrand">
-                            <option value="all">All Roles</option>
-                            <option value="Admin">Admin</option>
-                            <option value="User">User</option>
+                        <select id="roleFilter" onchange="renderUsers()" class="h-10 px-3 rounded-xl bg-white border border-line text-xs font-semibold">
+                            <option value="all">All Roles</option><option value="Admin">Admin</option><option value="User">User</option>
                         </select>
-                        <button type="button" onclick="openAddUserModal()" class="h-10 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i> Add User
-                        </button>
+                        <button type="button" onclick="openAddUserModal()" class="h-10 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Add User</button>
                     </div>
                 </div>
-
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[640px]">
-                            <thead>
-                                <tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase tracking-wide">
-                                    <th class="py-3 px-4">User</th>
-                                    <th class="py-3 px-4">Role</th>
-                                    <th class="py-3 px-4">Status</th>
-                                    <th class="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="usersTableBody" class="divide-y divide-line text-xs"></tbody>
-                        </table>
-                    </div>
-                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">User</th><th class="py-3 px-4">Role</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
+                    <tbody id="usersTableBody" class="divide-y divide-line text-xs"></tbody>
+                </table></div></div>
             </section>
 
-            <!-- TAB 3: AUDIT LOG -->
+            <!-- TAB 7: AUDIT LOG -->
             <section id="tab-audit" class="hidden">
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line flex items-center justify-between">
-                        <div>
-                            <h2 class="text-sm font-extrabold text-ink">System Audit Log</h2>
-                            <p class="text-[11px] text-muted">Records every dashboard, user, and settings action</p>
-                        </div>
+                        <div><h2 class="text-sm font-extrabold text-ink">System Audit Log</h2><p class="text-[11px] text-muted">Records every action across all modules</p></div>
                         <button type="button" onclick="clearAudit()" class="text-xs font-bold text-rose-600 hover:underline">Clear log</button>
                     </div>
                     <div id="auditList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 4: SETTINGS -->
+            <!-- TAB 8: SETTINGS -->
             <section id="tab-settings" class="hidden">
                 <div class="panel-card rounded-2xl p-5 space-y-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-ink">Authentication & System Settings</h2>
-                        <p class="text-xs text-muted">Saved automatically in local storage.</p>
-                    </div>
+                    <div><h2 class="text-sm font-extrabold text-ink">Authentication & System Settings</h2><p class="text-xs text-muted">Saved automatically in local storage.</p></div>
                     <div id="settingsList" class="divide-y divide-line"></div>
                 </div>
             </section>
@@ -522,23 +428,20 @@
         </main>
     </div>
 
-    <!-- BOTTOM STICKY UTILITY BAR (To Do List) -->
+    <!-- BOTTOM STICKY UTILITY BAR -->
     <div class="fixed bottom-0 left-0 right-0 h-9 bg-white border-t border-line px-4 flex items-center justify-between z-30">
         <button type="button" onclick="toggleTodoDrawer()" class="inline-flex items-center gap-2 text-xs font-bold text-ink hover:text-blueBrand transition">
-            <i data-lucide="list-todo" class="w-4 h-4 text-blueBrand"></i>
-            To Do List
+            <i data-lucide="list-todo" class="w-4 h-4 text-blueBrand"></i> To Do List
             <span id="todoCount" class="px-1.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand text-[10px] font-extrabold">2</span>
         </button>
-        <span class="text-[10px] font-semibold text-muted hidden sm:inline">Super Admin Command Center</span>
+        <span class="text-[10px] font-semibold text-muted hidden sm:inline">Super Admin OS • Local Demo Mode</span>
     </div>
 
-    <!-- TO DO LIST POPOVER DRAWER -->
+    <!-- TO DO DRAWER -->
     <div id="todoDrawer" class="fixed bottom-10 left-3 w-80 max-w-[calc(100vw-1.5rem)] panel-card rounded-2xl z-40 hidden flex-col overflow-hidden">
         <div class="px-4 py-3 border-b border-line flex items-center justify-between bg-pSkySoft/50">
             <span class="text-xs font-extrabold text-ink">To Do List</span>
-            <button type="button" onclick="toggleTodoDrawer()" class="text-muted hover:text-ink">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+            <button type="button" onclick="toggleTodoDrawer()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <div id="todoItems" class="p-3 space-y-2 text-xs max-h-56 overflow-y-auto"></div>
         <form onsubmit="addTodo(event)" class="p-2.5 border-t border-line flex gap-2">
@@ -550,516 +453,348 @@
     <!-- ADD USER MODAL -->
     <div id="addUserModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
         <div class="panel-card w-full max-w-sm rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-sm font-extrabold text-ink">Add New User</h3>
-                <button type="button" onclick="closeAddUserModal()" class="text-muted hover:text-ink">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+            <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-ink">Add New User</h3><button type="button" onclick="closeAddUserModal()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button></div>
             <form onsubmit="handleAddUser(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-ink mb-1">Full Name</label>
-                    <input id="newUserName" type="text" required placeholder="Maria Santos" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-ink mb-1">Email</label>
-                    <input id="newUserEmail" type="email" required placeholder="maria@placeholder.ph" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-ink mb-1">Role</label>
-                    <select id="newUserRole" class="w-full h-10 px-3 rounded-xl border border-line text-xs font-semibold focus:outline-none focus:border-blueBrand">
-                        <option value="User">User</option>
-                        <option value="Admin">Admin</option>
-                    </select>
-                </div>
+                <div><label class="block text-xs font-semibold mb-1">Full Name</label><input id="newUserName" type="text" required placeholder="Maria Santos" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand"></div>
+                <div><label class="block text-xs font-semibold mb-1">Email</label><input id="newUserEmail" type="email" required placeholder="maria@placeholder.ph" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand"></div>
+                <div><label class="block text-xs font-semibold mb-1">Role</label><select id="newUserRole" class="w-full h-10 px-3 rounded-xl border border-line text-xs font-semibold"><option value="User">User</option><option value="Admin">Admin</option></select></div>
                 <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeAddUserModal()" class="flex-1 h-10 rounded-xl border border-line text-xs font-bold text-muted hover:bg-pSkySoft">Cancel</button>
-                    <button type="submit" class="flex-1 h-10 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-xs font-bold text-white">Create</button>
+                    <button type="button" onclick="closeAddUserModal()" class="flex-1 h-10 rounded-xl border border-line text-xs font-bold text-muted">Cancel</button>
+                    <button type="submit" class="flex-1 h-10 rounded-xl bg-blueBrand text-xs font-bold text-white">Create</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- WIDGET EXPAND / REPORT MODAL -->
+    <!-- EXPAND MODAL -->
     <div id="expandModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
         <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 id="expandTitle" class="text-sm font-extrabold text-ink">Details</h3>
-                <button type="button" onclick="closeExpandModal()" class="text-muted hover:text-ink">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+            <div class="flex items-center justify-between"><h3 id="expandTitle" class="text-sm font-extrabold text-ink">Details</h3><button type="button" onclick="closeExpandModal()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button></div>
             <p id="expandBody" class="text-xs text-muted leading-relaxed"></p>
-            <div class="flex justify-end pt-2">
-                <button type="button" onclick="closeExpandModal()" class="h-9 px-4 rounded-xl bg-blueBrand text-white text-xs font-bold">Close</button>
-            </div>
+            <div class="flex justify-end pt-2"><button type="button" onclick="closeExpandModal()" class="h-9 px-4 rounded-xl bg-blueBrand text-white text-xs font-bold">Close</button></div>
         </div>
     </div>
 
     <!-- Toast -->
-    <div id="toast" class="fixed bottom-12 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-        Done
-    </div>
+    <div id="toast" class="fixed bottom-12 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">Done</div>
 
     <script>
         lucide.createIcons();
         Chart.register(ChartDataLabels);
 
-        // LocalStorage defaults
-        const defaultQuarterBase = [1.6, 0.345, 1.1, 0.25];
-        const defaultWeekly = [
-            { label: 'W1', add: 0.18, checked: true },
-            { label: 'W2', add: 0.24, checked: true },
-            { label: 'W3', add: 0.15, checked: false },
-            { label: 'W4', add: 0.29, checked: true },
-        ];
-        const defaultUsers = [
-            { id: 1, name: 'Mark Shane Cruzado', email: 'admin@placeholder.ph', role: 'Admin', status: 'Active' },
-            { id: 2, name: 'Project Manager', email: 'pm@placeholder.ph', role: 'Admin', status: 'Active' },
-            { id: 3, name: 'Juan Dela Cruz', email: 'user@placeholder.ph', role: 'User', status: 'Active' },
-            { id: 4, name: 'Carlo Mendoza', email: 'carlo@placeholder.ph', role: 'User', status: 'Pending' },
-        ];
-        const defaultAudit = [
-            { text: 'Super Admin opened Sales Team Dream Dashboard', time: 'Just now' },
-            { text: 'Project Manager signed in via GitHub', time: '5 mins ago' },
-            { text: 'Carlo Mendoza registered (OTP verified)', time: '22 mins ago' },
-        ];
-        const defaultSettings = [
-            { label: 'Google Sign-In', on: true },
-            { label: 'GitHub Sign-In', on: true },
-            { label: 'Facebook Sign-In', on: true },
-            { label: '6-Digit Email OTP', on: true },
-            { label: 'Auto-refresh Dashboard', on: false },
-        ];
-        const defaultTodos = [
-            { text: 'Review Q4 closed-won forecast', done: false },
-            { text: 'Approve pending user account', done: false },
-        ];
+        const defaults = {
+            qbase: [1.6, 0.345, 1.1, 0.25],
+            weekly: [
+                { label: 'W1', add: 0.18, checked: true },
+                { label: 'W2', add: 0.24, checked: true },
+                { label: 'W3', add: 0.15, checked: false },
+                { label: 'W4', add: 0.29, checked: true },
+            ],
+            deals: [
+                { id: 1, title: 'Express Logistics Renewal', owner: 'Juan Dela Cruz', amount: 420, stage: 'Negotiation' },
+                { id: 2, title: 'GenePoint Expansion', owner: 'Ana Reyes', amount: 185, stage: 'Proposal' },
+                { id: 3, title: 'Grand Hotels Rollout', owner: 'Project Manager', amount: 310, stage: 'Prospecting' },
+            ],
+            invoices: [
+                { id: 'INV-1041', client: 'Express Logistics', amount: 12400, status: 'Paid' },
+                { id: 'INV-1042', client: 'GenePoint Corp.', amount: 5800, status: 'Pending' },
+                { id: 'INV-1043', client: 'Grand Hotels', amount: 9100, status: 'Overdue' },
+            ],
+            approvals: [
+                { id: 1, title: 'Leave Request — Juan Dela Cruz (Dec 24–26)', type: 'HR', status: 'Pending' },
+                { id: 2, title: 'Expense Reimbursement — Client Lunch ($145)', type: 'Finance', status: 'Pending' },
+            ],
+            tickets: [
+                { id: 'TKT-201', subject: 'SSO redirect delay on mobile Safari', status: 'Open' },
+                { id: 'TKT-202', subject: 'Need export permissions for Sales Lead', status: 'In Progress' },
+            ],
+            users: [
+                { id: 1, name: 'Mark Shane Cruzado', email: 'admin@placeholder.ph', role: 'Admin', status: 'Active' },
+                { id: 2, name: 'Project Manager', email: 'pm@placeholder.ph', role: 'Admin', status: 'Active' },
+                { id: 3, name: 'Juan Dela Cruz', email: 'user@placeholder.ph', role: 'User', status: 'Active' },
+                { id: 4, name: 'Carlo Mendoza', email: 'carlo@placeholder.ph', role: 'User', status: 'Pending' },
+            ],
+            audit: [
+                { text: 'Super Admin OS initialized', time: 'Just now' },
+                { text: 'Project Manager signed in via GitHub', time: '5 mins ago' },
+            ],
+            settings: [
+                { label: 'Google Sign-In', on: true },
+                { label: 'GitHub Sign-In', on: true },
+                { label: 'Facebook Sign-In', on: true },
+                { label: '6-Digit Email OTP', on: true },
+                { label: 'Auto-refresh Dashboard', on: false },
+            ],
+            todos: [
+                { text: 'Review Q4 closed-won forecast', done: false },
+                { text: 'Approve pending HR & Finance requests', done: false },
+            ],
+        };
 
-        let quarterBase = JSON.parse(localStorage.getItem('sa_qbase')) || [...defaultQuarterBase];
-        let weeklyChecks = JSON.parse(localStorage.getItem('sa_weekly')) || JSON.parse(JSON.stringify(defaultWeekly));
-        let users = JSON.parse(localStorage.getItem('sa_users')) || JSON.parse(JSON.stringify(defaultUsers));
-        let auditLog = JSON.parse(localStorage.getItem('sa_audit')) || JSON.parse(JSON.stringify(defaultAudit));
-        let settings = JSON.parse(localStorage.getItem('sa_settings')) || JSON.parse(JSON.stringify(defaultSettings));
-        let todos = JSON.parse(localStorage.getItem('sa_todos')) || JSON.parse(JSON.stringify(defaultTodos));
+        const load = (k, fb) => JSON.parse(localStorage.getItem('sa_' + k)) || JSON.parse(JSON.stringify(fb));
+        let quarterBase = load('qbase', defaults.qbase);
+        let weeklyChecks = load('weekly', defaults.weekly);
+        let deals = load('deals', defaults.deals);
+        let invoices = load('invoices', defaults.invoices);
+        let approvals = load('approvals', defaults.approvals);
+        let tickets = load('tickets', defaults.tickets);
+        let users = load('users', defaults.users);
+        let auditLog = load('audit', defaults.audit);
+        let settings = load('settings', defaults.settings);
+        let todos = load('todos', defaults.todos);
         let isFav = localStorage.getItem('sa_fav') === 'true';
         let isSubscribed = localStorage.getItem('sa_sub') === 'true';
         let salesViewMode = 'quarter';
 
         function saveAll() {
-            localStorage.setItem('sa_qbase', JSON.stringify(quarterBase));
-            localStorage.setItem('sa_weekly', JSON.stringify(weeklyChecks));
-            localStorage.setItem('sa_users', JSON.stringify(users));
-            localStorage.setItem('sa_audit', JSON.stringify(auditLog));
-            localStorage.setItem('sa_settings', JSON.stringify(settings));
-            localStorage.setItem('sa_todos', JSON.stringify(todos));
+            ['qbase','weekly','deals','invoices','approvals','tickets','users','audit','settings','todos'].forEach(k => {
+                const map = { qbase: quarterBase, weekly: weeklyChecks, deals, invoices, approvals, tickets, users, audit: auditLog, settings, todos };
+                localStorage.setItem('sa_' + k, JSON.stringify(map[k]));
+            });
         }
-
         function addAudit(text) {
             auditLog.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-            if (auditLog.length > 30) auditLog.pop();
-            saveAll();
-            renderAudit();
+            if (auditLog.length > 40) auditLog.pop();
+            saveAll(); renderAudit();
         }
 
-        // Sidebar
-        function toggleDesktopSidebar() {
-            document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
-        }
+        function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); }
         function toggleMobileSidebar() {
-            const sb = document.getElementById('sidebar');
-            const bd = document.getElementById('mobileBackdrop');
+            const sb = document.getElementById('sidebar'), bd = document.getElementById('mobileBackdrop');
             const closed = sb.classList.contains('-translate-x-full');
-            sb.classList.toggle('-translate-x-full', !closed);
-            bd.classList.toggle('hidden', !closed);
+            sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
         }
-
         function switchTab(tab, btn) {
-            ['dashboard', 'users', 'audit', 'settings'].forEach(t => {
+            ['dashboard','pipeline','invoices','approvals','tickets','users','audit','settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
             });
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            if (btn) {
-                btn.classList.add('active');
-            } else {
-                const match = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick')?.includes(`'${tab}'`));
-                if (match) match.classList.add('active');
+            if (btn) btn.classList.add('active');
+            else {
+                const m = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick')?.includes(`'${tab}'`));
+                if (m) m.classList.add('active');
             }
             document.getElementById('sidebar').classList.add('-translate-x-full');
             document.getElementById('mobileBackdrop').classList.add('hidden');
             lucide.createIcons();
         }
-
         function sfModuleClick(btn, target) {
             document.querySelectorAll('.sf-tab').forEach(el => el.classList.remove('active'));
             btn.classList.add('active');
-            if (target === 'Dashboards') switchTab('dashboard');
-            else if (target === 'Users') switchTab('users');
-            else if (target === 'Audit') switchTab('audit');
-            else if (target === 'Reports') openReport('Closed Won Opportunities by Quarter');
-            else if (target === 'Tasks') toggleTodoDrawer();
-            else {
-                switchTab('dashboard');
-                showToast(`Viewing ${target} summary`);
-            }
+            switchTab(target);
         }
-
-        // Header Controls
         function handleGlobalSearch(val) {
-            const q = val.trim().toLowerCase();
-            if (!q) return;
-            const userMatch = users.some(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
-            if (userMatch) {
-                document.getElementById('userSearch').value = val;
-                renderUsers();
-            }
+            if (!val.trim()) return;
+            document.getElementById('userSearch').value = val;
+            renderUsers();
         }
-
         function toggleFavorite() {
-            isFav = !isFav;
-            localStorage.setItem('sa_fav', isFav);
-            const btn = document.getElementById('favBtn');
-            btn.classList.toggle('text-amber-500', isFav);
-            btn.classList.toggle('text-muted', !isFav);
+            isFav = !isFav; localStorage.setItem('sa_fav', isFav);
+            document.getElementById('favBtn').classList.toggle('text-amber-500', isFav);
             showToast(isFav ? 'Added to Favorites' : 'Removed from Favorites');
         }
-
         function toggleNotifPopover() {
-            const p = document.getElementById('notifPopover');
-            p.classList.toggle('hidden');
-            document.getElementById('notifList').innerHTML = auditLog.slice(0, 4).map(a =>
-                `<div class="p-2 rounded-lg bg-pSkySoft/50"><p class="font-semibold text-ink">${a.text}</p><p class="text-[10px] text-muted">${a.time}</p></div>`
-            ).join('') || `<p class="text-muted text-center py-2">No notifications</p>`;
+            const p = document.getElementById('notifPopover'); p.classList.toggle('hidden');
+            document.getElementById('notifList').innerHTML = auditLog.slice(0, 4).map(a => `<div class="p-2 rounded-lg bg-pSkySoft/50"><p class="font-semibold text-ink">${a.text}</p><p class="text-[10px] text-muted">${a.time}</p></div>`).join('') || `<p class="text-muted text-center py-2">No notifications</p>`;
         }
-        function clearNotifications() {
-            document.getElementById('notifDot').classList.add('hidden');
-            document.getElementById('notifPopover').classList.add('hidden');
-            showToast('All notifications read');
-        }
-
+        function clearNotifications() { document.getElementById('notifDot').classList.add('hidden'); document.getElementById('notifPopover').classList.add('hidden'); showToast('All read'); }
         function refreshDashboard() {
-            const now = new Date();
-            document.getElementById('lastUpdated').textContent = `As of Dec 20, 2026, ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Viewing as Super Admin`;
-            updateQuarterChart();
-            addAudit('Refreshed Sales Team Dream Dashboard');
-            showToast('Dashboard refreshed');
+            document.getElementById('lastUpdated').textContent = `As of Dec 21, 2026, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Viewing as Super Admin`;
+            updateQuarterChart(); addAudit('Refreshed Dashboard'); showToast('Dashboard refreshed');
         }
-
         function toggleEditMode() {
-            const bar = document.getElementById('editModeBar');
-            const isHidden = bar.classList.contains('hidden');
-            bar.classList.toggle('hidden', !isHidden);
-            document.getElementById('editModeBtn').classList.toggle('bg-pSkySoft', isHidden);
+            const bar = document.getElementById('editModeBar'); const hide = !bar.classList.contains('hidden');
+            bar.classList.toggle('hidden', hide); document.getElementById('editModeBtn').classList.toggle('bg-pSkySoft', !hide);
         }
-
-        function adjustQuarter(delta) {
-            quarterBase[3] = Math.max(0.05, +(quarterBase[3] + delta).toFixed(3));
-            saveAll();
-            updateQuarterChart();
-            addAudit(`Adjusted Q4 baseline by ${delta > 0 ? '+' : ''}$${Math.round(delta * 1000)}k`);
-            showToast(`Q4 updated (${delta > 0 ? '+' : ''}$${Math.round(delta * 1000)}k)`);
+        function adjustQuarter(d) {
+            quarterBase[3] = Math.max(0.05, +(quarterBase[3] + d).toFixed(3)); saveAll(); updateQuarterChart();
+            addAudit(`Adjusted Q4 by ${d > 0 ? '+' : ''}$${Math.round(d * 1000)}k`); showToast(`Q4 updated`);
         }
-
         function toggleSubscribe() {
-            isSubscribed = !isSubscribed;
-            localStorage.setItem('sa_sub', isSubscribed);
+            isSubscribed = !isSubscribed; localStorage.setItem('sa_sub', isSubscribed);
             document.getElementById('subscribeBtn').textContent = isSubscribed ? 'Subscribed' : 'Subscribe';
-            addAudit(isSubscribed ? 'Subscribed to daily dashboard digest' : 'Unsubscribed from daily digest');
-            showToast(isSubscribed ? 'Subscribed to daily digest' : 'Unsubscribed');
+            showToast(isSubscribed ? 'Subscribed' : 'Unsubscribed');
         }
-
-        function toggleMoreMenu() {
-            document.getElementById('moreMenu').classList.toggle('hidden');
-        }
-
+        function toggleMoreMenu() { document.getElementById('moreMenu').classList.toggle('hidden'); }
         function exportDashboardCSV() {
-            const rows = [['Period', 'Amount ($M)'], ...['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => [q, quarterBase[i]])];
-            const csv = rows.map(r => r.join(',')).join('\n');
-            const a = document.createElement('a');
-            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-            a.download = 'sales-dashboard-2026.csv';
-            a.click();
-            addAudit('Exported dashboard CSV');
-            showToast('CSV exported');
+            const csv = [['Period','Amount ($M)'], ...['Q1','Q2','Q3','Q4'].map((q,i)=>[q,quarterBase[i]])].map(r=>r.join(',')).join('\n');
+            const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'revenue-os-2026.csv'; a.click();
+            addAudit('Exported CSV'); showToast('CSV exported');
         }
+        function resetDemoData() { localStorage.clear(); location.reload(); }
+        function expandWidget(t, b) { document.getElementById('expandTitle').textContent = t; document.getElementById('expandBody').textContent = b; const m = document.getElementById('expandModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeExpandModal() { const m = document.getElementById('expandModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-        function resetDemoData() {
-            localStorage.clear();
-            location.reload();
-        }
-
-        // Expand / Report Modal
-        function expandWidget(title, body) {
-            document.getElementById('expandTitle').textContent = title;
-            document.getElementById('expandBody').textContent = body;
-            const m = document.getElementById('expandModal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-        function openReport(name) {
-            const total = document.getElementById('totalSalesValue').textContent;
-            expandWidget(`Report: ${name}`, `Live snapshot — Total Sales: ${total}, Total Potential Sales: $2.1M, Active Users: ${users.filter(u => u.status === 'Active').length}, Pending Approvals: ${users.filter(u => u.status === 'Pending').length}.`);
-        }
-        function closeExpandModal() {
-            const m = document.getElementById('expandModal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        // Charts
+        // CHARTS
         Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
         Chart.defaults.color = '#5A6B89';
-
         const quarterChart = new Chart(document.getElementById('quarterChart'), {
             type: 'bar',
-            data: {
-                labels: ['Q1-2026', 'Q2-2026', 'Q3-2026', 'Q4-2026'],
-                datasets: [{
-                    data: [...quarterBase],
-                    backgroundColor: '#3451D1',
-                    borderRadius: 4,
-                    barThickness: 26,
-                }]
-            },
+            data: { labels: ['Q1-2026','Q2-2026','Q3-2026','Q4-2026'], datasets: [{ data: [...quarterBase], backgroundColor: '#3451D1', borderRadius: 4, barThickness: 26 }] },
             options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: { duration: 350 },
-                plugins: {
-                    legend: { display: false },
-                    datalabels: {
-                        color: '#FFFFFF',
-                        anchor: 'end',
-                        align: 'start',
-                        font: { size: 10, weight: 'bold' },
-                        formatter: v => v >= 1 ? `$${v.toFixed(2)}M` : `$${Math.round(v * 1000)}k`
-                    }
-                },
-                scales: {
-                    x: { position: 'top', beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => v === 0 ? '$0' : `$${v}M`, font: { size: 10 } } },
-                    y: { title: { display: true, text: 'Fiscal Period', font: { size: 10, weight: '600' } }, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
-                }
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => v >= 1 ? `$${v.toFixed(2)}M` : `$${Math.round(v*1000)}k` } },
+                scales: { x: { position: 'top', beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => v === 0 ? '$0' : `$${v}M`, font: { size: 10 } } }, y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } } }
             }
         });
-
         function renderWeeklyChecks() {
-            document.getElementById('weeklyCheckStrip').innerHTML = weeklyChecks.map((w, i) => `
-                <button type="button" onclick="toggleWeekCheck(${i})"
-                    class="px-2 py-1 rounded-lg border text-[10px] font-bold inline-flex items-center gap-1 transition ${w.checked ? 'bg-pSkySoft border-blueBrand/40 text-blueBrand' : 'bg-white border-line text-muted hover:border-blueBrand/40'}">
-                    <span class="w-2.5 h-2.5 rounded-sm inline-flex items-center justify-center border ${w.checked ? 'bg-blueBrand border-blueBrand text-white' : 'border-line'}">${w.checked ? '✓' : ''}</span>
-                    ${w.label}
-                </button>
-            `).join('');
+            document.getElementById('weeklyCheckStrip').innerHTML = weeklyChecks.map((w,i)=>`
+                <button type="button" onclick="toggleWeekCheck(${i})" class="px-2 py-1 rounded-lg border text-[10px] font-bold inline-flex items-center gap-1 ${w.checked ? 'bg-pSkySoft border-blueBrand/40 text-blueBrand' : 'bg-white border-line text-muted'}">
+                    <span class="w-2.5 h-2.5 rounded-sm inline-flex items-center justify-center border ${w.checked ? 'bg-blueBrand border-blueBrand text-white' : 'border-line'}">${w.checked?'✓':''}</span>${w.label}
+                </button>`).join('');
         }
-
-        function toggleWeekCheck(i) {
-            weeklyChecks[i].checked = !weeklyChecks[i].checked;
-            saveAll();
-            updateQuarterChart();
-            renderWeeklyChecks();
-            addAudit(`${weeklyChecks[i].label} weekly Q-check ${weeklyChecks[i].checked ? 'enabled' : 'disabled'}`);
-            showToast(`${weeklyChecks[i].label} ${weeklyChecks[i].checked ? 'checked (+sales)' : 'unchecked (-sales)'}`);
-        }
-
+        function toggleWeekCheck(i) { weeklyChecks[i].checked = !weeklyChecks[i].checked; saveAll(); updateQuarterChart(); renderWeeklyChecks(); addAudit(`${weeklyChecks[i].label} Q-check toggled`); }
         function setSalesView(mode) {
-            salesViewMode = mode;
-            const isQ = mode === 'quarter';
-            document.getElementById('btnViewQ').className = isQ ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm transition' : 'px-2 py-0.5 rounded-md text-muted hover:text-blueBrand transition';
-            document.getElementById('btnViewW').className = !isQ ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm transition' : 'px-2 py-0.5 rounded-md text-muted hover:text-blueBrand transition';
-            document.getElementById('quarterCardTitle').textContent = isQ ? 'Sales by Quarter' : 'Weekly Sales Check';
+            salesViewMode = mode; const q = mode === 'quarter';
+            document.getElementById('btnViewQ').className = q ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
+            document.getElementById('btnViewW').className = !q ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
+            document.getElementById('quarterCardTitle').textContent = q ? 'Sales by Quarter' : 'Weekly Sales Check';
             updateQuarterChart();
         }
-
         function updateQuarterChart() {
-            const activeWeekBonus = weeklyChecks.reduce((sum, w) => sum + (w.checked ? w.add : 0), 0);
-            const updatedQ4 = +(quarterBase[3] + activeWeekBonus).toFixed(3);
-            const qValues = [quarterBase[0], quarterBase[1], quarterBase[2], updatedQ4];
-
+            const bonus = weeklyChecks.reduce((s,w)=>s+(w.checked?w.add:0),0);
+            const qVals = [quarterBase[0], quarterBase[1], quarterBase[2], +(quarterBase[3]+bonus).toFixed(3)];
             if (salesViewMode === 'quarter') {
-                quarterChart.data.labels = ['Q1-2026', 'Q2-2026', 'Q3-2026', 'Q4-2026'];
-                quarterChart.data.datasets[0].data = qValues;
-                quarterChart.data.datasets[0].backgroundColor = ['#3451D1', '#3451D1', '#3451D1', '#0EA5E9'];
-                quarterChart.options.scales.y.title.text = 'Fiscal Period';
+                quarterChart.data.labels = ['Q1-2026','Q2-2026','Q3-2026','Q4-2026'];
+                quarterChart.data.datasets[0].data = qVals;
+                quarterChart.data.datasets[0].backgroundColor = ['#3451D1','#3451D1','#3451D1','#0EA5E9'];
             } else {
-                quarterChart.data.labels = weeklyChecks.map(w => `${w.label} (Dec)`);
-                quarterChart.data.datasets[0].data = weeklyChecks.map(w => (w.checked ? w.add : 0.02));
-                quarterChart.data.datasets[0].backgroundColor = weeklyChecks.map(w => (w.checked ? '#3451D1' : '#DCE7FE'));
-                quarterChart.options.scales.y.title.text = 'Week';
+                quarterChart.data.labels = weeklyChecks.map(w=>`${w.label} (Dec)`);
+                quarterChart.data.datasets[0].data = weeklyChecks.map(w=>w.checked?w.add:0.02);
+                quarterChart.data.datasets[0].backgroundColor = weeklyChecks.map(w=>w.checked?'#3451D1':'#DCE7FE');
             }
             quarterChart.update();
-
-            const totalSales = qValues.reduce((a, b) => a + b, 0);
-            document.getElementById('totalSalesValue').textContent = `$${totalSales.toFixed(2)}M`;
+            document.getElementById('totalSalesValue').textContent = `$${qVals.reduce((a,b)=>a+b,0).toFixed(2)}M`;
         }
+        new Chart(document.getElementById('regionChart'), { type: 'doughnut', data: { labels: ['East','Midwest','Southwest','West'], datasets: [{ data: [3700,930,695,460], backgroundColor: ['#3451D1','#5D7CE6','#0EA5E9','#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 9, weight: 'bold' }, formatter: v => v>=1000?`$${(v/1000).toFixed(1)}M`:`$${v}k` } } } });
+        new Chart(document.getElementById('sourceChart'), { type: 'bar', data: { labels: ['Web','Phone','Partner','List','Employee','External'], datasets: [{ data: [160,790,540,75,350,200], backgroundColor: '#4663DC', borderRadius: 4, barThickness: 22 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 9, weight: 'bold' }, formatter: v=>`$${v}k` } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 9, weight: '600' } } }, y: { grid: { color: '#EBF2FF' }, ticks: { callback: v=>`$${v}k`, font: { size: 9 } } } } } });
+        new Chart(document.getElementById('accountChart'), { type: 'doughnut', data: { labels: ['Express','GenePoint','Grand','United','Univ','Other'], datasets: [{ data: [693,134,124,75,48,26], backgroundColor: ['#3451D1','#5D7CE6','#0EA5E9','#14B8A6','#38BDF8','#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 8.5, weight: 'bold' }, formatter: v=>v>=70?`$${v}k`:'' } } } });
 
-        new Chart(document.getElementById('regionChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['East Coast', 'Midwest', 'Southwest', 'West Coast'],
-                datasets: [{ data: [3700, 930, 695, 460], backgroundColor: ['#3451D1', '#5D7CE6', '#0EA5E9', '#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false, cutout: '62%',
-                plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 9, weight: 'bold' }, formatter: v => v >= 1000 ? `$${(v / 1000).toFixed(1)}M` : `$${v}k` } }
-            }
-        });
-
-        new Chart(document.getElementById('sourceChart'), {
-            type: 'bar',
-            data: {
-                labels: ['Web', 'Phone Inquiry', 'Partner Ref.', 'Purchased', 'Employee Ref.', 'External Ref.'],
-                datasets: [{ data: [160, 790, 540, 75, 350, 200], backgroundColor: '#4663DC', borderRadius: 4, barThickness: 22 }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 9, weight: 'bold' }, formatter: v => `$${v}k` } },
-                scales: {
-                    x: { grid: { display: false }, ticks: { font: { size: 9, weight: '600' }, maxRotation: 35, minRotation: 35 } },
-                    y: { title: { display: true, text: 'Sum of Amount', font: { size: 10, weight: '600' } }, grid: { color: '#EBF2FF' }, ticks: { callback: v => `$${v}k`, font: { size: 9 } } }
-                }
-            }
-        });
-
-        new Chart(document.getElementById('accountChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Express Logistics', 'GenePoint', 'Grand Hotels', 'United Oil', 'University of Ari.', 'Other'],
-                datasets: [{ data: [693, 134, 124, 75, 48, 26], backgroundColor: ['#3451D1', '#5D7CE6', '#0EA5E9', '#14B8A6', '#38BDF8', '#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false, cutout: '62%',
-                plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 8.5, weight: 'bold' }, formatter: v => v >= 70 ? `$${v}k` : '' } }
-            }
-        });
-
-        // To Do List
-        function toggleTodoDrawer() {
-            const d = document.getElementById('todoDrawer');
-            d.classList.toggle('hidden');
-            d.classList.toggle('flex');
+        // PIPELINE
+        function renderDeals() {
+            document.getElementById('dealsTableBody').innerHTML = deals.map(d => `
+                <tr class="hover:bg-pSkySoft/30">
+                    <td class="py-3 px-4 font-bold text-ink">${d.title}</td>
+                    <td class="py-3 px-4 text-muted">${d.owner}</td>
+                    <td class="py-3 px-4 font-bold text-blueBrand">$${d.amount}k</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${d.stage==='Closed Won'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-pSkySoft text-blueBrand border-pSky'}">${d.stage}</span></td>
+                    <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                        ${d.stage!=='Closed Won'?`<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">Next Stage</button>`:''}
+                        <button onclick="deleteDeal(${d.id})" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button>
+                    </td>
+                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-muted">No deals yet.</td></tr>`;
         }
-        function renderTodos() {
-            document.getElementById('todoCount').textContent = todos.filter(t => !t.done).length;
-            document.getElementById('todoItems').innerHTML = todos.map((t, i) => `
-                <div class="flex items-center justify-between gap-2">
-                    <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${i})" class="rounded border-line text-blueBrand">
-                        <span class="${t.done ? 'line-through text-muted' : 'text-ink font-medium'} truncate">${t.text}</span>
-                    </label>
-                    <button type="button" onclick="deleteTodo(${i})" class="text-muted hover:text-rose-600 text-[10px] font-bold">✕</button>
-                </div>
-            `).join('') || `<p class="text-muted text-center py-2">No tasks yet.</p>`;
-        }
-        function toggleTodo(i) { todos[i].done = !todos[i].done; saveAll(); renderTodos(); }
-        function deleteTodo(i) { todos.splice(i, 1); saveAll(); renderTodos(); }
-        function addTodo(e) {
+        function addDeal(e) {
             e.preventDefault();
-            const inp = document.getElementById('todoInput');
-            if (!inp.value.trim()) return;
-            todos.push({ text: inp.value.trim(), done: false });
-            inp.value = '';
-            saveAll();
-            renderTodos();
+            const title = document.getElementById('dealTitle').value.trim(), amount = +document.getElementById('dealValue').value;
+            deals.unshift({ id: Date.now(), title, owner: 'Super Admin', amount, stage: 'Prospecting' });
+            e.target.reset(); saveAll(); renderDeals(); addAudit(`Created deal: ${title} ($${amount}k)`); showToast('Deal added');
+        }
+        function advanceDeal(id) {
+            const order = ['Prospecting','Proposal','Negotiation','Closed Won'];
+            const d = deals.find(x=>x.id===id); if (!d) return;
+            const idx = order.indexOf(d.stage); d.stage = order[Math.min(idx+1, order.length-1)];
+            saveAll(); renderDeals(); addAudit(`Moved ${d.title} to ${d.stage}`); showToast(`${d.stage}`);
+        }
+        function deleteDeal(id) { deals = deals.filter(x=>x.id!==id); saveAll(); renderDeals(); showToast('Deal removed'); }
+
+        // INVOICES
+        function renderInvoices() {
+            document.getElementById('invoicesTableBody').innerHTML = invoices.map((inv,i)=>`
+                <tr class="hover:bg-pSkySoft/30">
+                    <td class="py-3 px-4 font-bold text-ink">${inv.id}</td>
+                    <td class="py-3 px-4 text-muted">${inv.client}</td>
+                    <td class="py-3 px-4 font-bold text-ink">$${inv.amount.toLocaleString()}</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${inv.status==='Paid'?'bg-emerald-50 text-emerald-700 border-emerald-200':inv.status==='Overdue'?'bg-rose-50 text-rose-700 border-rose-200':'bg-amber-50 text-amber-700 border-amber-200'}">${inv.status}</span></td>
+                    <td class="py-3 px-4 text-right">${inv.status!=='Paid'?`<button onclick="markPaid(${i})" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Mark Paid</button>`:`<span class="text-[11px] text-muted">Settled</span>`}</td>
+                </tr>`).join('');
+        }
+        function addInvoice(e) {
+            e.preventDefault();
+            const client = document.getElementById('invClient').value.trim(), amount = +document.getElementById('invAmount').value;
+            const id = 'INV-' + (1044 + invoices.length);
+            invoices.unshift({ id, client, amount, status: 'Pending' });
+            e.target.reset(); saveAll(); renderInvoices(); addAudit(`Created invoice ${id} for ${client}`); showToast(`${id} created`);
+        }
+        function markPaid(i) { invoices[i].status = 'Paid'; saveAll(); renderInvoices(); addAudit(`Marked ${invoices[i].id} as Paid`); showToast('Invoice paid'); }
+
+        // APPROVALS
+        function renderApprovals() {
+            const pendingCount = approvals.filter(a=>a.status==='Pending').length;
+            const badge = document.getElementById('navApprovalBadge');
+            badge.textContent = pendingCount; badge.classList.toggle('hidden', pendingCount===0);
+            document.getElementById('approvalsList').innerHTML = approvals.map(a=>`
+                <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted">${a.type} • ${a.status}</p></div>
+                    ${a.status==='Pending'?`<div class="flex gap-2"><button onclick="setApproval(${a.id},'Approved')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]">Approve</button><button onclick="setApproval(${a.id},'Rejected')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Reject</button></div>`:`<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${a.status==='Approved'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-700 border-rose-200'}">${a.status}</span>`}
+                </div>`).join('');
+        }
+        function setApproval(id, st) { const a = approvals.find(x=>x.id===id); a.status = st; saveAll(); renderApprovals(); addAudit(`${st}: ${a.title}`); showToast(st); }
+
+        // TICKETS
+        function renderTickets() {
+            document.getElementById('ticketsList').innerHTML = tickets.map((t,i)=>`
+                <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div><p class="font-bold text-ink">${t.id} — ${t.subject}</p><p class="text-[11px] text-muted">Status: ${t.status}</p></div>
+                    <button onclick="cycleTicket(${i})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-xs font-bold text-blueBrand">${t.status==='Resolved'?'Reopen':'Advance Status'}</button>
+                </div>`).join('');
+        }
+        function addTicket(e) {
+            e.preventDefault(); const subj = document.getElementById('ticketSubject').value.trim();
+            tickets.unshift({ id: 'TKT-'+(203+tickets.length), subject: subj, status: 'Open' });
+            e.target.reset(); saveAll(); renderTickets(); addAudit(`Opened ticket: ${subj}`); showToast('Ticket created');
+        }
+        function cycleTicket(i) {
+            const seq = ['Open','In Progress','Resolved'];
+            tickets[i].status = seq[(seq.indexOf(tickets[i].status)+1)%seq.length];
+            saveAll(); renderTickets(); addAudit(`${tickets[i].id} → ${tickets[i].status}`); showToast(tickets[i].status);
         }
 
-        // Users & Roles
-        function openAddUserModal() {
-            const m = document.getElementById('addUserModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeAddUserModal() {
-            const m = document.getElementById('addUserModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
+        // USERS
+        function openAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function handleAddUser(e) {
             e.preventDefault();
-            const name = document.getElementById('newUserName').value.trim();
-            const email = document.getElementById('newUserEmail').value.trim();
-            const role = document.getElementById('newUserRole').value;
+            const name = document.getElementById('newUserName').value.trim(), email = document.getElementById('newUserEmail').value.trim(), role = document.getElementById('newUserRole').value;
             users.unshift({ id: Date.now(), name, email, role, status: 'Active' });
-            saveAll(); renderUsers(); addAudit(`Added user ${name} (${role})`);
-            e.target.reset(); closeAddUserModal(); showToast(`${name} added`);
+            saveAll(); renderUsers(); addAudit(`Added user ${name} (${role})`); e.target.reset(); closeAddUserModal(); showToast(`${name} added`);
         }
-
         function renderUsers() {
-            const q = document.getElementById('userSearch').value.toLowerCase();
-            const rf = document.getElementById('roleFilter').value;
-            const list = users.filter(u => (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) && (rf === 'all' || u.role === rf));
-            document.getElementById('usersTableBody').innerHTML = list.map(u => `
+            const q = document.getElementById('userSearch').value.toLowerCase(), rf = document.getElementById('roleFilter').value;
+            const list = users.filter(u=>(u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q))&&(rf==='all'||u.role===rf));
+            document.getElementById('usersTableBody').innerHTML = list.map(u=>`
                 <tr class="hover:bg-pSkySoft/30">
                     <td class="py-3 px-4"><p class="font-bold text-ink">${u.name}</p><p class="text-[11px] text-muted">${u.email}</p></td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.role === 'Admin' ? 'bg-pSkySoft text-blueBrand border-pSky' : 'bg-slate-50 text-slate-600 border-slate-200'}">${u.role}</span></td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.status === 'Active' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">${u.status}</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.role==='Admin'?'bg-pSkySoft text-blueBrand border-pSky':'bg-slate-50 text-slate-600 border-slate-200'}">${u.role}</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.status==='Active'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-amber-50 text-amber-700 border-amber-200'}">${u.status}</span></td>
                     <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        <button onclick="uToggleStatus(${u.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">${u.status === 'Active' ? 'Suspend' : 'Approve'}</button>
-                        <button onclick="uToggleRole(${u.id})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-ink font-bold text-[11px]">Make ${u.role === 'Admin' ? 'User' : 'Admin'}</button>
+                        <button onclick="uToggleStatus(${u.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">${u.status==='Active'?'Suspend':'Approve'}</button>
+                        <button onclick="uToggleRole(${u.id})" class="px-2.5 py-1 rounded-lg border border-line text-ink font-bold text-[11px]">Make ${u.role==='Admin'?'User':'Admin'}</button>
                         <button onclick="uDelete(${u.id})" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button>
                     </td>
-                </tr>
-            `).join('') || `<tr><td colspan="4" class="py-6 text-center text-muted">No users found.</td></tr>`;
+                </tr>`).join('') || `<tr><td colspan="4" class="py-6 text-center text-muted">No users found.</td></tr>`;
         }
-        function uToggleStatus(id) {
-            const u = users.find(x => x.id === id);
-            u.status = u.status === 'Active' ? 'Pending' : 'Active';
-            saveAll(); renderUsers(); addAudit(`Set ${u.name} to ${u.status}`); showToast(`${u.name}: ${u.status}`);
-        }
-        function uToggleRole(id) {
-            const u = users.find(x => x.id === id);
-            u.role = u.role === 'Admin' ? 'User' : 'Admin';
-            saveAll(); renderUsers(); addAudit(`Changed ${u.name} role to ${u.role}`); showToast(`${u.name} is now ${u.role}`);
-        }
-        function uDelete(id) {
-            const u = users.find(x => x.id === id);
-            users = users.filter(x => x.id !== id);
-            saveAll(); renderUsers(); addAudit(`Removed user ${u.name}`); showToast(`${u.name} removed`);
-        }
+        function uToggleStatus(id) { const u = users.find(x=>x.id===id); u.status = u.status==='Active'?'Pending':'Active'; saveAll(); renderUsers(); addAudit(`Set ${u.name} to ${u.status}`); }
+        function uToggleRole(id) { const u = users.find(x=>x.id===id); u.role = u.role==='Admin'?'User':'Admin'; saveAll(); renderUsers(); addAudit(`Changed ${u.name} to ${u.role}`); }
+        function uDelete(id) { users = users.filter(x=>x.id!==id); saveAll(); renderUsers(); showToast('User deleted'); }
 
-        // Audit Log
-        function renderAudit() {
-            document.getElementById('auditList').innerHTML = auditLog.map(a =>
-                `<div class="px-4 py-3 flex justify-between gap-2"><span class="font-semibold text-ink">${a.text}</span><span class="text-[11px] text-muted shrink-0">${a.time}</span></div>`
-            ).join('') || `<p class="text-center text-muted py-8">Audit log is empty.</p>`;
+        // AUDIT & SETTINGS & TODO
+        function renderAudit() { document.getElementById('auditList').innerHTML = auditLog.map(a=>`<div class="px-4 py-3 flex justify-between gap-2"><span class="font-semibold text-ink">${a.text}</span><span class="text-[11px] text-muted shrink-0">${a.time}</span></div>`).join('') || `<p class="text-center text-muted py-8">Audit log is empty.</p>`; }
+        function clearAudit() { auditLog = []; saveAll(); renderAudit(); showToast('Cleared'); }
+        function renderSettings() { document.getElementById('settingsList').innerHTML = settings.map((s,i)=>`<div class="py-3 flex items-center justify-between"><span class="text-xs font-bold text-ink">${s.label}</span><button onclick="settings[${i}].on=!settings[${i}].on;saveAll();renderSettings();addAudit('${s.label} toggled')" class="w-10 h-6 rounded-full p-0.5 transition ${s.on?'bg-blueBrand':'bg-slate-300'}"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${s.on?'translate-x-4':''}"></span></button></div>`).join(''); }
+        function toggleTodoDrawer() { const d = document.getElementById('todoDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
+        function renderTodos() {
+            document.getElementById('todoCount').textContent = todos.filter(t=>!t.done).length;
+            document.getElementById('todoItems').innerHTML = todos.map((t,i)=>`<div class="flex items-center justify-between gap-2"><label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0"><input type="checkbox" ${t.done?'checked':''} onchange="todos[${i}].done=!todos[${i}].done;saveAll();renderTodos()" class="rounded border-line text-blueBrand"><span class="${t.done?'line-through text-muted':'text-ink font-medium'} truncate">${t.text}</span></label><button onclick="todos.splice(${i},1);saveAll();renderTodos()" class="text-muted hover:text-rose-600 text-[10px] font-bold">✕</button></div>`).join('') || `<p class="text-muted text-center py-2">No tasks yet.</p>`;
         }
-        function clearAudit() { auditLog = []; saveAll(); renderAudit(); showToast('Audit log cleared'); }
+        function addTodo(e) { e.preventDefault(); const inp = document.getElementById('todoInput'); if (!inp.value.trim()) return; todos.push({ text: inp.value.trim(), done: false }); inp.value = ''; saveAll(); renderTodos(); }
 
-        // Settings
-        function renderSettings() {
-            document.getElementById('settingsList').innerHTML = settings.map((s, i) => `
-                <div class="py-3 flex items-center justify-between">
-                    <span class="text-xs font-bold text-ink">${s.label}</span>
-                    <button onclick="toggleSetting(${i})" class="w-10 h-6 rounded-full p-0.5 transition ${s.on ? 'bg-blueBrand' : 'bg-slate-300'}">
-                        <span class="block w-5 h-5 rounded-full bg-white shadow transition ${s.on ? 'translate-x-4' : ''}"></span>
-                    </button>
-                </div>
-            `).join('');
-        }
-        function toggleSetting(i) {
-            settings[i].on = !settings[i].on;
-            saveAll(); renderSettings();
-            addAudit(`${settings[i].label} ${settings[i].on ? 'enabled' : 'disabled'}`);
-            showToast(`${settings[i].label} ${settings[i].on ? 'enabled' : 'disabled'}`);
-        }
-
-        // Toast
         let toastTimer = null;
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('opacity-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800);
-        }
+        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.add('opacity-0'), 1800); }
 
-        // Initial render
         if (isFav) document.getElementById('favBtn').classList.add('text-amber-500');
         if (isSubscribed) document.getElementById('subscribeBtn').textContent = 'Subscribed';
-        renderWeeklyChecks();
-        updateQuarterChart();
-        renderUsers();
-        renderAudit();
-        renderSettings();
-        renderTodos();
+        renderWeeklyChecks(); updateQuarterChart(); renderDeals(); renderInvoices(); renderApprovals(); renderTickets(); renderUsers(); renderAudit(); renderSettings(); renderTodos();
     </script>
 </body>
 </html>
