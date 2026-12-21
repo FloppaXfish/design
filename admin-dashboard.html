@@ -97,10 +97,19 @@
                 <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Invoices</span>
             </button>
 
-            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Operations</p>
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">HR & Operations</p>
             <button type="button" onclick="switchTab('approvals', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Approvals</span></span>
-                <span id="navApprovalBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">2</span>
+                <span id="navApprovalBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">0</span>
+            </button>
+            <button type="button" onclick="switchTab('attendance', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="clock" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Attendance Log</span>
+            </button>
+            <button type="button" onclick="switchTab('payslips', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Payroll / Payslips</span>
+            </button>
+            <button type="button" onclick="switchTab('announcements', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Announcements</span>
             </button>
             <button type="button" onclick="switchTab('tickets', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <i data-lucide="life-buoy" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Support Tickets</span>
@@ -149,9 +158,9 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 relative">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pSkySoft border border-pSky text-[10px] font-bold text-blueBrand mr-1">Synced</span>
                     <button type="button" id="favBtn" onclick="toggleFavorite()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-amber-500 flex items-center justify-center transition" title="Favorite"><i data-lucide="star" class="w-3.5 h-3.5"></i></button>
                     <button type="button" onclick="openAddUserModal()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Quick Create User"><i data-lucide="plus-square" class="w-3.5 h-3.5"></i></button>
-                    <button type="button" onclick="switchTab('settings')" class="hidden sm:flex w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand items-center justify-center transition" title="Settings"><i data-lucide="settings" class="w-3.5 h-3.5"></i></button>
                     <button type="button" onclick="toggleNotifPopover()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition relative" title="Notifications">
                         <i data-lucide="bell" class="w-3.5 h-3.5"></i>
                         <span id="notifDot" class="w-1.5 h-1.5 rounded-full bg-blueBrand absolute top-1.5 right-1.5"></span>
@@ -172,16 +181,17 @@
             <div class="h-10 px-3 sm:px-5 border-t border-line/70 flex items-center gap-4 overflow-x-auto no-scrollbar">
                 <div class="flex items-center gap-2 shrink-0 pr-2 border-r border-line">
                     <i data-lucide="layout-grid" class="w-4 h-4 text-muted"></i>
-                    <span class="text-xs font-extrabold text-ink">Sales</span>
+                    <span class="text-xs font-extrabold text-ink">Admin OS</span>
                 </div>
                 <div class="flex items-center gap-4 h-full text-xs font-medium text-muted">
                     <button type="button" onclick="sfModuleClick(this, 'dashboard')" class="sf-tab active h-full flex items-center">Dashboards</button>
                     <button type="button" onclick="sfModuleClick(this, 'pipeline')" class="sf-tab h-full flex items-center">Pipeline</button>
-                    <button type="button" onclick="sfModuleClick(this, 'invoices')" class="sf-tab h-full flex items-center">Invoices</button>
                     <button type="button" onclick="sfModuleClick(this, 'approvals')" class="sf-tab h-full flex items-center">Approvals</button>
+                    <button type="button" onclick="sfModuleClick(this, 'attendance')" class="sf-tab h-full flex items-center">Attendance</button>
+                    <button type="button" onclick="sfModuleClick(this, 'payslips')" class="sf-tab h-full flex items-center">Payroll</button>
+                    <button type="button" onclick="sfModuleClick(this, 'announcements')" class="sf-tab h-full flex items-center">Announcements</button>
                     <button type="button" onclick="sfModuleClick(this, 'tickets')" class="sf-tab h-full flex items-center">Tickets</button>
-                    <button type="button" onclick="sfModuleClick(this, 'users')" class="sf-tab h-full flex items-center">Accounts & Users</button>
-                    <button type="button" onclick="sfModuleClick(this, 'audit')" class="sf-tab h-full flex items-center">Audit Log</button>
+                    <button type="button" onclick="sfModuleClick(this, 'users')" class="sf-tab h-full flex items-center">Users</button>
                 </div>
             </div>
         </header>
@@ -197,7 +207,7 @@
                         <div>
                             <p class="text-[11px] font-bold text-blueBrand leading-tight">Dashboard</p>
                             <h1 class="text-base sm:text-lg font-extrabold text-ink leading-snug">Sales Team Dream Dashboard</h1>
-                            <p class="text-[11px] text-muted">Track past sales and future revenue by amount, stage, region, and lead source.</p>
+                            <p class="text-[11px] text-muted">Synced live with the Employee Workspace (Deals, Requests, Attendance, Payslips & Announcements).</p>
                             <p id="lastUpdated" class="text-[10px] text-muted mt-1">As of Dec 21, 2026 • Viewing as Super Admin</p>
                         </div>
                     </div>
@@ -232,7 +242,6 @@
                                     <button type="button" id="btnViewQ" onclick="setSalesView('quarter')" class="px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm">Q1–Q4</button>
                                     <button type="button" id="btnViewW" onclick="setSalesView('weekly')" class="px-2 py-0.5 rounded-md text-muted hover:text-blueBrand">Weekly</button>
                                 </div>
-                                <button type="button" onclick="expandWidget('Sales by Quarter', 'Toggle between Q1–Q4 and Weekly checks. W1–W4 checkboxes raise or drop bars live.')" class="w-6 h-6 rounded hover:bg-pSkySoft text-muted flex items-center justify-center"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                         </div>
                         <div class="h-52 flex-1 mt-1"><canvas id="quarterChart"></canvas></div>
@@ -258,16 +267,6 @@
                                 <div onclick="expandWidget('Proposal / Price Quote', '$370k awaiting quote sign-off.')" class="funnel-step w-[54%] py-1.5 rounded text-center text-[10px] font-bold text-white" style="background:#0D9488">$370k</div>
                                 <div onclick="expandWidget('Negotiation / Review', '$395k closing soon.')" class="funnel-step w-[48%] py-1.5 rounded text-center text-[10px] font-bold text-ink" style="background:#DCE7FE">$395k</div>
                             </div>
-                            <div class="hidden sm:flex flex-col space-y-1 text-[9.5px] font-semibold text-muted shrink-0">
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#3451D1"></i>Prospecting</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#4663DC"></i>Qualification</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#5D7CE6"></i>Needs Analysis</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#38BDF8"></i>Value Prop.</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#0EA5E9"></i>Decision Makers</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#14B8A6"></i>Perception</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#0D9488"></i>Proposal/Quote</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-sm" style="background:#DCE7FE"></i>Negotiation</span>
-                            </div>
                         </div>
                     </div>
 
@@ -278,45 +277,9 @@
                             <button type="button" onclick="switchTab('invoices')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">View Invoices →</button>
                         </div>
                         <div class="panel-card rounded-2xl p-4 flex-1 flex flex-col justify-between">
-                            <h2 class="text-sm font-extrabold text-ink">Total Potential Sales</h2>
-                            <p class="text-4xl font-extrabold tracking-tight text-blueBrand text-center my-4">$2.1M</p>
-                            <button type="button" onclick="switchTab('pipeline')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">Open Pipeline →</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ROW 2 -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <h2 class="text-sm font-extrabold text-ink mb-2">Sales & Potential by Region</h2>
-                        <div class="flex items-center gap-3 flex-1">
-                            <div class="relative h-48 flex-1 min-w-[150px]"><canvas id="regionChart"></canvas><div class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="text-lg font-extrabold text-ink">$5.8M</span></div></div>
-                            <div class="space-y-1.5 text-[10px] font-semibold text-muted shrink-0">
-                                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#3451D1]"></i>East Coast</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#5D7CE6]"></i>Midwest</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9]"></i>Southwest</span>
-                                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#93C5FD]"></i>West Coast</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <h2 class="text-sm font-extrabold text-ink mb-2">Sales by Lead Source</h2>
-                        <div class="h-52 flex-1"><canvas id="sourceChart"></canvas></div>
-                    </div>
-
-                    <div class="panel-card rounded-2xl p-4 lg:col-span-4 flex flex-col">
-                        <h2 class="text-sm font-extrabold text-ink mb-2">Expected Revenue by Account</h2>
-                        <div class="flex items-center gap-3 flex-1">
-                            <div class="relative h-48 flex-1 min-w-[150px]"><canvas id="accountChart"></canvas><div class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="text-lg font-extrabold text-ink">$1.1M</span></div></div>
-                            <div class="space-y-1.5 text-[10px] font-semibold text-muted shrink-0 max-w-[115px]">
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#3451D1] shrink-0"></i>Express Logi.</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#5D7CE6] shrink-0"></i>GenePoint</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9] shrink-0"></i>Grand Hotels</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#14B8A6] shrink-0"></i>United Oil</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></i>Univ. of Ari.</span>
-                                <span class="flex items-center gap-1.5 truncate"><i class="w-2.5 h-2.5 rounded-full bg-[#93C5FD] shrink-0"></i>Other</span>
-                            </div>
+                            <h2 class="text-sm font-extrabold text-ink">Employee Status</h2>
+                            <p id="liveClockStatus" class="text-sm font-extrabold text-blueBrand text-center my-4">Checking...</p>
+                            <button type="button" onclick="switchTab('attendance')" class="text-left text-[11px] font-bold text-blueBrand hover:underline">Attendance Log →</button>
                         </div>
                     </div>
                 </div>
@@ -325,10 +288,7 @@
             <!-- TAB 2: PIPELINE & DEALS -->
             <section id="tab-pipeline" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-ink">Pipeline & Deals</h2>
-                        <p class="text-xs text-muted">Move opportunities from Prospecting to Closed Won.</p>
-                    </div>
+                    <div><h2 class="text-sm font-extrabold text-ink">Pipeline & Deals</h2><p class="text-xs text-muted">Synced with User Workspace.</p></div>
                     <form onsubmit="addDeal(event)" class="flex flex-wrap gap-2">
                         <input id="dealTitle" type="text" required placeholder="Account / Deal name" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
                         <input id="dealValue" type="number" required min="1" placeholder="Amount ($k)" class="w-28 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
@@ -344,10 +304,7 @@
             <!-- TAB 3: INVOICES -->
             <section id="tab-invoices" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-ink">Invoices & Payments</h2>
-                        <p class="text-xs text-muted">Track paid, pending, and overdue client invoices.</p>
-                    </div>
+                    <div><h2 class="text-sm font-extrabold text-ink">Invoices & Payments</h2><p class="text-xs text-muted">Track paid, pending, and overdue client invoices.</p></div>
                     <form onsubmit="addInvoice(event)" class="flex flex-wrap gap-2">
                         <input id="invClient" type="text" required placeholder="Client name" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
                         <input id="invAmount" type="number" required min="1" placeholder="Amount ($)" class="w-28 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
@@ -363,21 +320,55 @@
             <!-- TAB 4: APPROVALS QUEUE -->
             <section id="tab-approvals" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="p-4 border-b border-line">
-                        <h2 class="text-sm font-extrabold text-ink">Approvals & Requests Queue</h2>
-                        <p class="text-xs text-muted">Leave requests, reimbursements, and access requests awaiting Super Admin sign-off.</p>
-                    </div>
+                    <div class="p-4 border-b border-line"><h2 class="text-sm font-extrabold text-ink">Approvals & Requests Queue</h2><p class="text-xs text-muted">Synced live with Employee My Requests.</p></div>
                     <div id="approvalsList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 5: SUPPORT TICKETS -->
+            <!-- TAB 5: ATTENDANCE LOG (SYNCED) -->
+            <section id="tab-attendance" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div><h2 class="text-sm font-extrabold text-ink">Employee Attendance Log</h2><p class="text-xs text-muted">Shows shifts clocked in/out from the Employee Workspace.</p></div>
+                    <span id="attendanceLiveBadge" class="px-3 py-1 rounded-full text-[11px] font-bold border bg-slate-50 text-slate-600 border-slate-200">Clocked Out</span>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div id="adminAttendanceList" class="divide-y divide-line text-xs"></div>
+                </div>
+            </section>
+
+            <!-- TAB 6: PAYROLL / PAYSLIPS (SYNCED) -->
+            <section id="tab-payslips" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div><h2 class="text-sm font-extrabold text-ink">Payroll & Payslips</h2><p class="text-xs text-muted">Release payslips directly to the employee's Payslips tab.</p></div>
+                    <form onsubmit="addPayslip(event)" class="flex flex-wrap gap-2">
+                        <input id="psPeriod" type="text" required placeholder="e.g., Dec 2026 (2nd Half)" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <input id="psGross" type="text" required placeholder="Gross (₱18,500)" class="w-32 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <input id="psNet" type="text" required placeholder="Net (₱16,650)" class="w-32 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ Release</button>
+                    </form>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div id="adminPayslipsList" class="divide-y divide-line text-xs"></div></div>
+            </section>
+
+            <!-- TAB 7: ANNOUNCEMENTS (SYNCED) -->
+            <section id="tab-announcements" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 space-y-3">
+                    <div><h2 class="text-sm font-extrabold text-ink">Post Company Announcement</h2><p class="text-xs text-muted">Published announcements show up live for all employees.</p></div>
+                    <form onsubmit="addAnnouncement(event)" class="space-y-2">
+                        <input id="annTitle" type="text" required placeholder="Announcement title..." class="w-full h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="annBody" type="text" required placeholder="Message details..." class="flex-1 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+                            <button type="submit" class="h-9 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold shrink-0">Post Memo</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div id="adminAnnouncementsList" class="divide-y divide-line text-xs"></div></div>
+            </section>
+
+            <!-- TAB 8: SUPPORT TICKETS -->
             <section id="tab-tickets" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-ink">Support Tickets (Helpdesk)</h2>
-                        <p class="text-xs text-muted">Client issues and internal IT requests.</p>
-                    </div>
+                    <div><h2 class="text-sm font-extrabold text-ink">Support Tickets (Helpdesk)</h2><p class="text-xs text-muted">Synced with Employee Help & Tickets.</p></div>
                     <form onsubmit="addTicket(event)" class="flex flex-wrap gap-2">
                         <input id="ticketSubject" type="text" required placeholder="Issue summary..." class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
                         <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ New Ticket</button>
@@ -386,7 +377,7 @@
                 <div class="panel-card rounded-2xl overflow-hidden"><div id="ticketsList" class="divide-y divide-line text-xs"></div></div>
             </section>
 
-            <!-- TAB 6: USERS & ROLES -->
+            <!-- TAB 9: USERS & ROLES -->
             <section id="tab-users" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                     <div class="relative flex-1 max-w-sm">
@@ -406,18 +397,18 @@
                 </table></div></div>
             </section>
 
-            <!-- TAB 7: AUDIT LOG -->
+            <!-- TAB 10: AUDIT LOG -->
             <section id="tab-audit" class="hidden">
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line flex items-center justify-between">
-                        <div><h2 class="text-sm font-extrabold text-ink">System Audit Log</h2><p class="text-[11px] text-muted">Records every action across all modules</p></div>
+                        <div><h2 class="text-sm font-extrabold text-ink">System Audit Log</h2><p class="text-[11px] text-muted">Records every action across Admin & Employee views</p></div>
                         <button type="button" onclick="clearAudit()" class="text-xs font-bold text-rose-600 hover:underline">Clear log</button>
                     </div>
                     <div id="auditList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 8: SETTINGS -->
+            <!-- TAB 11: SETTINGS -->
             <section id="tab-settings" class="hidden">
                 <div class="panel-card rounded-2xl p-5 space-y-3">
                     <div><h2 class="text-sm font-extrabold text-ink">Authentication & System Settings</h2><p class="text-xs text-muted">Saved automatically in local storage.</p></div>
@@ -432,9 +423,9 @@
     <div class="fixed bottom-0 left-0 right-0 h-9 bg-white border-t border-line px-4 flex items-center justify-between z-30">
         <button type="button" onclick="toggleTodoDrawer()" class="inline-flex items-center gap-2 text-xs font-bold text-ink hover:text-blueBrand transition">
             <i data-lucide="list-todo" class="w-4 h-4 text-blueBrand"></i> To Do List
-            <span id="todoCount" class="px-1.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand text-[10px] font-extrabold">2</span>
+            <span id="todoCount" class="px-1.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand text-[10px] font-extrabold">0</span>
         </button>
-        <span class="text-[10px] font-semibold text-muted hidden sm:inline">Super Admin OS • Local Demo Mode</span>
+        <span class="text-[10px] font-semibold text-muted hidden sm:inline">Super Admin OS • Live Sync Enabled</span>
     </div>
 
     <!-- TO DO DRAWER -->
@@ -493,64 +484,64 @@
             deals: [
                 { id: 1, title: 'Express Logistics Renewal', owner: 'Juan Dela Cruz', amount: 420, stage: 'Negotiation' },
                 { id: 2, title: 'GenePoint Expansion', owner: 'Ana Reyes', amount: 185, stage: 'Proposal' },
-                { id: 3, title: 'Grand Hotels Rollout', owner: 'Project Manager', amount: 310, stage: 'Prospecting' },
             ],
             invoices: [
                 { id: 'INV-1041', client: 'Express Logistics', amount: 12400, status: 'Paid' },
                 { id: 'INV-1042', client: 'GenePoint Corp.', amount: 5800, status: 'Pending' },
-                { id: 'INV-1043', client: 'Grand Hotels', amount: 9100, status: 'Overdue' },
             ],
             approvals: [
                 { id: 1, title: 'Leave Request — Juan Dela Cruz (Dec 24–26)', type: 'HR', status: 'Pending' },
                 { id: 2, title: 'Expense Reimbursement — Client Lunch ($145)', type: 'Finance', status: 'Pending' },
             ],
-            tickets: [
-                { id: 'TKT-201', subject: 'SSO redirect delay on mobile Safari', status: 'Open' },
-                { id: 'TKT-202', subject: 'Need export permissions for Sales Lead', status: 'In Progress' },
+            attendance: [
+                { date: 'Dec 19, 2026', inTime: '08:58 AM', outTime: '06:04 PM', hours: '9h 06m' },
+                { date: 'Dec 18, 2026', inTime: '09:02 AM', outTime: '06:01 PM', hours: '8h 59m' },
             ],
+            payslips: [
+                { period: 'December 2026 (1st Half)', gross: '₱18,500', deductions: '₱1,850', net: '₱16,650', status: 'Released' },
+                { period: 'November 2026 (Full)', gross: '₱37,000', deductions: '₱3,700', net: '₱33,300', status: 'Released' },
+            ],
+            announcements: [
+                { title: 'Year-End Schedule & Holiday Leave', date: 'Dec 21, 2026', body: 'Please submit all pending leave requests through My Requests before December 23.' },
+                { title: 'Q4 Sales Target Update', date: 'Dec 18, 2026', body: 'We are at 92% of our quarterly goal—great work keeping deals moving!' },
+            ],
+            tickets: [{ id: 'TKT-201', subject: 'SSO redirect delay on mobile Safari', status: 'Open' }],
             users: [
                 { id: 1, name: 'Mark Shane Cruzado', email: 'admin@placeholder.ph', role: 'Admin', status: 'Active' },
                 { id: 2, name: 'Project Manager', email: 'pm@placeholder.ph', role: 'Admin', status: 'Active' },
                 { id: 3, name: 'Juan Dela Cruz', email: 'user@placeholder.ph', role: 'User', status: 'Active' },
-                { id: 4, name: 'Carlo Mendoza', email: 'carlo@placeholder.ph', role: 'User', status: 'Pending' },
             ],
-            audit: [
-                { text: 'Super Admin OS initialized', time: 'Just now' },
-                { text: 'Project Manager signed in via GitHub', time: '5 mins ago' },
-            ],
+            audit: [{ text: 'Super Admin OS synced with Employee Workspace', time: 'Just now' }],
             settings: [
                 { label: 'Google Sign-In', on: true },
                 { label: 'GitHub Sign-In', on: true },
-                { label: 'Facebook Sign-In', on: true },
                 { label: '6-Digit Email OTP', on: true },
-                { label: 'Auto-refresh Dashboard', on: false },
             ],
-            todos: [
-                { text: 'Review Q4 closed-won forecast', done: false },
-                { text: 'Approve pending HR & Finance requests', done: false },
-            ],
+            todos: [{ text: 'Review Q4 closed-won forecast', done: false }],
         };
 
         const load = (k, fb) => JSON.parse(localStorage.getItem('sa_' + k)) || JSON.parse(JSON.stringify(fb));
-        let quarterBase = load('qbase', defaults.qbase);
-        let weeklyChecks = load('weekly', defaults.weekly);
-        let deals = load('deals', defaults.deals);
-        let invoices = load('invoices', defaults.invoices);
-        let approvals = load('approvals', defaults.approvals);
-        let tickets = load('tickets', defaults.tickets);
-        let users = load('users', defaults.users);
-        let auditLog = load('audit', defaults.audit);
-        let settings = load('settings', defaults.settings);
-        let todos = load('todos', defaults.todos);
-        let isFav = localStorage.getItem('sa_fav') === 'true';
-        let isSubscribed = localStorage.getItem('sa_sub') === 'true';
-        let salesViewMode = 'quarter';
+        let quarterBase, weeklyChecks, deals, invoices, approvals, attendance, payslips, announcements, tickets, users, auditLog, settings, todos;
+        function reloadFromStorage() {
+            quarterBase = load('qbase', defaults.qbase);
+            weeklyChecks = load('weekly', defaults.weekly);
+            deals = load('deals', defaults.deals);
+            invoices = load('invoices', defaults.invoices);
+            approvals = load('approvals', defaults.approvals);
+            attendance = load('attendance', defaults.attendance);
+            payslips = load('payslips', defaults.payslips);
+            announcements = load('announcements', defaults.announcements);
+            tickets = load('tickets', defaults.tickets);
+            users = load('users', defaults.users);
+            auditLog = load('audit', defaults.audit);
+            settings = load('settings', defaults.settings);
+            todos = load('todos', defaults.todos);
+        }
+        reloadFromStorage();
 
         function saveAll() {
-            ['qbase','weekly','deals','invoices','approvals','tickets','users','audit','settings','todos'].forEach(k => {
-                const map = { qbase: quarterBase, weekly: weeklyChecks, deals, invoices, approvals, tickets, users, audit: auditLog, settings, todos };
-                localStorage.setItem('sa_' + k, JSON.stringify(map[k]));
-            });
+            const map = { qbase: quarterBase, weekly: weeklyChecks, deals, invoices, approvals, attendance, payslips, announcements, tickets, users, audit: auditLog, settings, todos };
+            Object.keys(map).forEach(k => localStorage.setItem('sa_' + k, JSON.stringify(map[k])));
         }
         function addAudit(text) {
             auditLog.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
@@ -565,7 +556,7 @@
             sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
         }
         function switchTab(tab, btn) {
-            ['dashboard','pipeline','invoices','approvals','tickets','users','audit','settings'].forEach(t => {
+            ['dashboard','pipeline','invoices','approvals','attendance','payslips','announcements','tickets','users','audit','settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
             });
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -583,218 +574,130 @@
             btn.classList.add('active');
             switchTab(target);
         }
-        function handleGlobalSearch(val) {
-            if (!val.trim()) return;
-            document.getElementById('userSearch').value = val;
-            renderUsers();
-        }
-        function toggleFavorite() {
-            isFav = !isFav; localStorage.setItem('sa_fav', isFav);
-            document.getElementById('favBtn').classList.toggle('text-amber-500', isFav);
-            showToast(isFav ? 'Added to Favorites' : 'Removed from Favorites');
-        }
+        function handleGlobalSearch(val) { if (!val.trim()) return; document.getElementById('userSearch').value = val; renderUsers(); }
+        let isFav = localStorage.getItem('sa_fav') === 'true', isSubscribed = localStorage.getItem('sa_sub') === 'true', salesViewMode = 'quarter';
+        function toggleFavorite() { isFav = !isFav; localStorage.setItem('sa_fav', isFav); document.getElementById('favBtn').classList.toggle('text-amber-500', isFav); showToast(isFav ? 'Favorited' : 'Unfavorited'); }
         function toggleNotifPopover() {
-            const p = document.getElementById('notifPopover'); p.classList.toggle('hidden');
+            document.getElementById('notifPopover').classList.toggle('hidden');
             document.getElementById('notifList').innerHTML = auditLog.slice(0, 4).map(a => `<div class="p-2 rounded-lg bg-pSkySoft/50"><p class="font-semibold text-ink">${a.text}</p><p class="text-[10px] text-muted">${a.time}</p></div>`).join('') || `<p class="text-muted text-center py-2">No notifications</p>`;
         }
-        function clearNotifications() { document.getElementById('notifDot').classList.add('hidden'); document.getElementById('notifPopover').classList.add('hidden'); showToast('All read'); }
+        function clearNotifications() { document.getElementById('notifDot').classList.add('hidden'); document.getElementById('notifPopover').classList.add('hidden'); }
         function refreshDashboard() {
-            document.getElementById('lastUpdated').textContent = `As of Dec 21, 2026, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Viewing as Super Admin`;
-            updateQuarterChart(); addAudit('Refreshed Dashboard'); showToast('Dashboard refreshed');
+            reloadFromStorage(); renderAll();
+            document.getElementById('lastUpdated').textContent = `As of Dec 21, 2026, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Synced`;
+            showToast('Synced');
         }
-        function toggleEditMode() {
-            const bar = document.getElementById('editModeBar'); const hide = !bar.classList.contains('hidden');
-            bar.classList.toggle('hidden', hide); document.getElementById('editModeBtn').classList.toggle('bg-pSkySoft', !hide);
-        }
-        function adjustQuarter(d) {
-            quarterBase[3] = Math.max(0.05, +(quarterBase[3] + d).toFixed(3)); saveAll(); updateQuarterChart();
-            addAudit(`Adjusted Q4 by ${d > 0 ? '+' : ''}$${Math.round(d * 1000)}k`); showToast(`Q4 updated`);
-        }
-        function toggleSubscribe() {
-            isSubscribed = !isSubscribed; localStorage.setItem('sa_sub', isSubscribed);
-            document.getElementById('subscribeBtn').textContent = isSubscribed ? 'Subscribed' : 'Subscribe';
-            showToast(isSubscribed ? 'Subscribed' : 'Unsubscribed');
-        }
+        function toggleEditMode() { document.getElementById('editModeBar').classList.toggle('hidden'); }
+        function adjustQuarter(d) { quarterBase[3] = Math.max(0.05, +(quarterBase[3] + d).toFixed(3)); saveAll(); updateQuarterChart(); addAudit(`Adjusted Q4 by ${d > 0 ? '+' : ''}$${Math.round(d * 1000)}k`); }
+        function toggleSubscribe() { isSubscribed = !isSubscribed; localStorage.setItem('sa_sub', isSubscribed); document.getElementById('subscribeBtn').textContent = isSubscribed ? 'Subscribed' : 'Subscribe'; }
         function toggleMoreMenu() { document.getElementById('moreMenu').classList.toggle('hidden'); }
         function exportDashboardCSV() {
             const csv = [['Period','Amount ($M)'], ...['Q1','Q2','Q3','Q4'].map((q,i)=>[q,quarterBase[i]])].map(r=>r.join(',')).join('\n');
             const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'revenue-os-2026.csv'; a.click();
-            addAudit('Exported CSV'); showToast('CSV exported');
         }
         function resetDemoData() { localStorage.clear(); location.reload(); }
         function expandWidget(t, b) { document.getElementById('expandTitle').textContent = t; document.getElementById('expandBody').textContent = b; const m = document.getElementById('expandModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeExpandModal() { const m = document.getElementById('expandModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-        // CHARTS
+        // CHART
         Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
         Chart.defaults.color = '#5A6B89';
         const quarterChart = new Chart(document.getElementById('quarterChart'), {
             type: 'bar',
             data: { labels: ['Q1-2026','Q2-2026','Q3-2026','Q4-2026'], datasets: [{ data: [...quarterBase], backgroundColor: '#3451D1', borderRadius: 4, barThickness: 26 }] },
-            options: {
-                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => v >= 1 ? `$${v.toFixed(2)}M` : `$${Math.round(v*1000)}k` } },
-                scales: { x: { position: 'top', beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => v === 0 ? '$0' : `$${v}M`, font: { size: 10 } } }, y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } } }
-            }
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => v >= 1 ? `$${v.toFixed(2)}M` : `$${Math.round(v*1000)}k` } }, scales: { x: { position: 'top', beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => v === 0 ? '$0' : `$${v}M`, font: { size: 10 } } }, y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } } } }
         });
         function renderWeeklyChecks() {
-            document.getElementById('weeklyCheckStrip').innerHTML = weeklyChecks.map((w,i)=>`
-                <button type="button" onclick="toggleWeekCheck(${i})" class="px-2 py-1 rounded-lg border text-[10px] font-bold inline-flex items-center gap-1 ${w.checked ? 'bg-pSkySoft border-blueBrand/40 text-blueBrand' : 'bg-white border-line text-muted'}">
-                    <span class="w-2.5 h-2.5 rounded-sm inline-flex items-center justify-center border ${w.checked ? 'bg-blueBrand border-blueBrand text-white' : 'border-line'}">${w.checked?'✓':''}</span>${w.label}
-                </button>`).join('');
+            document.getElementById('weeklyCheckStrip').innerHTML = weeklyChecks.map((w,i)=>`<button type="button" onclick="toggleWeekCheck(${i})" class="px-2 py-1 rounded-lg border text-[10px] font-bold inline-flex items-center gap-1 ${w.checked ? 'bg-pSkySoft border-blueBrand/40 text-blueBrand' : 'bg-white border-line text-muted'}">${w.checked?'✓':'○'} ${w.label}</button>`).join('');
         }
-        function toggleWeekCheck(i) { weeklyChecks[i].checked = !weeklyChecks[i].checked; saveAll(); updateQuarterChart(); renderWeeklyChecks(); addAudit(`${weeklyChecks[i].label} Q-check toggled`); }
+        function toggleWeekCheck(i) { weeklyChecks[i].checked = !weeklyChecks[i].checked; saveAll(); updateQuarterChart(); renderWeeklyChecks(); }
         function setSalesView(mode) {
             salesViewMode = mode; const q = mode === 'quarter';
             document.getElementById('btnViewQ').className = q ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
             document.getElementById('btnViewW').className = !q ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
-            document.getElementById('quarterCardTitle').textContent = q ? 'Sales by Quarter' : 'Weekly Sales Check';
             updateQuarterChart();
         }
         function updateQuarterChart() {
             const bonus = weeklyChecks.reduce((s,w)=>s+(w.checked?w.add:0),0);
             const qVals = [quarterBase[0], quarterBase[1], quarterBase[2], +(quarterBase[3]+bonus).toFixed(3)];
-            if (salesViewMode === 'quarter') {
-                quarterChart.data.labels = ['Q1-2026','Q2-2026','Q3-2026','Q4-2026'];
-                quarterChart.data.datasets[0].data = qVals;
-                quarterChart.data.datasets[0].backgroundColor = ['#3451D1','#3451D1','#3451D1','#0EA5E9'];
-            } else {
-                quarterChart.data.labels = weeklyChecks.map(w=>`${w.label} (Dec)`);
-                quarterChart.data.datasets[0].data = weeklyChecks.map(w=>w.checked?w.add:0.02);
-                quarterChart.data.datasets[0].backgroundColor = weeklyChecks.map(w=>w.checked?'#3451D1':'#DCE7FE');
-            }
+            quarterChart.data.labels = salesViewMode === 'quarter' ? ['Q1-2026','Q2-2026','Q3-2026','Q4-2026'] : weeklyChecks.map(w=>`${w.label} (Dec)`);
+            quarterChart.data.datasets[0].data = salesViewMode === 'quarter' ? qVals : weeklyChecks.map(w=>w.checked?w.add:0.02);
             quarterChart.update();
             document.getElementById('totalSalesValue').textContent = `$${qVals.reduce((a,b)=>a+b,0).toFixed(2)}M`;
         }
-        new Chart(document.getElementById('regionChart'), { type: 'doughnut', data: { labels: ['East','Midwest','Southwest','West'], datasets: [{ data: [3700,930,695,460], backgroundColor: ['#3451D1','#5D7CE6','#0EA5E9','#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 9, weight: 'bold' }, formatter: v => v>=1000?`$${(v/1000).toFixed(1)}M`:`$${v}k` } } } });
-        new Chart(document.getElementById('sourceChart'), { type: 'bar', data: { labels: ['Web','Phone','Partner','List','Employee','External'], datasets: [{ data: [160,790,540,75,350,200], backgroundColor: '#4663DC', borderRadius: 4, barThickness: 22 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 9, weight: 'bold' }, formatter: v=>`$${v}k` } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 9, weight: '600' } } }, y: { grid: { color: '#EBF2FF' }, ticks: { callback: v=>`$${v}k`, font: { size: 9 } } } } } });
-        new Chart(document.getElementById('accountChart'), { type: 'doughnut', data: { labels: ['Express','GenePoint','Grand','United','Univ','Other'], datasets: [{ data: [693,134,124,75,48,26], backgroundColor: ['#3451D1','#5D7CE6','#0EA5E9','#14B8A6','#38BDF8','#93C5FD'], borderWidth: 2, borderColor: '#FFFFFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', font: { size: 8.5, weight: 'bold' }, formatter: v=>v>=70?`$${v}k`:'' } } } });
 
-        // PIPELINE
+        // SYNCED MODULES
+        function renderAttendance() {
+            const clockedIn = !!localStorage.getItem('sa_clock_start');
+            const badge = document.getElementById('attendanceLiveBadge');
+            badge.textContent = clockedIn ? 'Juan is Clocked In' : 'Juan is Clocked Out';
+            badge.className = clockedIn ? 'px-3 py-1 rounded-full text-[11px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200' : 'px-3 py-1 rounded-full text-[11px] font-bold border bg-slate-50 text-slate-600 border-slate-200';
+            document.getElementById('liveClockStatus').textContent = clockedIn ? '● Juan Clocked In' : '○ Juan Clocked Out';
+            document.getElementById('liveClockStatus').className = clockedIn ? 'text-sm font-extrabold text-emerald-600 text-center my-4' : 'text-sm font-extrabold text-muted text-center my-4';
+            document.getElementById('adminAttendanceList').innerHTML = attendance.map(a => `<div class="px-4 py-3 flex items-center justify-between gap-2"><div><p class="font-bold text-ink">${a.date} — Juan Dela Cruz</p><p class="text-[11px] text-muted">${a.inTime} — ${a.outTime}</p></div><span class="px-2.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand font-bold text-[11px]">${a.hours}</span></div>`).join('');
+        }
+        function renderPayslips() {
+            document.getElementById('adminPayslipsList').innerHTML = payslips.map((p,i)=>`<div class="px-4 py-3 flex items-center justify-between gap-3"><div><p class="font-bold text-ink">${p.period}</p><p class="text-[11px] text-muted">Gross: ${p.gross} • Net: <strong class="text-teal-600">${p.net}</strong></p></div><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">${p.status}</span></div>`).join('');
+        }
+        function addPayslip(e) {
+            e.preventDefault();
+            const period = document.getElementById('psPeriod').value.trim(), gross = document.getElementById('psGross').value.trim(), net = document.getElementById('psNet').value.trim();
+            payslips.unshift({ period, gross, deductions: '—', net, status: 'Released' });
+            e.target.reset(); saveAll(); renderPayslips(); addAudit(`Released payslip: ${period}`); showToast('Payslip released');
+        }
+        function renderAnnouncements() {
+            document.getElementById('adminAnnouncementsList').innerHTML = announcements.map((a,i)=>`<div class="px-4 py-3.5 flex items-start justify-between gap-3"><div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted mt-0.5">${a.body}</p><p class="text-[10px] text-muted mt-1">${a.date}</p></div><button onclick="announcements.splice(${i},1);saveAll();renderAnnouncements();showToast('Deleted')" class="text-rose-600 text-[11px] font-bold hover:underline shrink-0">Delete</button></div>`).join('') || `<p class="text-center text-muted py-6">No announcements posted.</p>`;
+        }
+        function addAnnouncement(e) {
+            e.preventDefault();
+            const title = document.getElementById('annTitle').value.trim(), body = document.getElementById('annBody').value.trim();
+            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            announcements.unshift({ title, body, date });
+            e.target.reset(); saveAll(); renderAnnouncements(); addAudit(`Posted announcement: ${title}`); showToast('Memo posted');
+        }
+
         function renderDeals() {
-            document.getElementById('dealsTableBody').innerHTML = deals.map(d => `
-                <tr class="hover:bg-pSkySoft/30">
-                    <td class="py-3 px-4 font-bold text-ink">${d.title}</td>
-                    <td class="py-3 px-4 text-muted">${d.owner}</td>
-                    <td class="py-3 px-4 font-bold text-blueBrand">$${d.amount}k</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${d.stage==='Closed Won'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-pSkySoft text-blueBrand border-pSky'}">${d.stage}</span></td>
-                    <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        ${d.stage!=='Closed Won'?`<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">Next Stage</button>`:''}
-                        <button onclick="deleteDeal(${d.id})" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button>
-                    </td>
-                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-muted">No deals yet.</td></tr>`;
+            document.getElementById('dealsTableBody').innerHTML = deals.map(d => `<tr class="hover:bg-pSkySoft/30"><td class="py-3 px-4 font-bold text-ink">${d.title}</td><td class="py-3 px-4 text-muted">${d.owner}</td><td class="py-3 px-4 font-bold text-blueBrand">$${d.amount}k</td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${d.stage==='Closed Won'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-pSkySoft text-blueBrand border-pSky'}">${d.stage}</span></td><td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">${d.stage!=='Closed Won'?`<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">Next Stage</button>`:''}<button onclick="deals=deals.filter(x=>x.id!==${d.id});saveAll();renderDeals()" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button></td></tr>`).join('');
         }
-        function addDeal(e) {
-            e.preventDefault();
-            const title = document.getElementById('dealTitle').value.trim(), amount = +document.getElementById('dealValue').value;
-            deals.unshift({ id: Date.now(), title, owner: 'Super Admin', amount, stage: 'Prospecting' });
-            e.target.reset(); saveAll(); renderDeals(); addAudit(`Created deal: ${title} ($${amount}k)`); showToast('Deal added');
-        }
-        function advanceDeal(id) {
-            const order = ['Prospecting','Proposal','Negotiation','Closed Won'];
-            const d = deals.find(x=>x.id===id); if (!d) return;
-            const idx = order.indexOf(d.stage); d.stage = order[Math.min(idx+1, order.length-1)];
-            saveAll(); renderDeals(); addAudit(`Moved ${d.title} to ${d.stage}`); showToast(`${d.stage}`);
-        }
-        function deleteDeal(id) { deals = deals.filter(x=>x.id!==id); saveAll(); renderDeals(); showToast('Deal removed'); }
-
-        // INVOICES
-        function renderInvoices() {
-            document.getElementById('invoicesTableBody').innerHTML = invoices.map((inv,i)=>`
-                <tr class="hover:bg-pSkySoft/30">
-                    <td class="py-3 px-4 font-bold text-ink">${inv.id}</td>
-                    <td class="py-3 px-4 text-muted">${inv.client}</td>
-                    <td class="py-3 px-4 font-bold text-ink">$${inv.amount.toLocaleString()}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${inv.status==='Paid'?'bg-emerald-50 text-emerald-700 border-emerald-200':inv.status==='Overdue'?'bg-rose-50 text-rose-700 border-rose-200':'bg-amber-50 text-amber-700 border-amber-200'}">${inv.status}</span></td>
-                    <td class="py-3 px-4 text-right">${inv.status!=='Paid'?`<button onclick="markPaid(${i})" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Mark Paid</button>`:`<span class="text-[11px] text-muted">Settled</span>`}</td>
-                </tr>`).join('');
-        }
-        function addInvoice(e) {
-            e.preventDefault();
-            const client = document.getElementById('invClient').value.trim(), amount = +document.getElementById('invAmount').value;
-            const id = 'INV-' + (1044 + invoices.length);
-            invoices.unshift({ id, client, amount, status: 'Pending' });
-            e.target.reset(); saveAll(); renderInvoices(); addAudit(`Created invoice ${id} for ${client}`); showToast(`${id} created`);
-        }
-        function markPaid(i) { invoices[i].status = 'Paid'; saveAll(); renderInvoices(); addAudit(`Marked ${invoices[i].id} as Paid`); showToast('Invoice paid'); }
-
-        // APPROVALS
+        function addDeal(e) { e.preventDefault(); const title = document.getElementById('dealTitle').value.trim(), amount = +document.getElementById('dealValue').value; deals.unshift({ id: Date.now(), title, owner: 'Super Admin', amount, stage: 'Prospecting' }); e.target.reset(); saveAll(); renderDeals(); addAudit(`Created deal: ${title}`); }
+        function advanceDeal(id) { const order = ['Prospecting','Proposal','Negotiation','Closed Won']; const d = deals.find(x=>x.id===id); if (!d) return; d.stage = order[Math.min(order.indexOf(d.stage)+1, order.length-1)]; saveAll(); renderDeals(); addAudit(`Moved ${d.title} to ${d.stage}`); }
+        function renderInvoices() { document.getElementById('invoicesTableBody').innerHTML = invoices.map((inv,i)=>`<tr class="hover:bg-pSkySoft/30"><td class="py-3 px-4 font-bold text-ink">${inv.id}</td><td class="py-3 px-4 text-muted">${inv.client}</td><td class="py-3 px-4 font-bold text-ink">$${inv.amount.toLocaleString()}</td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${inv.status==='Paid'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-amber-50 text-amber-700 border-amber-200'}">${inv.status}</span></td><td class="py-3 px-4 text-right">${inv.status!=='Paid'?`<button onclick="invoices[${i}].status='Paid';saveAll();renderInvoices()" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Mark Paid</button>`:'Settled'}</td></tr>`).join(''); }
+        function addInvoice(e) { e.preventDefault(); invoices.unshift({ id: 'INV-'+(1044+invoices.length), client: document.getElementById('invClient').value.trim(), amount: +document.getElementById('invAmount').value, status: 'Pending' }); e.target.reset(); saveAll(); renderInvoices(); }
         function renderApprovals() {
-            const pendingCount = approvals.filter(a=>a.status==='Pending').length;
-            const badge = document.getElementById('navApprovalBadge');
-            badge.textContent = pendingCount; badge.classList.toggle('hidden', pendingCount===0);
-            document.getElementById('approvalsList').innerHTML = approvals.map(a=>`
-                <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted">${a.type} • ${a.status}</p></div>
-                    ${a.status==='Pending'?`<div class="flex gap-2"><button onclick="setApproval(${a.id},'Approved')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]">Approve</button><button onclick="setApproval(${a.id},'Rejected')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Reject</button></div>`:`<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${a.status==='Approved'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-700 border-rose-200'}">${a.status}</span>`}
-                </div>`).join('');
+            const pc = approvals.filter(a=>a.status==='Pending').length; const b = document.getElementById('navApprovalBadge'); b.textContent = pc; b.classList.toggle('hidden', pc===0);
+            document.getElementById('approvalsList').innerHTML = approvals.map(a=>`<div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted">${a.type} • ${a.status}</p></div>${a.status==='Pending'?`<div class="flex gap-2"><button onclick="setApproval(${a.id},'Approved')" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Approve</button><button onclick="setApproval(${a.id},'Rejected')" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[11px]">Reject</button></div>`:`<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${a.status==='Approved'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-700 border-rose-200'}">${a.status}</span>`}</div>`).join('');
         }
         function setApproval(id, st) { const a = approvals.find(x=>x.id===id); a.status = st; saveAll(); renderApprovals(); addAudit(`${st}: ${a.title}`); showToast(st); }
-
-        // TICKETS
-        function renderTickets() {
-            document.getElementById('ticketsList').innerHTML = tickets.map((t,i)=>`
-                <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <div><p class="font-bold text-ink">${t.id} — ${t.subject}</p><p class="text-[11px] text-muted">Status: ${t.status}</p></div>
-                    <button onclick="cycleTicket(${i})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-xs font-bold text-blueBrand">${t.status==='Resolved'?'Reopen':'Advance Status'}</button>
-                </div>`).join('');
-        }
-        function addTicket(e) {
-            e.preventDefault(); const subj = document.getElementById('ticketSubject').value.trim();
-            tickets.unshift({ id: 'TKT-'+(203+tickets.length), subject: subj, status: 'Open' });
-            e.target.reset(); saveAll(); renderTickets(); addAudit(`Opened ticket: ${subj}`); showToast('Ticket created');
-        }
-        function cycleTicket(i) {
-            const seq = ['Open','In Progress','Resolved'];
-            tickets[i].status = seq[(seq.indexOf(tickets[i].status)+1)%seq.length];
-            saveAll(); renderTickets(); addAudit(`${tickets[i].id} → ${tickets[i].status}`); showToast(tickets[i].status);
-        }
-
-        // USERS
+        function renderTickets() { document.getElementById('ticketsList').innerHTML = tickets.map((t,i)=>`<div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-ink">${t.id} — ${t.subject}</p><p class="text-[11px] text-muted">Status: ${t.status}</p></div><button onclick="cycleTicket(${i})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-xs font-bold text-blueBrand">${t.status==='Resolved'?'Reopen':'Advance Status'}</button></div>`).join(''); }
+        function addTicket(e) { e.preventDefault(); tickets.unshift({ id: 'TKT-'+(202+tickets.length), subject: document.getElementById('ticketSubject').value.trim(), status: 'Open' }); e.target.reset(); saveAll(); renderTickets(); }
+        function cycleTicket(i) { const seq = ['Open','In Progress','Resolved']; tickets[i].status = seq[(seq.indexOf(tickets[i].status)+1)%seq.length]; saveAll(); renderTickets(); }
         function openAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function handleAddUser(e) {
-            e.preventDefault();
-            const name = document.getElementById('newUserName').value.trim(), email = document.getElementById('newUserEmail').value.trim(), role = document.getElementById('newUserRole').value;
-            users.unshift({ id: Date.now(), name, email, role, status: 'Active' });
-            saveAll(); renderUsers(); addAudit(`Added user ${name} (${role})`); e.target.reset(); closeAddUserModal(); showToast(`${name} added`);
-        }
+        function handleAddUser(e) { e.preventDefault(); users.unshift({ id: Date.now(), name: document.getElementById('newUserName').value.trim(), email: document.getElementById('newUserEmail').value.trim(), role: document.getElementById('newUserRole').value, status: 'Active' }); saveAll(); renderUsers(); e.target.reset(); closeAddUserModal(); }
         function renderUsers() {
             const q = document.getElementById('userSearch').value.toLowerCase(), rf = document.getElementById('roleFilter').value;
-            const list = users.filter(u=>(u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q))&&(rf==='all'||u.role===rf));
-            document.getElementById('usersTableBody').innerHTML = list.map(u=>`
-                <tr class="hover:bg-pSkySoft/30">
-                    <td class="py-3 px-4"><p class="font-bold text-ink">${u.name}</p><p class="text-[11px] text-muted">${u.email}</p></td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.role==='Admin'?'bg-pSkySoft text-blueBrand border-pSky':'bg-slate-50 text-slate-600 border-slate-200'}">${u.role}</span></td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.status==='Active'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-amber-50 text-amber-700 border-amber-200'}">${u.status}</span></td>
-                    <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        <button onclick="uToggleStatus(${u.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">${u.status==='Active'?'Suspend':'Approve'}</button>
-                        <button onclick="uToggleRole(${u.id})" class="px-2.5 py-1 rounded-lg border border-line text-ink font-bold text-[11px]">Make ${u.role==='Admin'?'User':'Admin'}</button>
-                        <button onclick="uDelete(${u.id})" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button>
-                    </td>
-                </tr>`).join('') || `<tr><td colspan="4" class="py-6 text-center text-muted">No users found.</td></tr>`;
+            document.getElementById('usersTableBody').innerHTML = users.filter(u=>(u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q))&&(rf==='all'||u.role===rf)).map(u=>`<tr class="hover:bg-pSkySoft/30"><td class="py-3 px-4"><p class="font-bold text-ink">${u.name}</p><p class="text-[11px] text-muted">${u.email}</p></td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pSkySoft text-blueBrand border-pSky">${u.role}</span></td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.status==='Active'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-amber-50 text-amber-700 border-amber-200'}">${u.status}</span></td><td class="py-3 px-4 text-right space-x-1.5"><button onclick="users=users.filter(x=>x.id!==${u.id});saveAll();renderUsers()" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button></td></tr>`).join('');
         }
-        function uToggleStatus(id) { const u = users.find(x=>x.id===id); u.status = u.status==='Active'?'Pending':'Active'; saveAll(); renderUsers(); addAudit(`Set ${u.name} to ${u.status}`); }
-        function uToggleRole(id) { const u = users.find(x=>x.id===id); u.role = u.role==='Admin'?'User':'Admin'; saveAll(); renderUsers(); addAudit(`Changed ${u.name} to ${u.role}`); }
-        function uDelete(id) { users = users.filter(x=>x.id!==id); saveAll(); renderUsers(); showToast('User deleted'); }
-
-        // AUDIT & SETTINGS & TODO
-        function renderAudit() { document.getElementById('auditList').innerHTML = auditLog.map(a=>`<div class="px-4 py-3 flex justify-between gap-2"><span class="font-semibold text-ink">${a.text}</span><span class="text-[11px] text-muted shrink-0">${a.time}</span></div>`).join('') || `<p class="text-center text-muted py-8">Audit log is empty.</p>`; }
-        function clearAudit() { auditLog = []; saveAll(); renderAudit(); showToast('Cleared'); }
-        function renderSettings() { document.getElementById('settingsList').innerHTML = settings.map((s,i)=>`<div class="py-3 flex items-center justify-between"><span class="text-xs font-bold text-ink">${s.label}</span><button onclick="settings[${i}].on=!settings[${i}].on;saveAll();renderSettings();addAudit('${s.label} toggled')" class="w-10 h-6 rounded-full p-0.5 transition ${s.on?'bg-blueBrand':'bg-slate-300'}"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${s.on?'translate-x-4':''}"></span></button></div>`).join(''); }
+        function renderAudit() { document.getElementById('auditList').innerHTML = auditLog.map(a=>`<div class="px-4 py-3 flex justify-between gap-2"><span class="font-semibold text-ink">${a.text}</span><span class="text-[11px] text-muted shrink-0">${a.time}</span></div>`).join(''); }
+        function clearAudit() { auditLog = []; saveAll(); renderAudit(); }
+        function renderSettings() { document.getElementById('settingsList').innerHTML = settings.map((s,i)=>`<div class="py-3 flex items-center justify-between"><span class="text-xs font-bold text-ink">${s.label}</span><button onclick="settings[${i}].on=!settings[${i}].on;saveAll();renderSettings()" class="w-10 h-6 rounded-full p-0.5 transition ${s.on?'bg-blueBrand':'bg-slate-300'}"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${s.on?'translate-x-4':''}"></span></button></div>`).join(''); }
         function toggleTodoDrawer() { const d = document.getElementById('todoDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
-        function renderTodos() {
-            document.getElementById('todoCount').textContent = todos.filter(t=>!t.done).length;
-            document.getElementById('todoItems').innerHTML = todos.map((t,i)=>`<div class="flex items-center justify-between gap-2"><label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0"><input type="checkbox" ${t.done?'checked':''} onchange="todos[${i}].done=!todos[${i}].done;saveAll();renderTodos()" class="rounded border-line text-blueBrand"><span class="${t.done?'line-through text-muted':'text-ink font-medium'} truncate">${t.text}</span></label><button onclick="todos.splice(${i},1);saveAll();renderTodos()" class="text-muted hover:text-rose-600 text-[10px] font-bold">✕</button></div>`).join('') || `<p class="text-muted text-center py-2">No tasks yet.</p>`;
-        }
+        function renderTodos() { document.getElementById('todoCount').textContent = todos.filter(t=>!t.done).length; document.getElementById('todoItems').innerHTML = todos.map((t,i)=>`<div class="flex items-center justify-between gap-2"><label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0"><input type="checkbox" ${t.done?'checked':''} onchange="todos[${i}].done=!todos[${i}].done;saveAll();renderTodos()"><span class="${t.done?'line-through text-muted':'text-ink font-medium'} truncate">${t.text}</span></label><button onclick="todos.splice(${i},1);saveAll();renderTodos()" class="text-rose-600 text-[10px] font-bold">✕</button></div>`).join(''); }
         function addTodo(e) { e.preventDefault(); const inp = document.getElementById('todoInput'); if (!inp.value.trim()) return; todos.push({ text: inp.value.trim(), done: false }); inp.value = ''; saveAll(); renderTodos(); }
+
+        function renderAll() {
+            renderWeeklyChecks(); updateQuarterChart(); renderDeals(); renderInvoices();
+            renderApprovals(); renderAttendance(); renderPayslips(); renderAnnouncements();
+            renderTickets(); renderUsers(); renderAudit(); renderSettings(); renderTodos();
+        }
+
+        // Cross-tab live sync listener
+        window.addEventListener('storage', () => { reloadFromStorage(); renderAll(); showToast('Synced from Employee view'); });
 
         let toastTimer = null;
         function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.add('opacity-0'), 1800); }
 
-        if (isFav) document.getElementById('favBtn').classList.add('text-amber-500');
-        if (isSubscribed) document.getElementById('subscribeBtn').textContent = 'Subscribed';
-        renderWeeklyChecks(); updateQuarterChart(); renderDeals(); renderInvoices(); renderApprovals(); renderTickets(); renderUsers(); renderAudit(); renderSettings(); renderTodos();
+        renderAll();
     </script>
 </body>
 </html>
