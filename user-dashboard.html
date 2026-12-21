@@ -83,8 +83,24 @@
             <button type="button" onclick="switchTab('pipeline', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">My Deals</span>
             </button>
+            <button type="button" onclick="switchTab('attendance', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="clock" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Attendance</span>
+            </button>
+
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">HR & People</p>
             <button type="button" onclick="switchTab('requests', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">My Requests</span>
+            </button>
+            <button type="button" onclick="switchTab('payslips', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Payslips</span>
+            </button>
+            <button type="button" onclick="switchTab('directory', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Team Directory</span>
+            </button>
+
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Company</p>
+            <button type="button" onclick="switchTab('announcements', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Announcements</span>
             </button>
             <button type="button" onclick="switchTab('tickets', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
                 <i data-lucide="life-buoy" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Help & Tickets</span>
@@ -116,14 +132,15 @@
                 </button>
                 <div class="relative flex-1 max-w-sm">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="userSearchInput" type="text" oninput="renderDeals()" placeholder="Search my deals..."
+                    <input id="userSearchInput" type="text" oninput="renderDeals(); renderDirectory();" placeholder="Search deals or coworkers..."
                         class="w-full h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs text-ink focus:outline-none focus:border-blueBrand focus:bg-white transition">
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pSkySoft border border-pSky text-[10px] font-bold text-blueBrand">
-                    Synced with Admin
-                </span>
+                <button type="button" onclick="toggleClock()" id="headerClockBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pSkySoft border border-pSky text-[10px] font-bold text-blueBrand hover:bg-pSky transition">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400" id="headerClockDot"></span>
+                    <span id="headerClockLabel">Clock In</span>
+                </button>
                 <div class="w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-[10px] flex items-center justify-center" title="Employee">JD</div>
             </div>
         </header>
@@ -137,11 +154,14 @@
                     <div>
                         <p class="text-[11px] font-bold text-teal-600">Employee Workspace</p>
                         <h1 class="text-lg font-extrabold text-ink">Welcome back, Juan</h1>
-                        <p class="text-xs text-muted">Track your active deals, submit requests to Super Admin, and manage daily tasks.</p>
+                        <p class="text-xs text-muted">Track deals, clock in/out, view payslips, and stay synced with your team.</p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="switchTab('attendance')" class="h-9 px-3.5 rounded-xl border border-line bg-white hover:bg-pSkySoft text-xs font-bold text-ink transition">
+                            Attendance
+                        </button>
                         <button type="button" onclick="switchTab('requests')" class="h-9 px-3.5 rounded-xl border border-line bg-white hover:bg-pSkySoft text-xs font-bold text-blueBrand transition">
-                            + Submit Request
+                            + Request
                         </button>
                         <button type="button" onclick="switchTab('pipeline')" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-xs font-bold text-white transition">
                             + New Deal
@@ -173,16 +193,14 @@
                     </div>
                 </div>
 
-                <!-- Weekly Activity Chart + Quick Tasks -->
+                <!-- Chart + Recent Requests -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div class="panel-card rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col">
                         <div class="flex items-center justify-between mb-2">
                             <h2 class="text-sm font-extrabold text-ink">My Weekly Sales Activity</h2>
                             <span class="text-[11px] font-semibold text-muted">Dec 2026</span>
                         </div>
-                        <div class="h-56 flex-1">
-                            <canvas id="userChart"></canvas>
-                        </div>
+                        <div class="h-56 flex-1"><canvas id="userChart"></canvas></div>
                     </div>
 
                     <div class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
@@ -211,22 +229,36 @@
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[580px]">
-                            <thead>
-                                <tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase">
-                                    <th class="py-3 px-4">Deal</th>
-                                    <th class="py-3 px-4">Owner</th>
-                                    <th class="py-3 px-4">Amount</th>
-                                    <th class="py-3 px-4">Stage</th>
-                                    <th class="py-3 px-4 text-right">Action</th>
-                                </tr>
-                            </thead>
+                            <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Deal</th><th class="py-3 px-4">Owner</th><th class="py-3 px-4">Amount</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
                             <tbody id="dealsTableBody" class="divide-y divide-line text-xs"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- TAB 3: MY REQUESTS (Synced to Admin Approvals Queue) -->
+            <!-- TAB 3: ATTENDANCE / TIME TRACKING -->
+            <section id="tab-attendance" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-bold text-blueBrand uppercase tracking-wide">Time Tracking</p>
+                        <h2 id="clockStatusText" class="text-lg font-extrabold text-ink mt-0.5">Currently Clocked Out</h2>
+                        <p id="clockTimer" class="text-2xl font-extrabold text-teal-600 font-mono mt-1">00:00:00</p>
+                    </div>
+                    <button type="button" id="mainClockBtn" onclick="toggleClock()" class="h-11 px-6 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold transition shrink-0">
+                        Clock In Now
+                    </button>
+                </div>
+
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-line flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-ink">Attendance Log</h3>
+                        <span class="text-[11px] text-muted">Recent shifts</span>
+                    </div>
+                    <div id="attendanceLogList" class="divide-y divide-line text-xs"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: MY REQUESTS -->
             <section id="tab-requests" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4">
                     <h2 class="text-sm font-extrabold text-ink mb-1">Submit Request to Super Admin</h2>
@@ -241,14 +273,44 @@
                         <button type="submit" class="h-9 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold shrink-0">Send Request</button>
                     </form>
                 </div>
-
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line"><h3 class="text-sm font-extrabold text-ink">Request History</h3></div>
                     <div id="requestsList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 4: HELP & TICKETS -->
+            <!-- TAB 5: PAYSLIPS -->
+            <section id="tab-payslips" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-line">
+                        <h2 class="text-sm font-extrabold text-ink">Payslips & Compensation</h2>
+                        <p class="text-xs text-muted">View your monthly pay statements and deductions.</p>
+                    </div>
+                    <div class="divide-y divide-line text-xs" id="payslipsList"></div>
+                </div>
+            </section>
+
+            <!-- TAB 6: TEAM DIRECTORY -->
+            <section id="tab-directory" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4">
+                    <h2 class="text-sm font-extrabold text-ink">Team Directory</h2>
+                    <p class="text-xs text-muted">Connect with coworkers across departments.</p>
+                </div>
+                <div id="directoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- TAB 7: ANNOUNCEMENTS -->
+            <section id="tab-announcements" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-line">
+                        <h2 class="text-sm font-extrabold text-ink">Company Announcements</h2>
+                        <p class="text-xs text-muted">Updates and memos from leadership.</p>
+                    </div>
+                    <div id="announcementsList" class="divide-y divide-line text-xs"></div>
+                </div>
+            </section>
+
+            <!-- TAB 8: HELP & TICKETS -->
             <section id="tab-tickets" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -266,6 +328,18 @@
             </section>
 
         </main>
+    </div>
+
+    <!-- PAYSLIP MODAL -->
+    <div id="payslipModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-sm rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 id="psTitle" class="text-sm font-extrabold text-ink">Payslip</h3>
+                <button type="button" onclick="closePayslipModal()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="psBody" class="space-y-2 text-xs"></div>
+            <button type="button" onclick="closePayslipModal()" class="w-full h-9 rounded-xl bg-blueBrand text-white text-xs font-bold mt-2">Close</button>
+        </div>
     </div>
 
     <!-- BOTTOM STICKY UTILITY BAR -->
@@ -297,7 +371,6 @@
         lucide.createIcons();
         Chart.register(ChartDataLabels);
 
-        // Shared LocalStorage keys with admin-dashboard.html
         const defaults = {
             deals: [
                 { id: 1, title: 'Express Logistics Renewal', owner: 'Juan Dela Cruz', amount: 420, stage: 'Negotiation' },
@@ -314,6 +387,10 @@
                 { text: 'Follow up on Express Logistics renewal', done: false },
                 { text: 'Submit weekly sales summary', done: false },
             ],
+            attendance: [
+                { date: 'Dec 19, 2026', inTime: '08:58 AM', outTime: '06:04 PM', hours: '9h 06m' },
+                { date: 'Dec 18, 2026', inTime: '09:02 AM', outTime: '06:01 PM', hours: '8h 59m' },
+            ],
             audit: []
         };
 
@@ -322,6 +399,7 @@
         let approvals = load('approvals', defaults.approvals);
         let tickets = load('tickets', defaults.tickets);
         let todos = load('todos', defaults.todos);
+        let attendance = load('attendance', defaults.attendance);
         let auditLog = load('audit', defaults.audit);
 
         function saveAll() {
@@ -329,6 +407,7 @@
             localStorage.setItem('sa_approvals', JSON.stringify(approvals));
             localStorage.setItem('sa_tickets', JSON.stringify(tickets));
             localStorage.setItem('sa_todos', JSON.stringify(todos));
+            localStorage.setItem('sa_attendance', JSON.stringify(attendance));
             localStorage.setItem('sa_audit', JSON.stringify(auditLog));
         }
 
@@ -346,7 +425,7 @@
         }
 
         function switchTab(tab, btn) {
-            ['overview', 'pipeline', 'requests', 'tickets'].forEach(t => {
+            ['overview','pipeline','attendance','requests','payslips','directory','announcements','tickets'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
             });
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -360,6 +439,130 @@
             lucide.createIcons();
         }
 
+        // ATTENDANCE / CLOCK IN-OUT
+        let clockStart = localStorage.getItem('sa_clock_start') ? Number(localStorage.getItem('sa_clock_start')) : null;
+        let timerInterval = null;
+        function updateClockUI() {
+            const active = !!clockStart;
+            document.getElementById('clockStatusText').textContent = active ? 'Clocked In — Shift Active' : 'Currently Clocked Out';
+            document.getElementById('mainClockBtn').textContent = active ? 'Clock Out' : 'Clock In Now';
+            document.getElementById('mainClockBtn').className = active
+                ? 'h-11 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shrink-0'
+                : 'h-11 px-6 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold transition shrink-0';
+            document.getElementById('headerClockLabel').textContent = active ? 'Clocked In' : 'Clock In';
+            document.getElementById('headerClockDot').className = active ? 'w-1.5 h-1.5 rounded-full bg-emerald-500' : 'w-1.5 h-1.5 rounded-full bg-slate-400';
+
+            if (timerInterval) clearInterval(timerInterval);
+            if (active) {
+                const tick = () => {
+                    const sec = Math.floor((Date.now() - clockStart) / 1000);
+                    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+                    const s = String(sec % 60).padStart(2, '0');
+                    document.getElementById('clockTimer').textContent = `${h}:${m}:${s}`;
+                };
+                tick();
+                timerInterval = setInterval(tick, 1000);
+            } else {
+                document.getElementById('clockTimer').textContent = '00:00:00';
+            }
+        }
+        function toggleClock() {
+            if (!clockStart) {
+                clockStart = Date.now();
+                localStorage.setItem('sa_clock_start', clockStart);
+                logToAdmin('Juan Dela Cruz clocked in');
+                showToast('Clocked in');
+            } else {
+                const inDate = new Date(clockStart);
+                const outDate = new Date();
+                const diffMin = Math.max(1, Math.round((outDate - inDate) / 60000));
+                attendance.unshift({
+                    date: outDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    inTime: inDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    outTime: outDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    hours: `${Math.floor(diffMin / 60)}h ${diffMin % 60}m`
+                });
+                clockStart = null;
+                localStorage.removeItem('sa_clock_start');
+                saveAll();
+                renderAttendance();
+                logToAdmin('Juan Dela Cruz clocked out');
+                showToast('Shift logged');
+            }
+            updateClockUI();
+        }
+        function renderAttendance() {
+            document.getElementById('attendanceLogList').innerHTML = attendance.map(a => `
+                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                    <div><p class="font-bold text-ink">${a.date}</p><p class="text-[11px] text-muted">${a.inTime} — ${a.outTime}</p></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand font-bold text-[11px]">${a.hours}</span>
+                </div>`).join('');
+        }
+
+        // PAYSLIPS
+        const payslips = [
+            { period: 'December 2026 (1st Half)', gross: '₱18,500', deductions: '₱1,850', net: '₱16,650', status: 'Released' },
+            { period: 'November 2026 (Full)', gross: '₱37,000', deductions: '₱3,700', net: '₱33,300', status: 'Released' },
+            { period: 'October 2026 (Full)', gross: '₱37,000', deductions: '₱3,700', net: '₱33,300', status: 'Released' },
+        ];
+        function renderPayslips() {
+            document.getElementById('payslipsList').innerHTML = payslips.map((p, i) => `
+                <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+                    <div><p class="font-bold text-ink">${p.period}</p><p class="text-[11px] text-muted">Net Pay: <strong class="text-teal-600">${p.net}</strong></p></div>
+                    <button type="button" onclick="openPayslip(${i})" class="px-3 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">View</button>
+                </div>`).join('');
+        }
+        function openPayslip(i) {
+            const p = payslips[i];
+            document.getElementById('psTitle').textContent = p.period;
+            document.getElementById('psBody').innerHTML = `
+                <div class="flex justify-between py-1 border-b border-line"><span class="text-muted">Gross Pay</span><span class="font-bold text-ink">${p.gross}</span></div>
+                <div class="flex justify-between py-1 border-b border-line"><span class="text-muted">Deductions</span><span class="font-bold text-rose-600">-${p.deductions}</span></div>
+                <div class="flex justify-between py-1.5"><span class="font-bold text-ink">Net Pay</span><span class="font-extrabold text-teal-600">${p.net}</span></div>
+                <p class="text-[10px] text-muted pt-1">Status: ${p.status} • Demo statement</p>`;
+            const m = document.getElementById('payslipModal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closePayslipModal() { const m = document.getElementById('payslipModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        // TEAM DIRECTORY
+        const teamMembers = [
+            { name: 'Mark Shane Cruzado', role: 'Frontend Developer', dept: 'Engineering', status: 'Online' },
+            { name: 'Project Manager', role: 'Project Lead', dept: 'Management', status: 'Online' },
+            { name: 'Juan Dela Cruz', role: 'Sales Associate', dept: 'Sales', status: 'Online' },
+            { name: 'Ana Reyes', role: 'Account Executive', dept: 'Sales', status: 'Away' },
+            { name: 'Carlo Mendoza', role: 'IT Support', dept: 'Operations', status: 'Online' },
+        ];
+        function renderDirectory() {
+            const q = (document.getElementById('userSearchInput').value || '').toLowerCase().trim();
+            const list = teamMembers.filter(m => m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q) || m.role.toLowerCase().includes(q));
+            document.getElementById('directoryGrid').innerHTML = list.map(m => `
+                <div class="panel-card rounded-2xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pSkySoft text-blueBrand font-extrabold text-xs flex items-center justify-center shrink-0">${m.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-extrabold text-ink truncate">${m.name}</p>
+                        <p class="text-[11px] text-muted truncate">${m.role} • ${m.dept}</p>
+                    </div>
+                    <span class="w-2 h-2 rounded-full shrink-0 ${m.status === 'Online' ? 'bg-emerald-500' : 'bg-amber-400'}" title="${m.status}"></span>
+                </div>`).join('');
+        }
+
+        // ANNOUNCEMENTS
+        const announcements = [
+            { title: 'Year-End Schedule & Holiday Leave', date: 'Dec 21, 2026', body: 'Please submit all pending leave requests through My Requests before December 23.' },
+            { title: 'Q4 Sales Target Update', date: 'Dec 18, 2026', body: 'We are at 92% of our quarterly goal—great work keeping deals moving!' },
+            { title: 'Security Reminder: 6-Digit OTP Enabled', date: 'Dec 14, 2026', body: 'All new accounts require email OTP verification before dashboard access.' },
+        ];
+        document.getElementById('announcementsList').innerHTML = announcements.map(a => `
+            <div class="p-4 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-xs font-extrabold text-ink">${a.title}</h3>
+                    <span class="text-[10px] font-semibold text-muted shrink-0">${a.date}</span>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">${a.body}</p>
+            </div>`).join('');
+
+        // KPIs & SHARED MODULES
         function updateKPIs() {
             document.getElementById('kpiOpenDeals').textContent = deals.filter(d => d.stage !== 'Closed Won').length;
             const wonTotal = deals.filter(d => d.stage === 'Closed Won').reduce((s, d) => s + (+d.amount || 0), 0);
@@ -367,8 +570,6 @@
             document.getElementById('kpiPendingReq').textContent = approvals.filter(a => a.status === 'Pending').length;
             document.getElementById('kpiOpenTickets').textContent = tickets.filter(t => t.status !== 'Resolved').length;
         }
-
-        // DEALS
         function renderDeals() {
             const q = (document.getElementById('userSearchInput').value || '').toLowerCase().trim();
             const list = deals.filter(d => d.title.toLowerCase().includes(q) || d.owner.toLowerCase().includes(q));
@@ -378,9 +579,7 @@
                     <td class="py-3 px-4 text-muted">${d.owner}</td>
                     <td class="py-3 px-4 font-bold text-blueBrand">$${d.amount}k</td>
                     <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${d.stage === 'Closed Won' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pSkySoft text-blueBrand border-pSky'}">${d.stage}</span></td>
-                    <td class="py-3 px-4 text-right">
-                        ${d.stage !== 'Closed Won' ? `<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">Next Stage</button>` : `<span class="text-[11px] text-emerald-700 font-bold">Won</span>`}
-                    </td>
+                    <td class="py-3 px-4 text-right">${d.stage !== 'Closed Won' ? `<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">Next Stage</button>` : `<span class="text-[11px] text-emerald-700 font-bold">Won</span>`}</td>
                 </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-muted">No deals found.</td></tr>`;
             updateKPIs();
         }
@@ -396,22 +595,12 @@
             d.stage = order[Math.min(order.indexOf(d.stage) + 1, order.length - 1)];
             logToAdmin(`Juan moved ${d.title} to ${d.stage}`); renderDeals(); showToast(`Moved to ${d.stage}`);
         }
-
-        // REQUESTS (synced to Admin Approvals Queue)
         function renderRequests() {
-            const html = approvals.map(a => `
+            document.getElementById('requestsList').innerHTML = approvals.map(a => `
                 <div class="px-4 py-3 flex items-center justify-between gap-3">
-                    <div>
-                        <p class="font-bold text-ink">${a.title}</p>
-                        <p class="text-[11px] text-muted">${a.type}</p>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${
-                        a.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                        a.status === 'Rejected' ? 'bg-rose-50 text-rose-700 border-rose-200' :
-                        'bg-amber-50 text-amber-700 border-amber-200'
-                    }">${a.status}</span>
+                    <div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted">${a.type}</p></div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${a.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : a.status === 'Rejected' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">${a.status}</span>
                 </div>`).join('') || `<p class="text-center text-muted py-6">No requests submitted yet.</p>`;
-            document.getElementById('requestsList').innerHTML = html;
             document.getElementById('overviewRequests').innerHTML = approvals.slice(0, 3).map(a => `
                 <div class="p-2.5 rounded-xl bg-pSkySoft/50 border border-pSky flex items-center justify-between gap-2">
                     <span class="font-semibold text-ink truncate">${a.title}</span>
@@ -421,20 +610,14 @@
         }
         function submitRequest(e) {
             e.preventDefault();
-            const type = document.getElementById('reqType').value;
-            const title = document.getElementById('reqTitle').value.trim();
+            const type = document.getElementById('reqType').value, title = document.getElementById('reqTitle').value.trim();
             approvals.unshift({ id: Date.now(), title: `${title} — Juan Dela Cruz`, type, status: 'Pending' });
             e.target.reset(); logToAdmin(`New ${type} request submitted by Juan`); renderRequests(); showToast('Sent to Super Admin');
         }
-
-        // TICKETS
         function renderTickets() {
             document.getElementById('ticketsList').innerHTML = tickets.map(t => `
                 <div class="px-4 py-3 flex items-center justify-between gap-3">
-                    <div>
-                        <p class="font-bold text-ink">${t.id} — ${t.subject}</p>
-                        <p class="text-[11px] text-muted">Status: ${t.status}</p>
-                    </div>
+                    <div><p class="font-bold text-ink">${t.id} — ${t.subject}</p><p class="text-[11px] text-muted">Status: ${t.status}</p></div>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${t.status === 'Resolved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pSkySoft text-blueBrand border-pSky'}">${t.status}</span>
                 </div>`).join('') || `<p class="text-center text-muted py-6">No tickets open.</p>`;
             updateKPIs();
@@ -446,8 +629,6 @@
             tickets.unshift({ id, subject, status: 'Open' });
             e.target.reset(); logToAdmin(`Juan opened ticket ${id}: ${subject}`); renderTickets(); showToast(`${id} sent`);
         }
-
-        // TO DO
         function toggleTodoDrawer() { const d = document.getElementById('todoDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
         function renderTodos() {
             document.getElementById('todoCount').textContent = todos.filter(t => !t.done).length;
@@ -461,45 +642,22 @@
                 </div>`).join('') || `<p class="text-muted text-center py-2">No tasks yet.</p>`;
         }
         function addTodo(e) {
-            e.preventDefault();
-            const inp = document.getElementById('todoInput');
-            if (!inp.value.trim()) return;
-            todos.push({ text: inp.value.trim(), done: false });
-            inp.value = ''; saveAll(); renderTodos();
+            e.preventDefault(); const inp = document.getElementById('todoInput'); if (!inp.value.trim()) return;
+            todos.push({ text: inp.value.trim(), done: false }); inp.value = ''; saveAll(); renderTodos();
         }
 
-        // CHART
         Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
         Chart.defaults.color = '#5A6B89';
         new Chart(document.getElementById('userChart'), {
             type: 'bar',
-            data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [{
-                    data: [42, 68, 55, 84],
-                    backgroundColor: '#3451D1',
-                    borderRadius: 6,
-                    barThickness: 34,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => `$${v}k` }
-                },
-                scales: {
-                    x: { grid: { display: false } },
-                    y: { beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => `$${v}k`, font: { size: 10 } } }
-                }
-            }
+            data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], datasets: [{ data: [42, 68, 55, 84], backgroundColor: '#3451D1', borderRadius: 6, barThickness: 34 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => `$${v}k` } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => `$${v}k`, font: { size: 10 } } } } }
         });
 
         let toastTimer = null;
         function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800); }
 
-        renderDeals(); renderRequests(); renderTickets(); renderTodos(); updateKPIs();
+        updateClockUI(); renderAttendance(); renderPayslips(); renderDirectory(); renderDeals(); renderRequests(); renderTickets(); renderTodos(); updateKPIs();
     </script>
 </body>
 </html>
