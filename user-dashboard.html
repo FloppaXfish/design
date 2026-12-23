@@ -3,661 +3,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLACEHOLDER — User Workspace</title>
+    <title>Workspace (All Phases) — Developer–Client Marketplace</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
                     colors: {
-                        canvas: '#F2F6FE',
-                        ink: '#0B1528',
-                        muted: '#5A6B89',
-                        line: '#D3E0F7',
-                        pSky: '#DCE7FE',
-                        pSkySoft: '#EBF2FF',
-                        blueBrand: '#3451D1',
-                        periBrand: '#5D6BE0',
+                        canvas: '#F2F6FE', ink: '#0B1528', muted: '#5A6B89',
+                        line: '#D3E0F7', pSky: '#DCE7FE', pSkySoft: '#EBF2FF', blueBrand: '#3451D1',
                     }
                 }
             }
         }
     </script>
-
     <style>
-        body {
-            background-color: #F2F6FE;
-            background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px);
-            background-size: 24px 24px;
-            color: #0B1528;
-        }
-        .panel-card {
-            background-color: #FFFFFF;
-            border: 1px solid #D3E0F7;
-            box-shadow: 0 6px 20px -12px rgba(52, 81, 209, 0.12);
-        }
-        .nav-item.active {
-            background-color: #EBF2FF;
-            color: #3451D1;
-            font-weight: 700;
-        }
+        body { background-color: #F2F6FE; background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px); background-size: 24px 24px; color: #0B1528; }
+        .panel-card { background: #FFF; border: 1px solid #D3E0F7; box-shadow: 0 6px 20px -12px rgba(52,81,209,0.12); }
+        .nav-item.active { background-color: #EBF2FF; color: #3451D1; font-weight: 700; }
         .sidebar-collapsed .nav-label, .sidebar-collapsed .brand-text { display: none; }
         .sidebar-collapsed { width: 68px; }
     </style>
 </head>
-<body class="font-sans antialiased min-h-[100dvh] flex pb-10">
+<body class="font-sans antialiased min-h-[100dvh] flex pb-8">
 
-    <!-- Mobile Backdrop -->
     <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-ink/30 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
 
-    <!-- Collapsible Sidebar -->
+    <!-- Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-[100dvh] w-56 bg-white border-r border-line flex flex-col z-40 transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0">
         <div class="h-12 px-3.5 border-b border-line flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-extrabold text-xs flex items-center justify-center shrink-0">P</div>
                 <div class="brand-text min-w-0">
                     <p class="text-xs font-extrabold text-ink truncate leading-tight">PLACEHOLDER</p>
-                    <p class="text-[9px] font-bold text-teal-600 uppercase tracking-wide leading-tight">Employee</p>
+                    <p id="sidebarRoleLabel" class="text-[9px] font-bold text-teal-600 uppercase leading-tight">Developer</p>
                 </div>
             </div>
-            <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex w-7 h-7 rounded-lg items-center justify-center text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="panel-left" class="w-3.5 h-3.5"></i>
-            </button>
-            <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden w-7 h-7 rounded-lg inline-flex items-center justify-center text-muted hover:bg-pSkySoft transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+            <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex w-7 h-7 rounded-lg items-center justify-center text-muted hover:bg-pSkySoft"><i data-lucide="panel-left" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden w-7 h-7 rounded-lg inline-flex items-center justify-center text-muted hover:bg-pSkySoft"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
 
         <nav class="flex-1 p-2.5 space-y-1 overflow-y-auto">
-            <p class="nav-label px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Workspace</p>
-            <button type="button" onclick="switchTab('overview', this)" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="home" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">My Overview</span>
-            </button>
-            <button type="button" onclick="switchTab('pipeline', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">My Deals</span>
-            </button>
-            <button type="button" onclick="switchTab('attendance', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="clock" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Attendance</span>
-            </button>
+            <p class="nav-label px-2.5 pt-1 text-[9.5px] font-bold text-muted uppercase">Phase 1 • Core</p>
+            <button type="button" onclick="switchTab('overview', this)" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="home" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="overview">Overview</span></button>
+            <button type="button" onclick="switchTab('browse', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="compass" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="browse">Browse Systems</span></button>
+            <button type="button" onclick="switchTab('portfolios', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="layers" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="portfolios">My Portfolios</span></button>
+            <button type="button" onclick="switchTab('briefs', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="briefs">Project Briefs</span></button>
+            <button type="button" onclick="switchTab('engagements', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="git-merge" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="engagements">Engagements</span></button>
 
-            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">HR & People</p>
-            <button type="button" onclick="switchTab('requests', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">My Requests</span>
-            </button>
-            <button type="button" onclick="switchTab('payslips', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Payslips</span>
-            </button>
-            <button type="button" onclick="switchTab('directory', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Team Directory</span>
-            </button>
+            <p class="nav-label px-2.5 pt-3 text-[9.5px] font-bold text-muted uppercase">Phase 2 • Growth</p>
+            <button type="button" onclick="switchTab('favorites', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><span class="flex items-center gap-2.5 min-w-0"><i data-lucide="heart" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="favorites">Saved / Favorites</span></span><span id="favCount" class="nav-label px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-bold">0</span></button>
+            <button type="button" onclick="switchTab('analytics', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="analytics">Analytics</span></button>
+            <button type="button" onclick="switchTab('notifications', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><span class="flex items-center gap-2.5 min-w-0"><i data-lucide="bell" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="notifications">Notifications</span></span><span id="notifBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-blueBrand text-white text-[10px] font-bold">0</span></button>
 
-            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Company</p>
-            <button type="button" onclick="switchTab('announcements', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Announcements</span>
-            </button>
-            <button type="button" onclick="switchTab('tickets', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="life-buoy" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Help & Tickets</span>
-            </button>
+            <p class="nav-label px-2.5 pt-3 text-[9.5px] font-bold text-muted uppercase">Phase 3 • Smart</p>
+            <button type="button" onclick="switchTab('ai', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="aiMatch">AI Matching</span></button>
+            <button type="button" onclick="switchTab('profile', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand"><i data-lucide="user" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="profile">Profile & Contact</span></button>
         </nav>
 
-        <!-- Footer -->
         <div class="p-2.5 border-t border-line space-y-1.5">
-            <p class="nav-label px-2.5 text-[10px] font-bold text-muted uppercase tracking-wider">Switch View (Temp)</p>
-            <a href="admin-dashboard.html" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-pSkySoft/70 border border-pSky text-xs font-bold text-blueBrand hover:bg-pSky transition">
-                <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Admin View</span>
-            </a>
-            <a href="index.html" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
-                <span class="nav-label truncate">Log out</span>
-            </a>
+            <a href="admin-dashboard.html" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-pSkySoft/70 border border-pSky text-xs font-bold text-blueBrand hover:bg-pSky"><i data-lucide="shield" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Admin View</span></a>
+            <a href="landing.html" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft"><i data-lucide="globe" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Public Showcase</span></a>
         </div>
     </aside>
 
-    <!-- Main Area -->
     <div class="flex-1 min-w-0 flex flex-col">
-
-        <!-- TOP HEADER -->
-        <header class="sticky top-0 z-20 h-12 bg-white/95 backdrop-blur border-b border-line px-3 sm:px-5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 flex-1 min-w-0">
-                <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-lg border border-line bg-white flex items-center justify-center text-ink shrink-0">
-                    <i data-lucide="menu" class="w-4 h-4"></i>
-                </button>
+        <!-- Header -->
+        <header class="sticky top-0 z-20 h-12 bg-white/95 backdrop-blur border-b border-line px-3 sm:px-5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+                <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-lg border border-line bg-white flex items-center justify-center text-ink"><i data-lucide="menu" class="w-4 h-4"></i></button>
                 <div class="relative flex-1 max-w-sm">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="userSearchInput" type="text" oninput="renderDeals(); renderDirectory();" placeholder="Search deals or coworkers..."
-                        class="w-full h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs text-ink focus:outline-none focus:border-blueBrand focus:bg-white transition">
+                    <input id="globalSearch" type="text" oninput="searchQuery=this.value.toLowerCase().trim();renderAll()" placeholder="Search portfolios, stacks, briefs..." class="w-full h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs focus:outline-none focus:border-blueBrand focus:bg-white">
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="toggleClock()" id="headerClockBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pSkySoft border border-pSky text-[10px] font-bold text-blueBrand hover:bg-pSky transition">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400" id="headerClockDot"></span>
-                    <span id="headerClockLabel">Clock In</span>
-                </button>
-                <div class="w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-[10px] flex items-center justify-center" title="Employee">JD</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <select id="langSelect" onchange="setLang(this.value)" class="h-7 px-2 rounded-lg border border-line bg-white text-[10px] font-bold text-blueBrand">
+                    <option value="en">EN</option>
+                    <option value="fil">FIL</option>
+                    <option value="es">ES</option>
+                    <option value="ja">JA</option>
+                </select>
+                <button type="button" onclick="switchRole()" id="roleBtn" class="h-7 px-2.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">Dev</button>
             </div>
         </header>
 
-        <!-- CONTENT -->
-        <main class="flex-1 p-3.5 sm:p-5 space-y-4 max-w-6xl w-full mx-auto">
+        <main class="flex-1 p-3.5 sm:p-5 space-y-4 max-w-[1440px] w-full mx-auto">
 
-            <!-- TAB 1: OVERVIEW -->
+            <!-- OVERVIEW -->
             <section id="tab-overview" class="space-y-4">
                 <div class="panel-card rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <p class="text-[11px] font-bold text-teal-600">Employee Workspace</p>
-                        <h1 class="text-lg font-extrabold text-ink">Welcome back, Juan</h1>
-                        <p class="text-xs text-muted">Track deals, clock in/out, view payslips, and stay synced with your team.</p>
+                        <span class="px-2 py-0.5 rounded-full bg-pSkySoft text-blueBrand text-[10px] font-bold">Phases 1 + 2 + 3 Active</span>
+                        <h1 class="text-lg font-extrabold text-ink mt-1" data-i18n="welcome">Welcome to the Marketplace</h1>
+                        <p class="text-xs text-muted">Full-feature prototype with Portfolio Showcase, Favorites, Notifications, Analytics, AI Matching, and 4 languages.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button type="button" onclick="switchTab('attendance')" class="h-9 px-3.5 rounded-xl border border-line bg-white hover:bg-pSkySoft text-xs font-bold text-ink transition">
-                            Attendance
-                        </button>
-                        <button type="button" onclick="switchTab('requests')" class="h-9 px-3.5 rounded-xl border border-line bg-white hover:bg-pSkySoft text-xs font-bold text-blueBrand transition">
-                            + Request
-                        </button>
-                        <button type="button" onclick="switchTab('pipeline')" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-xs font-bold text-white transition">
-                            + New Deal
-                        </button>
+                    <div class="flex gap-2 shrink-0">
+                        <button type="button" onclick="switchTab('ai')" class="h-9 px-3.5 rounded-xl bg-blueBrand text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Match</button>
+                        <button type="button" onclick="openModal('uploadModal')" class="h-9 px-3.5 rounded-xl border border-line bg-white text-xs font-bold text-blueBrand">+ Upload</button>
                     </div>
                 </div>
-
-                <!-- Personal KPIs -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">My Open Deals</span>
-                        <p id="kpiOpenDeals" class="text-2xl font-extrabold text-blueBrand mt-1">0</p>
-                        <p class="text-[11px] text-muted mt-0.5">Active in pipeline</p>
-                    </div>
-                    <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Closed Won</span>
-                        <p id="kpiWonDeals" class="text-2xl font-extrabold text-teal-600 mt-1">$0k</p>
-                        <p class="text-[11px] text-muted mt-0.5">Total closed value</p>
-                    </div>
-                    <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Pending Requests</span>
-                        <p id="kpiPendingReq" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-                        <p class="text-[11px] text-muted mt-0.5">Awaiting Super Admin</p>
-                    </div>
-                    <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Open Tickets</span>
-                        <p id="kpiOpenTickets" class="text-2xl font-extrabold text-ink mt-1">0</p>
-                        <p class="text-[11px] text-muted mt-0.5">Support queue</p>
-                    </div>
+                    <div class="panel-card rounded-2xl p-4"><p class="text-xs font-semibold text-muted">Live Portfolios</p><p id="kpiLive" class="text-2xl font-extrabold text-teal-600 mt-1">0</p></div>
+                    <div class="panel-card rounded-2xl p-4"><p class="text-xs font-semibold text-muted">Total Views</p><p id="kpiViews" class="text-2xl font-extrabold text-ink mt-1">0</p></div>
+                    <div class="panel-card rounded-2xl p-4"><p class="text-xs font-semibold text-muted">Saved Favorites</p><p id="kpiFavs" class="text-2xl font-extrabold text-rose-600 mt-1">0</p></div>
+                    <div class="panel-card rounded-2xl p-4"><p class="text-xs font-semibold text-muted">Unread Alerts</p><p id="kpiUnread" class="text-2xl font-extrabold text-blueBrand mt-1">0</p></div>
                 </div>
-
-                <!-- Chart + Recent Requests -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div class="panel-card rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col">
-                        <div class="flex items-center justify-between mb-2">
-                            <h2 class="text-sm font-extrabold text-ink">My Weekly Sales Activity</h2>
-                            <span class="text-[11px] font-semibold text-muted">Dec 2026</span>
-                        </div>
-                        <div class="h-56 flex-1"><canvas id="userChart"></canvas></div>
+                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 bg-pSkySoft/50">
+                    <div>
+                        <p class="text-xs font-extrabold text-ink">Phase 3: Mobile App / PWA Ready</p>
+                        <p class="text-[11px] text-muted">Responsive iOS/Android layout enabled. Add this web app to your home screen for a native app feel.</p>
                     </div>
-
-                    <div class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
-                        <div class="flex items-center justify-between mb-3">
-                            <h2 class="text-sm font-extrabold text-ink">My Recent Requests</h2>
-                            <button type="button" onclick="switchTab('requests')" class="text-xs font-bold text-blueBrand hover:underline">View all</button>
-                        </div>
-                        <div id="overviewRequests" class="space-y-2.5 text-xs flex-1"></div>
-                    </div>
+                    <button type="button" onclick="showToast('Use browser menu - Add to Home Screen')" class="h-8 px-3 rounded-lg bg-white border border-line text-xs font-bold text-blueBrand">Install Guide</button>
                 </div>
             </section>
 
-            <!-- TAB 2: MY DEALS -->
-            <section id="tab-pipeline" class="hidden space-y-4">
+            <!-- BROWSE -->
+            <section id="tab-browse" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4"><h2 class="text-sm font-extrabold text-ink">Browse Approved Portfolios</h2><p class="text-xs text-muted">Tap the heart to save to Favorites (Phase 2).</p></div>
+                <div id="browseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- FAVORITES (PHASE 2) -->
+            <section id="tab-favorites" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4"><h2 class="text-sm font-extrabold text-ink">Saved / Favorite Portfolios (Phase 2)</h2><p class="text-xs text-muted">Quick access to systems you bookmarked.</p></div>
+                <div id="favoritesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- MY PORTFOLIOS -->
+            <section id="tab-portfolios" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex items-center justify-between"><h2 class="text-sm font-extrabold text-ink">My Portfolios</h2><button type="button" onclick="openModal('uploadModal')" class="h-8 px-3 rounded-lg bg-blueBrand text-white text-xs font-bold">+ Upload</button></div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[560px]"><thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Title</th><th class="py-3 px-4">Stack</th><th class="py-3 px-4">Views / Clicks</th><th class="py-3 px-4">Status</th></tr></thead><tbody id="myPortfoliosBody" class="divide-y divide-line text-xs"></tbody></table></div></div>
+            </section>
+
+            <!-- BRIEFS -->
+            <section id="tab-briefs" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 flex items-center justify-between"><h2 class="text-sm font-extrabold text-ink">Project Briefs</h2><button type="button" onclick="openModal('briefModal')" class="h-8 px-3 rounded-lg bg-blueBrand text-white text-xs font-bold">+ Post Brief</button></div>
+                <div id="briefsList" class="space-y-3"></div>
+            </section>
+
+            <!-- AI MATCHING (PHASE 3) -->
+            <section id="tab-ai" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-sm font-extrabold text-ink">My Pipeline & Deals</h2>
-                        <p class="text-xs text-muted">Changes here appear live in the Super Admin dashboard.</p>
+                        <h2 class="text-sm font-extrabold text-ink flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-blueBrand"></i> AI-Assisted Portfolio Matching (Phase 3)</h2>
+                        <p class="text-xs text-muted">Automatically ranks approved portfolios against your selected open project brief.</p>
                     </div>
-                    <form onsubmit="addDeal(event)" class="flex flex-wrap gap-2">
-                        <input id="dealTitle" type="text" required placeholder="Client / Deal name" class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                        <input id="dealValue" type="number" required min="1" placeholder="Amount ($k)" class="w-28 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ Add Deal</button>
-                    </form>
+                    <select id="aiBriefSelect" onchange="renderAIMatch()" class="h-9 px-3 rounded-xl border border-line text-xs font-bold bg-white"></select>
                 </div>
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[580px]">
-                            <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Deal</th><th class="py-3 px-4">Owner</th><th class="py-3 px-4">Amount</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
-                            <tbody id="dealsTableBody" class="divide-y divide-line text-xs"></tbody>
-                        </table>
-                    </div>
+                <div id="aiMatchGrid" class="space-y-3"></div>
+            </section>
+
+            <!-- ENGAGEMENTS -->
+            <section id="tab-engagements" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4"><h2 class="text-sm font-extrabold text-ink">Engagements & Reviews</h2></div>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[600px]"><thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Project</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Developer</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4 text-right">Action</th></tr></thead><tbody id="engBody" class="divide-y divide-line text-xs"></tbody></table></div></div>
+            </section>
+
+            <!-- ANALYTICS (PHASE 2) -->
+            <section id="tab-analytics" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-4 sm:p-5">
+                    <h2 class="text-sm font-extrabold text-ink mb-2">Developer Analytics (Phase 2)</h2>
+                    <p class="text-xs text-muted mb-4">Live views vs contact clicks per portfolio.</p>
+                    <div class="h-64"><canvas id="analyticsChart"></canvas></div>
                 </div>
             </section>
 
-            <!-- TAB 3: ATTENDANCE / TIME TRACKING -->
-            <section id="tab-attendance" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <p class="text-[11px] font-bold text-blueBrand uppercase tracking-wide">Time Tracking</p>
-                        <h2 id="clockStatusText" class="text-lg font-extrabold text-ink mt-0.5">Currently Clocked Out</h2>
-                        <p id="clockTimer" class="text-2xl font-extrabold text-teal-600 font-mono mt-1">00:00:00</p>
-                    </div>
-                    <button type="button" id="mainClockBtn" onclick="toggleClock()" class="h-11 px-6 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold transition shrink-0">
-                        Clock In Now
-                    </button>
-                </div>
-
+            <!-- NOTIFICATIONS (PHASE 2) -->
+            <section id="tab-notifications" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line flex items-center justify-between">
-                        <h3 class="text-sm font-extrabold text-ink">Attendance Log</h3>
-                        <span class="text-[11px] text-muted">Recent shifts</span>
+                        <h2 class="text-sm font-extrabold text-ink">Notifications Feed (Phase 2)</h2>
+                        <button type="button" onclick="markAllRead()" class="text-xs font-bold text-blueBrand hover:underline">Mark all read</button>
                     </div>
-                    <div id="attendanceLogList" class="divide-y divide-line text-xs"></div>
+                    <div id="notifList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 4: MY REQUESTS -->
-            <section id="tab-requests" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl p-4">
-                    <h2 class="text-sm font-extrabold text-ink mb-1">Submit Request to Super Admin</h2>
-                    <p class="text-xs text-muted mb-3">Leave requests and expense reimbursements go straight to the Admin Approvals Queue.</p>
-                    <form onsubmit="submitRequest(event)" class="flex flex-col sm:flex-row gap-2">
-                        <select id="reqType" class="h-9 px-3 rounded-xl border border-line text-xs font-semibold bg-white focus:outline-none focus:border-blueBrand">
-                            <option value="HR">HR / Leave</option>
-                            <option value="Finance">Finance / Reimbursement</option>
-                            <option value="Access">Access Request</option>
-                        </select>
-                        <input id="reqTitle" type="text" required placeholder="e.g., Sick Leave (Dec 23) or Travel Expense ($45)" class="flex-1 h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                        <button type="submit" class="h-9 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold shrink-0">Send Request</button>
-                    </form>
-                </div>
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="p-4 border-b border-line"><h3 class="text-sm font-extrabold text-ink">Request History</h3></div>
-                    <div id="requestsList" class="divide-y divide-line text-xs"></div>
+            <!-- PROFILE -->
+            <section id="tab-profile" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl p-5 max-w-xl space-y-3">
+                    <h2 class="text-sm font-extrabold text-ink">Profile & Contact Settings</h2>
+                    <input id="profName" type="text" class="w-full h-9 px-3 rounded-xl border border-line text-xs">
+                    <input id="profBio" type="text" class="w-full h-9 px-3 rounded-xl border border-line text-xs">
+                    <button type="button" onclick="saveProfile()" class="h-9 px-4 rounded-xl bg-blueBrand text-white text-xs font-bold">Save Profile</button>
                 </div>
             </section>
-
-            <!-- TAB 5: PAYSLIPS -->
-            <section id="tab-payslips" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="p-4 border-b border-line">
-                        <h2 class="text-sm font-extrabold text-ink">Payslips & Compensation</h2>
-                        <p class="text-xs text-muted">View your monthly pay statements and deductions.</p>
-                    </div>
-                    <div class="divide-y divide-line text-xs" id="payslipsList"></div>
-                </div>
-            </section>
-
-            <!-- TAB 6: TEAM DIRECTORY -->
-            <section id="tab-directory" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl p-4">
-                    <h2 class="text-sm font-extrabold text-ink">Team Directory</h2>
-                    <p class="text-xs text-muted">Connect with coworkers across departments.</p>
-                </div>
-                <div id="directoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </section>
-
-            <!-- TAB 7: ANNOUNCEMENTS -->
-            <section id="tab-announcements" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div class="p-4 border-b border-line">
-                        <h2 class="text-sm font-extrabold text-ink">Company Announcements</h2>
-                        <p class="text-xs text-muted">Updates and memos from leadership.</p>
-                    </div>
-                    <div id="announcementsList" class="divide-y divide-line text-xs"></div>
-                </div>
-            </section>
-
-            <!-- TAB 8: HELP & TICKETS -->
-            <section id="tab-tickets" class="hidden space-y-4">
-                <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-ink">Help & Support Tickets</h2>
-                        <p class="text-xs text-muted">Report an issue directly to the Admin team.</p>
-                    </div>
-                    <form onsubmit="addTicket(event)" class="flex flex-wrap gap-2">
-                        <input id="ticketSubject" type="text" required placeholder="Describe your issue..." class="h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
-                        <button type="submit" class="h-9 px-3.5 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold">+ Open Ticket</button>
-                    </form>
-                </div>
-                <div class="panel-card rounded-2xl overflow-hidden">
-                    <div id="ticketsList" class="divide-y divide-line text-xs"></div>
-                </div>
-            </section>
-
         </main>
     </div>
 
-    <!-- PAYSLIP MODAL -->
-    <div id="payslipModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
-        <div class="panel-card w-full max-w-sm rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 id="psTitle" class="text-sm font-extrabold text-ink">Payslip</h3>
-                <button type="button" onclick="closePayslipModal()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <div id="psBody" class="space-y-2 text-xs"></div>
-            <button type="button" onclick="closePayslipModal()" class="w-full h-9 rounded-xl bg-blueBrand text-white text-xs font-bold mt-2">Close</button>
+    <!-- UPLOAD MODAL -->
+    <div id="uploadModal" class="fixed inset-0 bg-ink/40 z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between"><h3 class="text-sm font-extrabold">Upload Portfolio</h3><button onclick="closeModal('uploadModal')">✕</button></div>
+            <form onsubmit="submitPortfolio(event)" class="space-y-2.5 text-xs">
+                <input id="upTitle" required placeholder="Project title" class="w-full h-9 px-3 rounded-xl border border-line">
+                <input id="upStack" required placeholder="Tech stack (e.g., React, Tailwind)" class="w-full h-9 px-3 rounded-xl border border-line">
+                <input id="upDemo" type="url" required placeholder="Demo URL (https://...)" class="w-full h-9 px-3 rounded-xl border border-line">
+                <textarea id="upDesc" rows="2" required placeholder="Description..." class="w-full p-2.5 rounded-xl border border-line"></textarea>
+                <label class="flex gap-2 text-[11px] text-muted"><input type="checkbox" required> Confirm NDA & rights clearance</label>
+                <button type="submit" class="w-full h-9 rounded-xl bg-blueBrand text-white font-bold">Submit</button>
+            </form>
         </div>
     </div>
 
-    <!-- BOTTOM STICKY UTILITY BAR -->
-    <div class="fixed bottom-0 left-0 right-0 h-9 bg-white border-t border-line px-4 flex items-center justify-between z-30">
-        <button type="button" onclick="toggleTodoDrawer()" class="inline-flex items-center gap-2 text-xs font-bold text-ink hover:text-blueBrand transition">
-            <i data-lucide="list-todo" class="w-4 h-4 text-blueBrand"></i> My Tasks
-            <span id="todoCount" class="px-1.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand text-[10px] font-extrabold">0</span>
-        </button>
-        <span class="text-[10px] font-semibold text-muted hidden sm:inline">Employee Workspace • Synced with Admin</span>
-    </div>
-
-    <!-- TO DO DRAWER -->
-    <div id="todoDrawer" class="fixed bottom-10 left-3 w-80 max-w-[calc(100vw-1.5rem)] panel-card rounded-2xl z-40 hidden flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-line flex items-center justify-between bg-pSkySoft/50">
-            <span class="text-xs font-extrabold text-ink">My Tasks</span>
-            <button type="button" onclick="toggleTodoDrawer()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <!-- BRIEF MODAL -->
+    <div id="briefModal" class="fixed inset-0 bg-ink/40 z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between"><h3 class="text-sm font-extrabold">Post Project Brief</h3><button onclick="closeModal('briefModal')">✕</button></div>
+            <form onsubmit="submitBrief(event)" class="space-y-2.5 text-xs">
+                <input id="nbTitle" required placeholder="Brief title" class="w-full h-9 px-3 rounded-xl border border-line">
+                <input id="nbTags" required placeholder="Keywords / Stack (e.g., PHP, booking, UI)" class="w-full h-9 px-3 rounded-xl border border-line">
+                <button type="submit" class="w-full h-9 rounded-xl bg-blueBrand text-white font-bold">Publish</button>
+            </form>
         </div>
-        <div id="todoItems" class="p-3 space-y-2 text-xs max-h-56 overflow-y-auto"></div>
-        <form onsubmit="addTodo(event)" class="p-2.5 border-t border-line flex gap-2">
-            <input id="todoInput" type="text" placeholder="Add task..." class="flex-1 h-8 px-2.5 rounded-lg border border-line text-xs focus:outline-none focus:border-blueBrand">
-            <button type="submit" class="h-8 px-3 rounded-lg bg-blueBrand text-white text-xs font-bold">Add</button>
-        </form>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-12 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">Done</div>
+    <div id="toast" class="fixed bottom-5 right-5 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity z-50">Done</div>
 
+    <script src="shared.js"></script>
     <script>
         lucide.createIcons();
-        Chart.register(ChartDataLabels);
-
-        const defaults = {
-            deals: [
-                { id: 1, title: 'Express Logistics Renewal', owner: 'Juan Dela Cruz', amount: 420, stage: 'Negotiation' },
-                { id: 2, title: 'GenePoint Expansion', owner: 'Ana Reyes', amount: 185, stage: 'Proposal' },
-            ],
-            approvals: [
-                { id: 1, title: 'Leave Request — Juan Dela Cruz (Dec 24–26)', type: 'HR', status: 'Pending' },
-                { id: 2, title: 'Expense Reimbursement — Client Lunch ($145)', type: 'Finance', status: 'Pending' },
-            ],
-            tickets: [
-                { id: 'TKT-201', subject: 'SSO redirect delay on mobile Safari', status: 'Open' },
-            ],
-            todos: [
-                { text: 'Follow up on Express Logistics renewal', done: false },
-                { text: 'Submit weekly sales summary', done: false },
-            ],
-            attendance: [
-                { date: 'Dec 19, 2026', inTime: '08:58 AM', outTime: '06:04 PM', hours: '9h 06m' },
-                { date: 'Dec 18, 2026', inTime: '09:02 AM', outTime: '06:01 PM', hours: '8h 59m' },
-            ],
-            audit: []
-        };
-
-        const load = (k, fb) => JSON.parse(localStorage.getItem('sa_' + k)) || JSON.parse(JSON.stringify(fb));
-        let deals = load('deals', defaults.deals);
-        let approvals = load('approvals', defaults.approvals);
-        let tickets = load('tickets', defaults.tickets);
-        let todos = load('todos', defaults.todos);
-        let attendance = load('attendance', defaults.attendance);
-        let auditLog = load('audit', defaults.audit);
-
-        function saveAll() {
-            localStorage.setItem('sa_deals', JSON.stringify(deals));
-            localStorage.setItem('sa_approvals', JSON.stringify(approvals));
-            localStorage.setItem('sa_tickets', JSON.stringify(tickets));
-            localStorage.setItem('sa_todos', JSON.stringify(todos));
-            localStorage.setItem('sa_attendance', JSON.stringify(attendance));
-            localStorage.setItem('sa_audit', JSON.stringify(auditLog));
+        let portfolios, briefs, engagements, favorites, notifications, profile;
+        let searchQuery = '', currentRole = localStorage.getItem('mp_role') || 'Developer', aChart = null;
+        function reload() {
+            portfolios = mpLoad('portfolios', MP_DEFAULTS.portfolios);
+            briefs = mpLoad('briefs', MP_DEFAULTS.briefs);
+            engagements = mpLoad('engagements', MP_DEFAULTS.engagements);
+            favorites = mpLoad('favorites', MP_DEFAULTS.favorites);
+            notifications = mpLoad('notifications', MP_DEFAULTS.notifications);
+            profile = mpLoad('profile', MP_DEFAULTS.profile);
         }
+        reload();
 
-        function logToAdmin(text) {
-            auditLog.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-            if (auditLog.length > 40) auditLog.pop();
-            saveAll();
-        }
-
+        function openModal(id) { document.getElementById(id).classList.replace('hidden', 'flex'); }
+        function closeModal(id) { document.getElementById(id).classList.replace('flex', 'hidden'); }
         function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); }
         function toggleMobileSidebar() {
             const sb = document.getElementById('sidebar'), bd = document.getElementById('mobileBackdrop');
-            const closed = sb.classList.contains('-translate-x-full');
-            sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
+            const c = sb.classList.contains('-translate-x-full'); sb.classList.toggle('-translate-x-full', !c); bd.classList.toggle('hidden', !c);
         }
-
         function switchTab(tab, btn) {
-            ['overview','pipeline','attendance','requests','payslips','directory','announcements','tickets'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-            });
+            ['overview','browse','favorites','portfolios','briefs','ai','engagements','analytics','notifications','profile'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             if (btn) btn.classList.add('active');
-            else {
-                const m = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick')?.includes(`'${tab}'`));
-                if (m) m.classList.add('active');
-            }
-            document.getElementById('sidebar').classList.add('-translate-x-full');
-            document.getElementById('mobileBackdrop').classList.add('hidden');
+            document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('mobileBackdrop').classList.add('hidden');
+            if (tab === 'analytics') renderAnalytics();
             lucide.createIcons();
         }
-
-        // ATTENDANCE / CLOCK IN-OUT
-        let clockStart = localStorage.getItem('sa_clock_start') ? Number(localStorage.getItem('sa_clock_start')) : null;
-        let timerInterval = null;
-        function updateClockUI() {
-            const active = !!clockStart;
-            document.getElementById('clockStatusText').textContent = active ? 'Clocked In — Shift Active' : 'Currently Clocked Out';
-            document.getElementById('mainClockBtn').textContent = active ? 'Clock Out' : 'Clock In Now';
-            document.getElementById('mainClockBtn').className = active
-                ? 'h-11 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shrink-0'
-                : 'h-11 px-6 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold transition shrink-0';
-            document.getElementById('headerClockLabel').textContent = active ? 'Clocked In' : 'Clock In';
-            document.getElementById('headerClockDot').className = active ? 'w-1.5 h-1.5 rounded-full bg-emerald-500' : 'w-1.5 h-1.5 rounded-full bg-slate-400';
-
-            if (timerInterval) clearInterval(timerInterval);
-            if (active) {
-                const tick = () => {
-                    const sec = Math.floor((Date.now() - clockStart) / 1000);
-                    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-                    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-                    const s = String(sec % 60).padStart(2, '0');
-                    document.getElementById('clockTimer').textContent = `${h}:${m}:${s}`;
-                };
-                tick();
-                timerInterval = setInterval(tick, 1000);
-            } else {
-                document.getElementById('clockTimer').textContent = '00:00:00';
-            }
+        function switchRole() {
+            currentRole = currentRole === 'Developer' ? 'Client' : 'Developer'; localStorage.setItem('mp_role', currentRole);
+            document.getElementById('roleBtn').textContent = currentRole === 'Developer' ? 'Dev' : 'Client';
+            document.getElementById('sidebarRoleLabel').textContent = currentRole;
+            showToast(`Role: ${currentRole}`);
         }
-        function toggleClock() {
-            if (!clockStart) {
-                clockStart = Date.now();
-                localStorage.setItem('sa_clock_start', clockStart);
-                logToAdmin('Juan Dela Cruz clocked in');
-                showToast('Clocked in');
-            } else {
-                const inDate = new Date(clockStart);
-                const outDate = new Date();
-                const diffMin = Math.max(1, Math.round((outDate - inDate) / 60000));
-                attendance.unshift({
-                    date: outDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    inTime: inDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                    outTime: outDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                    hours: `${Math.floor(diffMin / 60)}h ${diffMin % 60}m`
-                });
-                clockStart = null;
-                localStorage.removeItem('sa_clock_start');
-                saveAll();
-                renderAttendance();
-                logToAdmin('Juan Dela Cruz clocked out');
-                showToast('Shift logged');
-            }
-            updateClockUI();
+        function setLang(lang) {
+            localStorage.setItem('mp_lang', lang); const d = MP_I18N[lang] || MP_I18N.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+            document.getElementById('langSelect').value = lang;
         }
-        function renderAttendance() {
-            document.getElementById('attendanceLogList').innerHTML = attendance.map(a => `
-                <div class="px-4 py-3 flex items-center justify-between gap-2">
-                    <div><p class="font-bold text-ink">${a.date}</p><p class="text-[11px] text-muted">${a.inTime} — ${a.outTime}</p></div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-pSkySoft text-blueBrand font-bold text-[11px]">${a.hours}</span>
-                </div>`).join('');
+        function toggleFav(id) {
+            if (favorites.includes(id)) favorites = favorites.filter(x => x !== id);
+            else { favorites.push(id); showToast('Saved to Favorites'); }
+            mpSave('favorites', favorites); renderAll();
         }
-
-        // PAYSLIPS
-        const payslips = [
-            { period: 'December 2026 (1st Half)', gross: '₱18,500', deductions: '₱1,850', net: '₱16,650', status: 'Released' },
-            { period: 'November 2026 (Full)', gross: '₱37,000', deductions: '₱3,700', net: '₱33,300', status: 'Released' },
-            { period: 'October 2026 (Full)', gross: '₱37,000', deductions: '₱3,700', net: '₱33,300', status: 'Released' },
-        ];
-        function renderPayslips() {
-            document.getElementById('payslipsList').innerHTML = payslips.map((p, i) => `
-                <div class="px-4 py-3.5 flex items-center justify-between gap-3">
-                    <div><p class="font-bold text-ink">${p.period}</p><p class="text-[11px] text-muted">Net Pay: <strong class="text-teal-600">${p.net}</strong></p></div>
-                    <button type="button" onclick="openPayslip(${i})" class="px-3 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">View</button>
-                </div>`).join('');
-        }
-        function openPayslip(i) {
-            const p = payslips[i];
-            document.getElementById('psTitle').textContent = p.period;
-            document.getElementById('psBody').innerHTML = `
-                <div class="flex justify-between py-1 border-b border-line"><span class="text-muted">Gross Pay</span><span class="font-bold text-ink">${p.gross}</span></div>
-                <div class="flex justify-between py-1 border-b border-line"><span class="text-muted">Deductions</span><span class="font-bold text-rose-600">-${p.deductions}</span></div>
-                <div class="flex justify-between py-1.5"><span class="font-bold text-ink">Net Pay</span><span class="font-extrabold text-teal-600">${p.net}</span></div>
-                <p class="text-[10px] text-muted pt-1">Status: ${p.status} • Demo statement</p>`;
-            const m = document.getElementById('payslipModal'); m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closePayslipModal() { const m = document.getElementById('payslipModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-        // TEAM DIRECTORY
-        const teamMembers = [
-            { name: 'Mark Shane Cruzado', role: 'Frontend Developer', dept: 'Engineering', status: 'Online' },
-            { name: 'Project Manager', role: 'Project Lead', dept: 'Management', status: 'Online' },
-            { name: 'Juan Dela Cruz', role: 'Sales Associate', dept: 'Sales', status: 'Online' },
-            { name: 'Ana Reyes', role: 'Account Executive', dept: 'Sales', status: 'Away' },
-            { name: 'Carlo Mendoza', role: 'IT Support', dept: 'Operations', status: 'Online' },
-        ];
-        function renderDirectory() {
-            const q = (document.getElementById('userSearchInput').value || '').toLowerCase().trim();
-            const list = teamMembers.filter(m => m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q) || m.role.toLowerCase().includes(q));
-            document.getElementById('directoryGrid').innerHTML = list.map(m => `
-                <div class="panel-card rounded-2xl p-4 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-pSkySoft text-blueBrand font-extrabold text-xs flex items-center justify-center shrink-0">${m.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-extrabold text-ink truncate">${m.name}</p>
-                        <p class="text-[11px] text-muted truncate">${m.role} • ${m.dept}</p>
+        function renderCard(p) {
+            const isFav = favorites.includes(p.id);
+            return `<div class="panel-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div>
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-ink">${p.title}</h3>
+                        <button onclick="toggleFav(${p.id})" class="text-xs ${isFav ? 'text-rose-500' : 'text-muted hover:text-rose-500'}">${isFav ? '♥' : '♡'}</button>
                     </div>
-                    <span class="w-2 h-2 rounded-full shrink-0 ${m.status === 'Online' ? 'bg-emerald-500' : 'bg-amber-400'}" title="${m.status}"></span>
+                    <p class="text-[11px] font-semibold text-blueBrand mt-0.5">${p.dev} • ${p.stack}</p>
+                    <p class="text-xs text-muted mt-1.5">${p.desc}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-line">
+                    <span class="text-[10px] text-muted">${p.views} views</span>
+                    <a href="${p.demo}" target="_blank" onclick="clickContact(${p.id})" class="px-3 py-1 rounded-lg bg-blueBrand text-white text-[11px] font-bold">Demo / Contact</a>
+                </div>
+            </div>`;
+        }
+        function clickContact(id) { const p = portfolios.find(x => x.id === id); if (!p) return; p.clicks++; p.views++; mpSave('portfolios', portfolios); renderAll(); }
+        function renderBrowse() {
+            const list = portfolios.filter(p => p.status === 'Approved' && (!searchQuery || `${p.title} ${p.stack} ${p.dev}`.toLowerCase().includes(searchQuery)));
+            document.getElementById('browseGrid').innerHTML = list.map(renderCard).join('') || `<p class="text-xs text-muted col-span-full text-center py-6">No systems match.</p>`;
+            const favList = portfolios.filter(p => favorites.includes(p.id));
+            document.getElementById('favoritesGrid').innerHTML = favList.map(renderCard).join('') || `<p class="text-xs text-muted col-span-full text-center py-6">No saved favorites yet.</p>`;
+        }
+        function renderMyPortfolios() {
+            document.getElementById('myPortfoliosBody').innerHTML = portfolios.map(p => `<tr><td class="py-3 px-4 font-bold">${p.title}</td><td class="py-3 px-4 text-muted">${p.stack}</td><td class="py-3 px-4 text-muted">${p.views} / ${p.clicks}</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${p.status==='Approved'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-amber-50 text-amber-700 border-amber-200'}">${p.status}</span></td></tr>`).join('');
+        }
+        function submitPortfolio(e) {
+            e.preventDefault();
+            const title = document.getElementById('upTitle').value.trim();
+            portfolios.unshift({ id: Date.now(), title, dev: profile.name, stack: document.getElementById('upStack').value.trim(), demo: document.getElementById('upDemo').value.trim(), desc: document.getElementById('upDesc').value.trim(), nda: 'Confirmed', status: 'Pending', views: 0, clicks: 0 });
+            mpSave('portfolios', portfolios); mpLog(`Uploaded portfolio: ${title}`); mpNotify(`Portfolio "${title}" submitted for review`);
+            e.target.reset(); closeModal('uploadModal'); renderAll(); showToast('Submitted');
+        }
+        function renderBriefs() {
+            document.getElementById('briefsList').innerHTML = briefs.map(b => `<div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-extrabold">${b.title}</h3><p class="text-[11px] text-muted">${b.client} • ${b.stackTags || ''} • ${b.pitches?.length || 0} pitches</p></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.status==='Open'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-slate-50 text-slate-600'}">${b.status}</span></div>`).join('');
+            document.getElementById('aiBriefSelect').innerHTML = briefs.map(b => `<option value="${b.id}">${b.title}</option>`).join('');
+        }
+        function submitBrief(e) {
+            e.preventDefault();
+            const title = document.getElementById('nbTitle').value.trim();
+            briefs.unshift({ id: Date.now(), title, stackTags: document.getElementById('nbTags').value.trim(), client: profile.name, status: 'Open', pitches: [] });
+            mpSave('briefs', briefs); mpLog(`Posted brief: ${title}`); mpNotify(`New project brief: "${title}"`);
+            e.target.reset(); closeModal('briefModal'); renderAll(); showToast('Brief published');
+        }
+        function renderAIMatch() {
+            const bid = +document.getElementById('aiBriefSelect').value;
+            const brief = briefs.find(b => b.id === bid) || briefs[0]; if (!brief) return;
+            const ranked = portfolios.filter(p => p.status === 'Approved').map(p => ({ p, score: mpMatchScore(p, brief) })).sort((a, b) => b.score - a.score);
+            document.getElementById('aiMatchGrid').innerHTML = ranked.map(({ p, score }) => `
+                <div class="panel-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div><p class="text-sm font-extrabold text-ink">${p.title}</p><p class="text-[11px] text-muted">${p.dev} • ${p.stack}</p></div>
+                    <span class="px-3 py-1 rounded-full bg-pSkySoft text-blueBrand font-extrabold text-xs shrink-0">${score}% Match</span>
                 </div>`).join('');
         }
-
-        // ANNOUNCEMENTS
-        const announcements = [
-            { title: 'Year-End Schedule & Holiday Leave', date: 'Dec 21, 2026', body: 'Please submit all pending leave requests through My Requests before December 23.' },
-            { title: 'Q4 Sales Target Update', date: 'Dec 18, 2026', body: 'We are at 92% of our quarterly goal—great work keeping deals moving!' },
-            { title: 'Security Reminder: 6-Digit OTP Enabled', date: 'Dec 14, 2026', body: 'All new accounts require email OTP verification before dashboard access.' },
-        ];
-        document.getElementById('announcementsList').innerHTML = announcements.map(a => `
-            <div class="p-4 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-xs font-extrabold text-ink">${a.title}</h3>
-                    <span class="text-[10px] font-semibold text-muted shrink-0">${a.date}</span>
-                </div>
-                <p class="text-xs text-muted leading-relaxed">${a.body}</p>
-            </div>`).join('');
-
-        // KPIs & SHARED MODULES
-        function updateKPIs() {
-            document.getElementById('kpiOpenDeals').textContent = deals.filter(d => d.stage !== 'Closed Won').length;
-            const wonTotal = deals.filter(d => d.stage === 'Closed Won').reduce((s, d) => s + (+d.amount || 0), 0);
-            document.getElementById('kpiWonDeals').textContent = `$${wonTotal}k`;
-            document.getElementById('kpiPendingReq').textContent = approvals.filter(a => a.status === 'Pending').length;
-            document.getElementById('kpiOpenTickets').textContent = tickets.filter(t => t.status !== 'Resolved').length;
+        function renderEngagements() {
+            document.getElementById('engBody').innerHTML = engagements.map(e => `<tr><td class="py-3 px-4 font-bold">${e.project}</td><td class="py-3 px-4 text-muted">${e.client}</td><td class="py-3 px-4 text-muted">${e.dev}</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pSkySoft text-blueBrand">${e.stage}</span></td><td class="py-3 px-4 text-right"><button onclick="advEng(${e.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">Next</button></td></tr>`).join('');
         }
-        function renderDeals() {
-            const q = (document.getElementById('userSearchInput').value || '').toLowerCase().trim();
-            const list = deals.filter(d => d.title.toLowerCase().includes(q) || d.owner.toLowerCase().includes(q));
-            document.getElementById('dealsTableBody').innerHTML = list.map(d => `
-                <tr class="hover:bg-pSkySoft/30">
-                    <td class="py-3 px-4 font-bold text-ink">${d.title}</td>
-                    <td class="py-3 px-4 text-muted">${d.owner}</td>
-                    <td class="py-3 px-4 font-bold text-blueBrand">$${d.amount}k</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${d.stage === 'Closed Won' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pSkySoft text-blueBrand border-pSky'}">${d.stage}</span></td>
-                    <td class="py-3 px-4 text-right">${d.stage !== 'Closed Won' ? `<button onclick="advanceDeal(${d.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">Next Stage</button>` : `<span class="text-[11px] text-emerald-700 font-bold">Won</span>`}</td>
-                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-muted">No deals found.</td></tr>`;
-            updateKPIs();
+        function advEng(id) {
+            const seq = ['Inquiry','In Progress','Completed']; const e = engagements.find(x => x.id === id);
+            e.stage = seq[(seq.indexOf(e.stage) + 1) % 3]; mpSave('engagements', engagements); renderEngagements(); showToast(e.stage);
         }
-        function addDeal(e) {
-            e.preventDefault();
-            const title = document.getElementById('dealTitle').value.trim(), amount = +document.getElementById('dealValue').value;
-            deals.unshift({ id: Date.now(), title, owner: 'Juan Dela Cruz', amount, stage: 'Prospecting' });
-            e.target.reset(); logToAdmin(`Juan added deal: ${title} ($${amount}k)`); renderDeals(); showToast('Deal added & synced');
+        function renderAnalytics() {
+            const ctx = document.getElementById('analyticsChart'); if (aChart) aChart.destroy();
+            aChart = new Chart(ctx, { type: 'bar', data: { labels: portfolios.map(p => p.title.slice(0, 14)), datasets: [{ label: 'Views', data: portfolios.map(p => p.views), backgroundColor: '#3451D1', borderRadius: 5 }, { label: 'Clicks', data: portfolios.map(p => p.clicks), backgroundColor: '#14B8A6', borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false } });
         }
-        function advanceDeal(id) {
-            const order = ['Prospecting', 'Proposal', 'Negotiation', 'Closed Won'];
-            const d = deals.find(x => x.id === id); if (!d) return;
-            d.stage = order[Math.min(order.indexOf(d.stage) + 1, order.length - 1)];
-            logToAdmin(`Juan moved ${d.title} to ${d.stage}`); renderDeals(); showToast(`Moved to ${d.stage}`);
+        function renderNotifs() {
+            const unread = notifications.filter(n => !n.read).length;
+            document.getElementById('notifBadge').textContent = unread;
+            document.getElementById('kpiUnread').textContent = unread;
+            document.getElementById('notifList').innerHTML = notifications.map(n => `<div class="px-4 py-3 flex justify-between gap-2 ${n.read ? '' : 'bg-pSkySoft/40'}"><span class="${n.read ? 'text-muted' : 'font-bold text-ink'}">${n.text}</span><span class="text-[10px] text-muted shrink-0">${n.time}</span></div>`).join('');
         }
-        function renderRequests() {
-            document.getElementById('requestsList').innerHTML = approvals.map(a => `
-                <div class="px-4 py-3 flex items-center justify-between gap-3">
-                    <div><p class="font-bold text-ink">${a.title}</p><p class="text-[11px] text-muted">${a.type}</p></div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${a.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : a.status === 'Rejected' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">${a.status}</span>
-                </div>`).join('') || `<p class="text-center text-muted py-6">No requests submitted yet.</p>`;
-            document.getElementById('overviewRequests').innerHTML = approvals.slice(0, 3).map(a => `
-                <div class="p-2.5 rounded-xl bg-pSkySoft/50 border border-pSky flex items-center justify-between gap-2">
-                    <span class="font-semibold text-ink truncate">${a.title}</span>
-                    <span class="text-[10px] font-bold shrink-0 ${a.status === 'Approved' ? 'text-emerald-700' : a.status === 'Rejected' ? 'text-rose-600' : 'text-amber-600'}">${a.status}</span>
-                </div>`).join('') || `<p class="text-muted text-center py-4">No requests yet.</p>`;
-            updateKPIs();
+        function markAllRead() { notifications.forEach(n => n.read = true); mpSave('notifications', notifications); renderNotifs(); showToast('All caught up'); }
+        function saveProfile() { profile.name = document.getElementById('profName').value; profile.bio = document.getElementById('profBio').value; mpSave('profile', profile); showToast('Profile saved'); }
+        function renderAll() {
+            document.getElementById('kpiLive').textContent = portfolios.filter(p => p.status === 'Approved').length;
+            document.getElementById('kpiViews').textContent = portfolios.reduce((s, p) => s + (p.views || 0), 0).toLocaleString();
+            document.getElementById('kpiFavs').textContent = favorites.length;
+            document.getElementById('favCount').textContent = favorites.length;
+            document.getElementById('profName').value = profile.name;
+            document.getElementById('profBio').value = profile.bio;
+            renderBrowse(); renderMyPortfolios(); renderBriefs(); renderAIMatch(); renderEngagements(); renderNotifs();
         }
-        function submitRequest(e) {
-            e.preventDefault();
-            const type = document.getElementById('reqType').value, title = document.getElementById('reqTitle').value.trim();
-            approvals.unshift({ id: Date.now(), title: `${title} — Juan Dela Cruz`, type, status: 'Pending' });
-            e.target.reset(); logToAdmin(`New ${type} request submitted by Juan`); renderRequests(); showToast('Sent to Super Admin');
-        }
-        function renderTickets() {
-            document.getElementById('ticketsList').innerHTML = tickets.map(t => `
-                <div class="px-4 py-3 flex items-center justify-between gap-3">
-                    <div><p class="font-bold text-ink">${t.id} — ${t.subject}</p><p class="text-[11px] text-muted">Status: ${t.status}</p></div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${t.status === 'Resolved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pSkySoft text-blueBrand border-pSky'}">${t.status}</span>
-                </div>`).join('') || `<p class="text-center text-muted py-6">No tickets open.</p>`;
-            updateKPIs();
-        }
-        function addTicket(e) {
-            e.preventDefault();
-            const subject = document.getElementById('ticketSubject').value.trim();
-            const id = 'TKT-' + (202 + tickets.length);
-            tickets.unshift({ id, subject, status: 'Open' });
-            e.target.reset(); logToAdmin(`Juan opened ticket ${id}: ${subject}`); renderTickets(); showToast(`${id} sent`);
-        }
-        function toggleTodoDrawer() { const d = document.getElementById('todoDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
-        function renderTodos() {
-            document.getElementById('todoCount').textContent = todos.filter(t => !t.done).length;
-            document.getElementById('todoItems').innerHTML = todos.map((t, i) => `
-                <div class="flex items-center justify-between gap-2">
-                    <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="todos[${i}].done=!todos[${i}].done;saveAll();renderTodos()" class="rounded border-line text-blueBrand">
-                        <span class="${t.done ? 'line-through text-muted' : 'text-ink font-medium'} truncate">${t.text}</span>
-                    </label>
-                    <button onclick="todos.splice(${i},1);saveAll();renderTodos()" class="text-muted hover:text-rose-600 text-[10px] font-bold">✕</button>
-                </div>`).join('') || `<p class="text-muted text-center py-2">No tasks yet.</p>`;
-        }
-        function addTodo(e) {
-            e.preventDefault(); const inp = document.getElementById('todoInput'); if (!inp.value.trim()) return;
-            todos.push({ text: inp.value.trim(), done: false }); inp.value = ''; saveAll(); renderTodos();
-        }
-
-        Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
-        Chart.defaults.color = '#5A6B89';
-        new Chart(document.getElementById('userChart'), {
-            type: 'bar',
-            data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], datasets: [{ data: [42, 68, 55, 84], backgroundColor: '#3451D1', borderRadius: 6, barThickness: 34 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#FFFFFF', anchor: 'end', align: 'start', font: { size: 10, weight: 'bold' }, formatter: v => `$${v}k` } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#EBF2FF' }, ticks: { callback: v => `$${v}k`, font: { size: 10 } } } } }
-        });
-
-        let toastTimer = null;
-        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800); }
-
-        updateClockUI(); renderAttendance(); renderPayslips(); renderDirectory(); renderDeals(); renderRequests(); renderTickets(); renderTodos(); updateKPIs();
+        let tt = null; function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('opacity-0'); clearTimeout(tt); tt = setTimeout(() => t.classList.add('opacity-0'), 1800); }
+        window.addEventListener('storage', () => { reload(); renderAll(); });
+        setLang(localStorage.getItem('mp_lang') || 'en');
+        renderAll();
     </script>
 </body>
 </html>
