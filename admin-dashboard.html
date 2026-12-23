@@ -76,34 +76,37 @@
         </div>
 
         <nav class="flex-1 p-2.5 space-y-1 overflow-y-auto">
-            <p class="nav-label px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Marketplace</p>
+            <p class="nav-label px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider" data-i18n="nav_group_mkt">Marketplace</p>
             <button type="button" onclick="switchTab('overview', this)" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Overview</span>
+                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_overview">Overview</span>
             </button>
             <button type="button" onclick="switchTab('portfolios', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="layers" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Portfolios</span></span>
+                <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="layers" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_portfolios">Portfolios</span></span>
                 <span id="navPortfolioBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">0</span>
             </button>
             <button type="button" onclick="switchTab('briefs', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Project Briefs</span>
+                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_briefs">Project Briefs</span>
             </button>
             <button type="button" onclick="switchTab('engagements', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="git-merge" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Engagements</span>
+                <i data-lucide="git-merge" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_engagements">Engagements</span>
+            </button>
+            <button type="button" onclick="switchTab('reviews', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
+                <i data-lucide="star" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_reviews">Reviews</span>
             </button>
 
-            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider">Moderation & Admin</p>
+            <p class="nav-label px-2.5 pt-3 pb-0.5 text-[9.5px] font-bold text-muted uppercase tracking-wider" data-i18n="nav_group_mod">Moderation & Admin</p>
             <button type="button" onclick="switchTab('reports', this)" class="nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="flag" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Reports & Disputes</span></span>
+                <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="flag" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_reports">Reports & Disputes</span></span>
                 <span id="navReportBadge" class="nav-label px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">0</span>
             </button>
             <button type="button" onclick="switchTab('users', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Users & Roles</span>
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_users">Users & Roles</span>
             </button>
             <button type="button" onclick="switchTab('audit', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Audit Log</span>
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_audit">Audit Log</span>
             </button>
             <button type="button" onclick="switchTab('settings', this)" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pSkySoft hover:text-blueBrand transition">
-                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate">Settings</span>
+                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span class="nav-label truncate" data-i18n="nav_settings">Settings</span>
             </button>
         </nav>
 
@@ -132,12 +135,19 @@
                 </button>
                 <div class="relative flex-1 max-w-md">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="globalSearch" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search users, portfolios, briefs..."
+                    <input id="globalSearch" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search users, portfolios, briefs, reports..."
                         class="w-full h-8 pl-8 pr-3 rounded-lg bg-canvas border border-line text-xs text-ink focus:outline-none focus:border-blueBrand focus:bg-white transition">
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pSkySoft border border-pSky text-[10px] font-bold text-blueBrand">Phase 1 • Marketplace</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- EN / FIL Switcher -->
+                <div class="inline-flex rounded-lg border border-line bg-canvas p-0.5 text-[10px] font-bold">
+                    <button type="button" id="langEN" onclick="setLang('en')" class="px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm">EN</button>
+                    <button type="button" id="langFIL" onclick="setLang('fil')" class="px-2 py-0.5 rounded-md text-muted hover:text-blueBrand">FIL</button>
+                </div>
+                <button type="button" onclick="exportCSV()" class="hidden sm:inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-line bg-white hover:bg-pSkySoft text-[11px] font-bold text-ink transition" title="Export Users CSV">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-blueBrand"></i> CSV
+                </button>
                 <button type="button" onclick="openAddUserModal()" class="w-7 h-7 rounded-lg hover:bg-pSkySoft text-muted hover:text-blueBrand flex items-center justify-center transition" title="Add User"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i></button>
                 <div class="w-7 h-7 rounded-lg bg-blueBrand text-white font-bold text-[10px] flex items-center justify-center cursor-pointer" onclick="switchTab('users')" title="Super Admin">SA</div>
             </div>
@@ -150,52 +160,77 @@
             <section id="tab-overview" class="space-y-4">
                 <div class="panel-card rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <p class="text-[11px] font-bold text-blueBrand">Super Admin Console</p>
-                        <h1 class="text-lg font-extrabold text-ink">Developer–Client Marketplace Overview</h1>
-                        <p class="text-xs text-muted">Moderate portfolios, project briefs, user roles, reports, and engagement tracking. (No payments/escrow in Phase 1.)</p>
+                        <p class="text-[11px] font-bold text-blueBrand" data-i18n="hero_tag">Super Admin Console</p>
+                        <h1 class="text-lg font-extrabold text-ink" data-i18n="hero_title">Developer–Client Marketplace Overview</h1>
+                        <p class="text-xs text-muted" data-i18n="hero_desc">Moderate portfolios, project briefs, engagements, reviews, users, and disputes. (No payments/escrow in Phase 1.)</p>
                     </div>
                     <button type="button" onclick="resetDemoData()" class="h-8 px-3 rounded-lg border border-line bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-bold text-muted transition shrink-0 self-start sm:self-center">
                         Reset Demo
                     </button>
                 </div>
 
-                <!-- KPIs -->
+                <!-- Phase 1 Core KPIs -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Total Users</span>
+                        <span class="text-xs font-semibold text-muted" data-i18n="kpi_users">Total Users</span>
                         <p id="kpiUsers" class="text-2xl font-extrabold text-ink mt-1">0</p>
-                        <p class="text-[11px] text-blueBrand font-semibold mt-0.5">Clients, Devs & Admins</p>
+                        <p id="kpiUserBreakdown" class="text-[11px] text-blueBrand font-semibold mt-0.5">0 Devs • 0 Clients</p>
                     </div>
                     <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Live Portfolios</span>
+                        <span class="text-xs font-semibold text-muted" data-i18n="kpi_portfolios">Live Portfolios</span>
                         <p id="kpiPortfolios" class="text-2xl font-extrabold text-teal-600 mt-1">0</p>
                         <p id="kpiPortfoliosPending" class="text-[11px] text-amber-600 font-semibold mt-0.5">0 pending review</p>
                     </div>
                     <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Open Project Briefs</span>
+                        <span class="text-xs font-semibold text-muted" data-i18n="kpi_briefs">Open Project Briefs</span>
                         <p id="kpiBriefs" class="text-2xl font-extrabold text-blueBrand mt-1">0</p>
                         <p class="text-[11px] text-muted mt-0.5">Accepting dev responses</p>
                     </div>
                     <div class="panel-card rounded-2xl p-4">
-                        <span class="text-xs font-semibold text-muted">Open Reports</span>
+                        <span class="text-xs font-semibold text-muted" data-i18n="kpi_reports">Open Reports</span>
                         <p id="kpiReports" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
                         <p class="text-[11px] text-muted mt-0.5">Disputes & takedowns</p>
                     </div>
                 </div>
 
-                <!-- Chart + Activity -->
+                <!-- Phase 2 Analytics (Dynamic from localStorage) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <div class="panel-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold text-muted uppercase">Portfolio Views</p>
+                            <p id="kpiViews" class="text-xl font-extrabold text-ink mt-0.5">0</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-pSkySoft text-blueBrand border border-pSky text-[10px] font-bold">Live</span>
+                    </div>
+                    <div class="panel-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold text-muted uppercase">Contact Clicks</p>
+                            <p id="kpiClicks" class="text-xl font-extrabold text-blueBrand mt-0.5">0</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-pSkySoft text-blueBrand border border-pSky text-[10px] font-bold">Live</span>
+                    </div>
+                    <div class="panel-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold text-muted uppercase">Brief Responses</p>
+                            <p id="kpiResponsesTotal" class="text-xl font-extrabold text-teal-600 mt-0.5">0</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Active</span>
+                    </div>
+                </div>
+
+                <!-- Chart + Recent Moderation Log -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div class="panel-card rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col">
                         <div class="flex items-center justify-between mb-2">
-                            <h2 class="text-sm font-extrabold text-ink">Weekly Marketplace Activity</h2>
-                            <span class="text-[11px] font-semibold text-muted">Portfolios & Briefs</span>
+                            <h2 class="text-sm font-extrabold text-ink" data-i18n="chart_title">Marketplace Summary Chart</h2>
+                            <span class="text-[11px] font-semibold text-muted">Live counts</span>
                         </div>
                         <div class="h-60 flex-1"><canvas id="activityChart"></canvas></div>
                     </div>
 
                     <div class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
                         <div class="flex items-center justify-between mb-3">
-                            <h2 class="text-sm font-extrabold text-ink">Recent Moderation Log</h2>
+                            <h2 class="text-sm font-extrabold text-ink" data-i18n="audit_recent">Recent Moderation Log</h2>
                             <button type="button" onclick="switchTab('audit')" class="text-xs font-bold text-blueBrand hover:underline">View all</button>
                         </div>
                         <div id="overviewAudit" class="space-y-2.5 text-xs flex-1"></div>
@@ -208,7 +243,7 @@
                 <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-extrabold text-ink">Portfolio Showcase Moderation</h2>
-                        <p class="text-xs text-muted">Approve verified systems or take down NDA/rights violations.</p>
+                        <p class="text-xs text-muted">Inspect details, demo/repo links, and enforce NDA/rights confirmation with takedown reasons.</p>
                     </div>
                     <select id="portfolioFilter" onchange="renderPortfolios()" class="h-9 px-3 rounded-xl border border-line text-xs font-semibold bg-white">
                         <option value="all">All Statuses</option>
@@ -217,7 +252,7 @@
                         <option value="Taken Down">Taken Down</option>
                     </select>
                 </div>
-                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[680px]">
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[700px]">
                     <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">System / Project</th><th class="py-3 px-4">Developer</th><th class="py-3 px-4">Tech Stack</th><th class="py-3 px-4">NDA / Rights</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
                     <tbody id="portfoliosBody" class="divide-y divide-line text-xs"></tbody>
                 </table></div></div>
@@ -227,10 +262,10 @@
             <section id="tab-briefs" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4">
                     <h2 class="text-sm font-extrabold text-ink">Client Project Briefs</h2>
-                    <p class="text-xs text-muted">Briefs remain open for unlimited developer responses until closed by the client or moderated.</p>
+                    <p class="text-xs text-muted">Inspect developer responses or close/reopen briefs.</p>
                 </div>
-                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[620px]">
-                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Brief Title</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Responses</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Brief Title</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Responses</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
                     <tbody id="briefsBody" class="divide-y divide-line text-xs"></tbody>
                 </table></div></div>
             </section>
@@ -239,26 +274,37 @@
             <section id="tab-engagements" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4">
                     <h2 class="text-sm font-extrabold text-ink">Engagement Tracking</h2>
-                    <p class="text-xs text-muted">Reviews & ratings unlock only after both Client and Developer confirm <strong>Completed</strong>.</p>
+                    <p class="text-xs text-muted">Advance stage to <strong>Completed</strong> to unlock reviews & ratings.</p>
                 </div>
-                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[620px]">
-                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Project</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Developer</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4">Review Status</th></tr></thead>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">Project</th><th class="py-3 px-4">Client</th><th class="py-3 px-4">Developer</th><th class="py-3 px-4">Stage</th><th class="py-3 px-4">Reviews</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
                     <tbody id="engagementsBody" class="divide-y divide-line text-xs"></tbody>
                 </table></div></div>
             </section>
 
-            <!-- TAB 5: REPORTS & DISPUTES -->
+            <!-- TAB 5: REVIEWS MODERATION -->
+            <section id="tab-reviews" class="hidden space-y-4">
+                <div class="panel-card rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-line">
+                        <h2 class="text-sm font-extrabold text-ink">Reviews & Ratings Moderation</h2>
+                        <p class="text-xs text-muted">Only unlocked after both Client and Developer confirm engagement completion.</p>
+                    </div>
+                    <div id="reviewsList" class="divide-y divide-line text-xs"></div>
+                </div>
+            </section>
+
+            <!-- TAB 6: REPORTS & DISPUTES -->
             <section id="tab-reports" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line">
                         <h2 class="text-sm font-extrabold text-ink">Reports, Disputes & Takedown Queue</h2>
-                        <p class="text-xs text-muted">Handle spam, fake accounts, or copyright/NDA claims.</p>
+                        <p class="text-xs text-muted">Resolve reports with a documented moderation note.</p>
                     </div>
                     <div id="reportsList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 6: USERS & ROLES -->
+            <!-- TAB 7: USERS & ROLES -->
             <section id="tab-users" class="hidden space-y-4">
                 <div class="panel-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                     <div class="relative flex-1 max-w-sm">
@@ -275,24 +321,24 @@
                         <button type="button" onclick="openAddUserModal()" class="h-10 px-4 rounded-xl bg-blueBrand hover:bg-[#2640B8] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Add User</button>
                     </div>
                 </div>
-                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[640px]">
-                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">User</th><th class="py-3 px-4">Role</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
+                <div class="panel-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead><tr class="bg-pSkySoft/70 border-b border-line text-[11px] font-bold text-muted uppercase"><th class="py-3 px-4">User</th><th class="py-3 px-4">Role (Editable)</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
                     <tbody id="usersTableBody" class="divide-y divide-line text-xs"></tbody>
                 </table></div></div>
             </section>
 
-            <!-- TAB 7: AUDIT LOG -->
+            <!-- TAB 8: AUDIT LOG -->
             <section id="tab-audit" class="hidden">
                 <div class="panel-card rounded-2xl overflow-hidden">
                     <div class="p-4 border-b border-line flex items-center justify-between">
-                        <div><h2 class="text-sm font-extrabold text-ink">System Audit Log</h2><p class="text-[11px] text-muted">Records all moderation and admin actions</p></div>
+                        <div><h2 class="text-sm font-extrabold text-ink">System Audit Log</h2><p class="text-[11px] text-muted">Records all moderation decisions, role changes, and notes</p></div>
                         <button type="button" onclick="clearAudit()" class="text-xs font-bold text-rose-600 hover:underline">Clear log</button>
                     </div>
                     <div id="auditList" class="divide-y divide-line text-xs"></div>
                 </div>
             </section>
 
-            <!-- TAB 8: SETTINGS -->
+            <!-- TAB 9: SETTINGS -->
             <section id="tab-settings" class="hidden">
                 <div class="panel-card rounded-2xl p-5 space-y-3">
                     <div><h2 class="text-sm font-extrabold text-ink">Marketplace Platform Settings</h2><p class="text-xs text-muted">Phase 1 configuration flags saved locally.</p></div>
@@ -303,10 +349,61 @@
         </main>
     </div>
 
+    <!-- PORTFOLIO INSPECT / TAKEDOWN MODAL -->
+    <div id="portfolioModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 id="pmTitle" class="text-sm font-extrabold text-ink">Inspect Portfolio</h3>
+                <button type="button" onclick="closeModal('portfolioModal')" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="pmBody" class="text-xs space-y-2"></div>
+            <div>
+                <label class="block text-[11px] font-bold text-muted mb-1">Moderation Note / Takedown Reason</label>
+                <input id="pmReason" type="text" placeholder="e.g., Missing NDA proof or unverified screenshots" class="w-full h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="submitPortfolioDecision('Approved')" class="flex-1 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Approve</button>
+                <button type="button" onclick="submitPortfolioDecision('Taken Down')" class="flex-1 h-9 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Takedown</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BRIEF RESPONSES MODAL -->
+    <div id="briefModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 id="bmTitle" class="text-sm font-extrabold text-ink">Developer Responses</h3>
+                <button type="button" onclick="closeModal('briefModal')" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="bmBody" class="space-y-2 text-xs max-h-60 overflow-y-auto"></div>
+            <button type="button" onclick="closeModal('briefModal')" class="w-full h-9 rounded-xl bg-blueBrand text-white text-xs font-bold">Close</button>
+        </div>
+    </div>
+
+    <!-- REPORT RESOLUTION MODAL -->
+    <div id="reportModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
+        <div class="panel-card w-full max-w-md rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-ink">Resolve Report</h3>
+                <button type="button" onclick="closeModal('reportModal')" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p id="rmTarget" class="text-xs font-bold text-ink"></p>
+            <p id="rmReason" class="text-xs text-muted"></p>
+            <div>
+                <label class="block text-[11px] font-bold text-muted mb-1">Admin Action Note</label>
+                <input id="rmNote" type="text" placeholder="e.g., Content removed and developer warned" class="w-full h-9 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="submitReportDecision('Resolved')" class="flex-1 h-9 rounded-xl bg-emerald-600 text-white text-xs font-bold">Mark Resolved</button>
+                <button type="button" onclick="submitReportDecision('Action Taken')" class="flex-1 h-9 rounded-xl bg-rose-600 text-white text-xs font-bold">Takedown & Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ADD USER MODAL -->
     <div id="addUserModal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
         <div class="panel-card w-full max-w-sm rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-ink">Add Marketplace User</h3><button type="button" onclick="closeAddUserModal()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-ink">Add Marketplace User</h3><button type="button" onclick="closeModal('addUserModal')" class="text-muted hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button></div>
             <form onsubmit="handleAddUser(event)" class="space-y-3">
                 <div><label class="block text-xs font-semibold mb-1">Full Name</label><input id="newUserName" type="text" required placeholder="Maria Santos" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand"></div>
                 <div><label class="block text-xs font-semibold mb-1">Email</label><input id="newUserEmail" type="email" required placeholder="maria@example.com" class="w-full h-10 px-3 rounded-xl border border-line text-xs focus:outline-none focus:border-blueBrand"></div>
@@ -318,7 +415,7 @@
                     </select>
                 </div>
                 <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeAddUserModal()" class="flex-1 h-10 rounded-xl border border-line text-xs font-bold text-muted">Cancel</button>
+                    <button type="button" onclick="closeModal('addUserModal')" class="flex-1 h-10 rounded-xl border border-line text-xs font-bold text-muted">Cancel</button>
                     <button type="submit" class="flex-1 h-10 rounded-xl bg-blueBrand text-xs font-bold text-white">Create</button>
                 </div>
             </form>
@@ -332,26 +429,65 @@
         lucide.createIcons();
         Chart.register(ChartDataLabels);
 
+        const i18n = {
+            en: {
+                nav_group_mkt: 'Marketplace', nav_overview: 'Overview', nav_portfolios: 'Portfolios',
+                nav_briefs: 'Project Briefs', nav_engagements: 'Engagements', nav_reviews: 'Reviews',
+                nav_group_mod: 'Moderation & Admin', nav_reports: 'Reports & Disputes', nav_users: 'Users & Roles',
+                nav_audit: 'Audit Log', nav_settings: 'Settings', hero_tag: 'Super Admin Console',
+                hero_title: 'Developer–Client Marketplace Overview',
+                hero_desc: 'Moderate portfolios, project briefs, engagements, reviews, users, and disputes. (No payments/escrow in Phase 1.)',
+                kpi_users: 'Total Users', kpi_portfolios: 'Live Portfolios', kpi_briefs: 'Open Project Briefs',
+                kpi_reports: 'Open Reports', chart_title: 'Marketplace Summary Chart', audit_recent: 'Recent Moderation Log',
+            },
+            fil: {
+                nav_group_mkt: 'Merkado', nav_overview: 'Pangkalahatan', nav_portfolios: 'Mga Portfolio',
+                nav_briefs: 'Mga Project Brief', nav_engagements: 'Mga Engagement', nav_reviews: 'Mga Review',
+                nav_group_mod: 'Moderasyon at Admin', nav_reports: 'Mga Ulat at Reklamo', nav_users: 'Mga User at Papel',
+                nav_audit: 'Audit Log', nav_settings: 'Mga Setting', hero_tag: 'Konsol ng Super Admin',
+                hero_title: 'Pangkalahatang-ideya ng Marketplace',
+                hero_desc: 'Pamahalaan ang mga portfolio, project brief, engagement, review, user, at reklamo. (Walang bayad/escrow sa Phase 1.)',
+                kpi_users: 'Kabuuang User', kpi_portfolios: 'Aktibong Portfolio', kpi_briefs: 'Bukas na Brief',
+                kpi_reports: 'Bukas na Ulat', chart_title: 'Buod ng Aktibidad sa Marketplace', audit_recent: 'Kamakailang Log',
+            }
+        };
+        function setLang(lang) {
+            localStorage.setItem('mp_lang', lang);
+            const d = i18n[lang] || i18n.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+            document.getElementById('langEN').className = lang === 'en' ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
+            document.getElementById('langFIL').className = lang === 'fil' ? 'px-2 py-0.5 rounded-md bg-white text-blueBrand shadow-sm' : 'px-2 py-0.5 rounded-md text-muted';
+            showToast(lang === 'fil' ? 'Wika: Filipino' : 'Language: English');
+        }
+
         const defaults = {
             portfolios: [
-                { id: 1, title: 'School Requirements Tracker', dev: 'FloppaXfish Team', stack: 'PHP, MySQL, JS', nda: 'Confirmed', status: 'Pending' },
-                { id: 2, title: 'Coffee Kiosk Ordering UI', dev: 'Mark Shane Cruzado', stack: 'HTML, Tailwind, JS', nda: 'Confirmed', status: 'Approved' },
-                { id: 3, title: 'Inventory & POS Web App', dev: 'NorthDev Agency', stack: 'React, Node, PostgreSQL', nda: 'Missing', status: 'Pending' },
-                { id: 4, title: 'Clinic Appointment Portal', dev: 'Ana Reyes', stack: 'Laravel, Vue', nda: 'Confirmed', status: 'Approved' },
+                { id: 1, title: 'School Requirements Tracker', dev: 'FloppaXfish Team', stack: 'PHP, MySQL, JS', nda: 'Confirmed', status: 'Pending', views: 1240, clicks: 84, demo: 'https://nfshsregister.great-site.net', desc: 'Student requirements submission and tracking system with admin review panel.' },
+                { id: 2, title: 'Coffee Kiosk Ordering UI', dev: 'Mark Shane Cruzado', stack: 'HTML, Tailwind, JS', nda: 'Confirmed', status: 'Approved', views: 980, clicks: 63, demo: 'https://github.com/FloppaXfish', desc: 'Self-ordering touchscreen kiosk interface with dine-in/take-out and cart flow.' },
+                { id: 3, title: 'Inventory & POS Web App', dev: 'NorthDev Agency', stack: 'React, Node, PostgreSQL', nda: 'Missing', status: 'Pending', views: 410, clicks: 29, demo: 'https://example.com', desc: 'Retail inventory management system awaiting NDA confirmation.' },
+                { id: 4, title: 'Clinic Appointment Portal', dev: 'Ana Reyes', stack: 'Laravel, Vue', nda: 'Confirmed', status: 'Approved', views: 1650, clicks: 112, demo: 'https://example.com', desc: 'Patient booking calendar and SMS reminder prototype.' },
             ],
             briefs: [
-                { id: 1, title: 'Need Web Booking System for Dental Clinic', client: 'SmileCare PH', responses: 6, status: 'Open' },
-                { id: 2, title: 'Custom Portfolio Website for Architecture Studio', client: 'Atelier North', responses: 11, status: 'Open' },
-                { id: 3, title: 'Barangay Document Request Portal', client: 'Local LGU Office', responses: 4, status: 'Closed' },
+                { id: 1, title: 'Need Web Booking System for Dental Clinic', client: 'SmileCare PH', status: 'Open', pitches: [
+                    { dev: 'Ana Reyes', note: 'Built a similar clinic portal with Laravel + Vue. Available immediately.' },
+                    { dev: 'FloppaXfish Team', note: 'Can deliver a clean responsive booking dashboard in 3 weeks.' },
+                ]},
+                { id: 2, title: 'Custom Portfolio Website for Architecture Studio', client: 'Atelier North', status: 'Open', pitches: [
+                    { dev: 'Mark Shane Cruzado', note: 'Clean pastel/minimal UI with fast static hosting on Vercel.' },
+                ]},
+                { id: 3, title: 'Barangay Document Request Portal', client: 'Local LGU Office', status: 'Closed', pitches: [] },
             ],
             engagements: [
-                { project: 'School Requirements Tracker', client: 'NFSHS Admin', dev: 'FloppaXfish Team', stage: 'Completed', review: 'Unlocked' },
-                { project: 'Dental Clinic Booking', client: 'SmileCare PH', dev: 'Ana Reyes', stage: 'In Progress', review: 'Locked' },
-                { project: 'Studio Portfolio Site', client: 'Atelier North', dev: 'Mark Shane Cruzado', stage: 'Inquiry', review: 'Locked' },
+                { id: 1, project: 'School Requirements Tracker', client: 'NFSHS Admin', dev: 'FloppaXfish Team', stage: 'Completed' },
+                { id: 2, project: 'Dental Clinic Booking', client: 'SmileCare PH', dev: 'Ana Reyes', stage: 'In Progress' },
+                { id: 3, project: 'Studio Portfolio Site', client: 'Atelier North', dev: 'Mark Shane Cruzado', stage: 'Inquiry' },
+            ],
+            reviews: [
+                { id: 1, project: 'School Requirements Tracker', author: 'NFSHS Admin', rating: 5, text: 'Fast turnaround and very clean dashboard UI.', status: 'Visible' },
             ],
             reports: [
-                { id: 1, target: 'Portfolio: Inventory & POS Web App', reason: 'Missing NDA/rights confirmation', reporter: 'Auto-Flag', status: 'Open' },
-                { id: 2, target: 'User: dev_clone99@example.com', reason: 'Copied screenshots from another developer', reporter: 'Ana Reyes', status: 'Open' },
+                { id: 1, target: 'Portfolio: Inventory & POS Web App', reason: 'Missing NDA/rights confirmation', reporter: 'Auto-Flag', status: 'Open', note: '' },
+                { id: 2, target: 'User: dev_clone99@example.com', reason: 'Copied screenshots from another developer', reporter: 'Ana Reyes', status: 'Open', note: '' },
             ],
             users: [
                 { id: 1, name: 'Mark Shane Cruzado', email: 'admin@placeholder.ph', role: 'Admin', status: 'Active' },
@@ -377,23 +513,32 @@
         let portfolios = load('portfolios', defaults.portfolios);
         let briefs = load('briefs', defaults.briefs);
         let engagements = load('engagements', defaults.engagements);
+        let reviews = load('reviews', defaults.reviews);
         let reports = load('reports', defaults.reports);
         let users = load('users', defaults.users);
         let auditLog = load('audit', defaults.audit);
         let settings = load('settings', defaults.settings);
+        let searchQuery = '';
+        let activePortfolioId = null;
+        let activeReportId = null;
 
         function saveAll() {
-            const map = { portfolios, briefs, engagements, reports, users, audit: auditLog, settings };
+            const map = { portfolios, briefs, engagements, reviews, reports, users, audit: auditLog, settings };
             Object.keys(map).forEach(k => localStorage.setItem('mp_' + k, JSON.stringify(map[k])));
         }
         function addAudit(text) {
             auditLog.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-            if (auditLog.length > 40) auditLog.pop();
+            if (auditLog.length > 50) auditLog.pop();
             saveAll(); renderAudit();
         }
-        function resetDemoData() {
-            Object.keys(defaults).forEach(k => localStorage.removeItem('mp_' + k));
-            location.reload();
+        function resetDemoData() { Object.keys(defaults).forEach(k => localStorage.removeItem('mp_' + k)); location.reload(); }
+        function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function exportCSV() {
+            const csv = [['Name','Email','Role','Status'], ...users.map(u=>[u.name,u.email,u.role,u.status])].map(r=>r.join(',')).join('\n');
+            const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'marketplace-users.csv'; a.click();
+            addAudit('Exported Users CSV'); showToast('CSV exported');
         }
 
         function toggleDesktopSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); }
@@ -403,7 +548,7 @@
             sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
         }
         function switchTab(tab, btn) {
-            ['overview','portfolios','briefs','engagements','reports','users','audit','settings'].forEach(t => {
+            ['overview','portfolios','briefs','engagements','reviews','reports','users','audit','settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
             });
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -417,13 +562,17 @@
             lucide.createIcons();
         }
         function handleGlobalSearch(val) {
-            if (!val.trim()) return;
+            searchQuery = val.toLowerCase().trim();
             document.getElementById('userSearch').value = val;
-            renderUsers();
+            renderAll();
         }
 
         function updateKPIs() {
+            const devs = users.filter(u => u.role === 'Developer').length;
+            const clients = users.filter(u => u.role === 'Client').length;
             document.getElementById('kpiUsers').textContent = users.length;
+            document.getElementById('kpiUserBreakdown').textContent = `${devs} Devs • ${clients} Clients`;
+
             const liveP = portfolios.filter(p => p.status === 'Approved').length;
             const pendP = portfolios.filter(p => p.status === 'Pending').length;
             document.getElementById('kpiPortfolios').textContent = liveP;
@@ -432,16 +581,21 @@
             document.getElementById('navPortfolioBadge').classList.toggle('hidden', pendP === 0);
 
             document.getElementById('kpiBriefs').textContent = briefs.filter(b => b.status === 'Open').length;
+            document.getElementById('kpiViews').textContent = portfolios.reduce((s, p) => s + (p.views || 0), 0).toLocaleString();
+            document.getElementById('kpiClicks').textContent = portfolios.reduce((s, p) => s + (p.clicks || 0), 0).toLocaleString();
+            document.getElementById('kpiResponsesTotal').textContent = briefs.reduce((s, b) => s + (b.pitches?.length || 0), 0);
 
             const openR = reports.filter(r => r.status === 'Open').length;
             document.getElementById('kpiReports').textContent = openR;
             document.getElementById('navReportBadge').textContent = openR;
             document.getElementById('navReportBadge').classList.toggle('hidden', openR === 0);
+            updateChart();
         }
 
+        // PORTFOLIOS
         function renderPortfolios() {
             const f = document.getElementById('portfolioFilter').value;
-            const list = portfolios.filter(p => f === 'all' || p.status === f);
+            const list = portfolios.filter(p => (f === 'all' || p.status === f) && (!searchQuery || p.title.toLowerCase().includes(searchQuery) || p.dev.toLowerCase().includes(searchQuery) || p.stack.toLowerCase().includes(searchQuery)));
             document.getElementById('portfoliosBody').innerHTML = list.map(p => `
                 <tr class="hover:bg-pSkySoft/30">
                     <td class="py-3 px-4 font-bold text-ink">${p.title}</td>
@@ -449,95 +603,180 @@
                     <td class="py-3 px-4 text-muted">${p.stack}</td>
                     <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${p.nda==='Confirmed'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-700 border-rose-200'}">${p.nda}</span></td>
                     <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${p.status==='Approved'?'bg-emerald-50 text-emerald-700 border-emerald-200':p.status==='Taken Down'?'bg-rose-50 text-rose-700 border-rose-200':'bg-amber-50 text-amber-700 border-amber-200'}">${p.status}</span></td>
-                    <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        ${p.status!=='Approved'?`<button onclick="setPortfolioStatus(${p.id},'Approved')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Approve</button>`:''}
-                        ${p.status!=='Taken Down'?`<button onclick="setPortfolioStatus(${p.id},'Taken Down')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[11px]">Takedown</button>`:''}
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="inspectPortfolio(${p.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">Inspect</button>
                     </td>
                 </tr>`).join('') || `<tr><td colspan="6" class="py-6 text-center text-muted">No portfolios match.</td></tr>`;
-            updateKPIs();
         }
-        function setPortfolioStatus(id, st) {
+        function inspectPortfolio(id) {
             const p = portfolios.find(x => x.id === id); if (!p) return;
-            p.status = st; saveAll(); renderPortfolios(); addAudit(`Set portfolio "${p.title}" to ${st}`); showToast(st);
+            activePortfolioId = id;
+            document.getElementById('pmTitle').textContent = p.title;
+            document.getElementById('pmReason').value = '';
+            document.getElementById('pmBody').innerHTML = `
+                <p class="text-muted">${p.desc}</p>
+                <div class="p-3 rounded-xl bg-pSkySoft/50 border border-pSky space-y-1">
+                    <p><strong>Developer:</strong> ${p.dev}</p>
+                    <p><strong>Tech Stack:</strong> ${p.stack}</p>
+                    <p><strong>NDA / Rights:</strong> ${p.nda}</p>
+                    <p><strong>Views / Clicks:</strong> ${p.views} / ${p.clicks}</p>
+                    <p><strong>Demo Link:</strong> <a href="${p.demo}" target="_blank" class="text-blueBrand underline break-all">${p.demo}</a></p>
+                </div>`;
+            openModal('portfolioModal');
+        }
+        function submitPortfolioDecision(st) {
+            const p = portfolios.find(x => x.id === activePortfolioId); if (!p) return;
+            const reason = document.getElementById('pmReason').value.trim();
+            if (st === 'Taken Down' && !reason) { showToast('Please enter a takedown reason'); return; }
+            p.status = st;
+            saveAll(); renderPortfolios(); updateKPIs();
+            addAudit(`Portfolio "${p.title}" → ${st}${reason ? ` (Reason: ${reason})` : ''}`);
+            closeModal('portfolioModal'); showToast(st);
         }
 
+        // BRIEFS
         function renderBriefs() {
-            document.getElementById('briefsBody').innerHTML = briefs.map(b => `
+            const list = briefs.filter(b => !searchQuery || b.title.toLowerCase().includes(searchQuery) || b.client.toLowerCase().includes(searchQuery));
+            document.getElementById('briefsBody').innerHTML = list.map(b => `
                 <tr class="hover:bg-pSkySoft/30">
                     <td class="py-3 px-4 font-bold text-ink">${b.title}</td>
                     <td class="py-3 px-4 text-muted">${b.client}</td>
-                    <td class="py-3 px-4 font-bold text-blueBrand">${b.responses} devs</td>
+                    <td class="py-3 px-4 font-bold text-blueBrand">${b.pitches?.length || 0} devs</td>
                     <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${b.status==='Open'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-slate-50 text-slate-600 border-slate-200'}">${b.status}</span></td>
-                    <td class="py-3 px-4 text-right">
-                        <button onclick="toggleBrief(${b.id})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-xs font-bold text-blueBrand">${b.status==='Open'?'Close Brief':'Reopen'}</button>
+                    <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                        <button onclick="viewBriefPitches(${b.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">Responses</button>
+                        <button onclick="toggleBrief(${b.id})" class="px-2.5 py-1 rounded-lg border border-line hover:bg-pSkySoft text-[11px] font-bold text-ink">${b.status==='Open'?'Close':'Reopen'}</button>
                     </td>
-                </tr>`).join('');
-            updateKPIs();
+                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-muted">No briefs match.</td></tr>`;
+        }
+        function viewBriefPitches(id) {
+            const b = briefs.find(x => x.id === id); if (!b) return;
+            document.getElementById('bmTitle').textContent = b.title;
+            document.getElementById('bmBody').innerHTML = (b.pitches || []).map(pt => `
+                <div class="p-3 rounded-xl bg-pSkySoft/50 border border-pSky">
+                    <p class="font-bold text-ink">${pt.dev}</p>
+                    <p class="text-muted mt-0.5">${pt.note}</p>
+                </div>`).join('') || `<p class="text-muted text-center py-4">No developer responses yet.</p>`;
+            openModal('briefModal');
         }
         function toggleBrief(id) {
             const b = briefs.find(x => x.id === id); b.status = b.status === 'Open' ? 'Closed' : 'Open';
-            saveAll(); renderBriefs(); addAudit(`${b.status} brief: ${b.title}`);
+            saveAll(); renderBriefs(); updateKPIs(); addAudit(`${b.status} brief: ${b.title}`);
         }
 
+        // ENGAGEMENTS
         function renderEngagements() {
-            document.getElementById('engagementsBody').innerHTML = engagements.map(e => `
+            const list = engagements.filter(e => !searchQuery || e.project.toLowerCase().includes(searchQuery) || e.client.toLowerCase().includes(searchQuery) || e.dev.toLowerCase().includes(searchQuery));
+            document.getElementById('engagementsBody').innerHTML = list.map(e => {
+                const unlocked = e.stage === 'Completed';
+                return `
                 <tr class="hover:bg-pSkySoft/30">
                     <td class="py-3 px-4 font-bold text-ink">${e.project}</td>
                     <td class="py-3 px-4 text-muted">${e.client}</td>
                     <td class="py-3 px-4 text-muted">${e.dev}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${e.stage==='Completed'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-pSkySoft text-blueBrand border-pSky'}">${e.stage}</span></td>
-                    <td class="py-3 px-4 text-xs font-semibold ${e.review==='Unlocked'?'text-teal-600':'text-muted'}">${e.review}</td>
-                </tr>`).join('');
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${unlocked?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-pSkySoft text-blueBrand border-pSky'}">${e.stage}</span></td>
+                    <td class="py-3 px-4 text-xs font-semibold ${unlocked?'text-teal-600':'text-muted'}">${unlocked?'Unlocked':'Locked'}</td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="advanceEngagement(${e.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft hover:bg-pSky text-blueBrand font-bold text-[11px]">${unlocked?'Reset':'Advance Stage'}</button>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="6" class="py-6 text-center text-muted">No engagements match.</td></tr>`;
+        }
+        function advanceEngagement(id) {
+            const seq = ['Inquiry', 'In Progress', 'Completed'];
+            const e = engagements.find(x => x.id === id); if (!e) return;
+            e.stage = seq[(seq.indexOf(e.stage) + 1) % seq.length];
+            saveAll(); renderEngagements(); addAudit(`Engagement "${e.project}" → ${e.stage}`); showToast(e.stage);
         }
 
+        // REVIEWS
+        function renderReviews() {
+            const list = reviews.filter(r => !searchQuery || r.project.toLowerCase().includes(searchQuery) || r.author.toLowerCase().includes(searchQuery));
+            document.getElementById('reviewsList').innerHTML = list.map(r => `
+                <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-ink">${r.project} <span class="text-amber-500 ml-1">${'★'.repeat(r.rating)}</span></p>
+                        <p class="text-[11px] text-muted">"${r.text}" — ${r.author}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${r.status==='Visible'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-slate-50 text-slate-600 border-slate-200'}">${r.status}</span>
+                        <button onclick="toggleReview(${r.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">${r.status==='Visible'?'Hide':'Show'}</button>
+                    </div>
+                </div>`).join('') || `<p class="text-center text-muted py-6">No reviews yet.</p>`;
+        }
+        function toggleReview(id) {
+            const r = reviews.find(x => x.id === id); r.status = r.status === 'Visible' ? 'Hidden' : 'Visible';
+            saveAll(); renderReviews(); addAudit(`Review on "${r.project}" set to ${r.status}`);
+        }
+
+        // REPORTS
         function renderReports() {
-            document.getElementById('reportsList').innerHTML = reports.map(r => `
+            const list = reports.filter(r => !searchQuery || r.target.toLowerCase().includes(searchQuery) || r.reason.toLowerCase().includes(searchQuery));
+            document.getElementById('reportsList').innerHTML = list.map(r => `
                 <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <p class="font-bold text-ink">${r.target}</p>
-                        <p class="text-[11px] text-muted">${r.reason} • Reported by ${r.reporter}</p>
+                        <p class="text-[11px] text-muted">${r.reason} • Reported by ${r.reporter}${r.note ? ` • Note: "${r.note}"` : ''}</p>
                     </div>
                     ${r.status==='Open'
-                        ? `<div class="flex gap-2">
-                            <button onclick="setReport(${r.id},'Resolved')" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[11px]">Resolve</button>
-                            <button onclick="setReport(${r.id},'Action Taken')" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[11px]">Takedown</button>
-                           </div>`
+                        ? `<button onclick="openReportModal(${r.id})" class="px-3 py-1 rounded-lg bg-blueBrand text-white font-bold text-[11px]">Review & Resolve</button>`
                         : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-slate-50 text-slate-600 border-slate-200">${r.status}</span>`
                     }
-                </div>`).join('') || `<p class="text-center text-muted py-6">No reports in queue.</p>`;
-            updateKPIs();
+                </div>`).join('') || `<p class="text-center text-muted py-6">No reports match.</p>`;
         }
-        function setReport(id, st) {
-            const r = reports.find(x => x.id === id); r.status = st;
-            saveAll(); renderReports(); addAudit(`Report "${r.target}" → ${st}`); showToast(st);
+        function openReportModal(id) {
+            const r = reports.find(x => x.id === id); if (!r) return;
+            activeReportId = id;
+            document.getElementById('rmTarget').textContent = r.target;
+            document.getElementById('rmReason').textContent = `Reason: ${r.reason} (by ${r.reporter})`;
+            document.getElementById('rmNote').value = '';
+            openModal('reportModal');
+        }
+        function submitReportDecision(st) {
+            const r = reports.find(x => x.id === activeReportId); if (!r) return;
+            const note = document.getElementById('rmNote').value.trim();
+            r.status = st; r.note = note;
+            saveAll(); renderReports(); updateKPIs();
+            addAudit(`Report "${r.target}" → ${st}${note ? ` (${note})` : ''}`);
+            closeModal('reportModal'); showToast(st);
         }
 
-        function openAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeAddUserModal() { const m = document.getElementById('addUserModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        // USERS
+        function openAddUserModal() { openModal('addUserModal'); }
         function handleAddUser(e) {
             e.preventDefault();
             const name = document.getElementById('newUserName').value.trim(), email = document.getElementById('newUserEmail').value.trim(), role = document.getElementById('newUserRole').value;
             users.unshift({ id: Date.now(), name, email, role, status: 'Active' });
-            saveAll(); renderUsers(); addAudit(`Added ${role}: ${name}`); e.target.reset(); closeAddUserModal(); showToast(`${name} added`);
+            saveAll(); renderUsers(); updateKPIs(); addAudit(`Added ${role}: ${name}`); e.target.reset(); closeModal('addUserModal'); showToast(`${name} added`);
         }
         function renderUsers() {
-            const q = document.getElementById('userSearch').value.toLowerCase(), rf = document.getElementById('roleFilter').value;
+            const q = (document.getElementById('userSearch').value || searchQuery).toLowerCase(), rf = document.getElementById('roleFilter').value;
             const list = users.filter(u => (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) && (rf === 'all' || u.role === rf));
             document.getElementById('usersTableBody').innerHTML = list.map(u => `
                 <tr class="hover:bg-pSkySoft/30">
                     <td class="py-3 px-4"><p class="font-bold text-ink">${u.name}</p><p class="text-[11px] text-muted">${u.email}</p></td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.role==='Admin'?'bg-pSkySoft text-blueBrand border-pSky':u.role==='Developer'?'bg-teal-50 text-teal-700 border-teal-200':'bg-slate-50 text-slate-600 border-slate-200'}">${u.role}</span></td>
+                    <td class="py-3 px-4">
+                        <select onchange="changeUserRole(${u.id}, this.value)" class="h-8 px-2 rounded-lg border border-line bg-white text-[11px] font-bold text-blueBrand">
+                            <option value="Client" ${u.role==='Client'?'selected':''}>Client</option>
+                            <option value="Developer" ${u.role==='Developer'?'selected':''}>Developer</option>
+                            <option value="Admin" ${u.role==='Admin'?'selected':''}>Admin</option>
+                        </select>
+                    </td>
                     <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${u.status==='Active'?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-700 border-rose-200'}">${u.status}</span></td>
                     <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
                         <button onclick="uToggleStatus(${u.id})" class="px-2.5 py-1 rounded-lg bg-pSkySoft text-blueBrand font-bold text-[11px]">${u.status==='Active'?'Suspend':'Restore'}</button>
                         <button onclick="uDelete(${u.id})" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-[11px]">Delete</button>
                     </td>
                 </tr>`).join('') || `<tr><td colspan="4" class="py-6 text-center text-muted">No users found.</td></tr>`;
-            updateKPIs();
+        }
+        function changeUserRole(id, newRole) {
+            const u = users.find(x => x.id === id); if (!u) return;
+            u.role = newRole; saveAll(); updateKPIs(); addAudit(`Changed ${u.name} role to ${newRole}`); showToast(`Role: ${newRole}`);
         }
         function uToggleStatus(id) { const u = users.find(x => x.id === id); u.status = u.status === 'Active' ? 'Suspended' : 'Active'; saveAll(); renderUsers(); addAudit(`Set ${u.name} to ${u.status}`); }
-        function uDelete(id) { users = users.filter(x => x.id !== id); saveAll(); renderUsers(); showToast('User removed'); }
+        function uDelete(id) { users = users.filter(x => x.id !== id); saveAll(); renderUsers(); updateKPIs(); showToast('User removed'); }
 
+        // AUDIT & SETTINGS
         function renderAudit() {
             document.getElementById('auditList').innerHTML = auditLog.map(a => `<div class="px-4 py-3 flex justify-between gap-2"><span class="font-semibold text-ink">${a.text}</span><span class="text-[11px] text-muted shrink-0">${a.time}</span></div>`).join('') || `<p class="text-center text-muted py-6">No logs yet.</p>`;
             document.getElementById('overviewAudit').innerHTML = auditLog.slice(0, 4).map(a => `<div class="p-2.5 rounded-xl bg-pSkySoft/50 border border-pSky"><p class="font-semibold text-ink">${a.text}</p><p class="text-[10px] text-muted mt-0.5">${a.time}</p></div>`).join('') || `<p class="text-muted text-center py-4">No activity yet.</p>`;
@@ -547,29 +786,30 @@
             document.getElementById('settingsList').innerHTML = settings.map((s,i) => `<div class="py-3 flex items-center justify-between"><span class="text-xs font-bold text-ink">${s.label}</span><button onclick="settings[${i}].on=!settings[${i}].on;saveAll();renderSettings();addAudit('${s.label} toggled')" class="w-10 h-6 rounded-full p-0.5 transition ${s.on?'bg-blueBrand':'bg-slate-300'}"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${s.on?'translate-x-4':''}"></span></button></div>`).join('');
         }
 
+        // DYNAMIC CHART
         Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
         Chart.defaults.color = '#5A6B89';
-        new Chart(document.getElementById('activityChart'), {
+        const activityChart = new Chart(document.getElementById('activityChart'), {
             type: 'bar',
             data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [
-                    { label: 'Portfolios', data: [12, 19, 14, 24], backgroundColor: '#3451D1', borderRadius: 5 },
-                    { label: 'Briefs', data: [8, 13, 17, 21], backgroundColor: '#38BDF8', borderRadius: 5 }
-                ]
+                labels: ['Users', 'Portfolios', 'Briefs', 'Engagements', 'Reviews', 'Open Reports'],
+                datasets: [{ data: [0, 0, 0, 0, 0, 0], backgroundColor: ['#3451D1','#0D9488','#38BDF8','#5D6BE0','#F59E0B','#E11D48'], borderRadius: 6, barThickness: 32 }]
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'top' }, datalabels: { display: false } },
-                scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#EBF2FF' } } }
-            }
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { color: '#0B1528', anchor: 'end', align: 'top', font: { size: 11, weight: 'bold' } } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#EBF2FF' } } } }
         });
+        function updateChart() {
+            activityChart.data.datasets[0].data = [users.length, portfolios.length, briefs.length, engagements.length, reviews.length, reports.filter(r => r.status === 'Open').length];
+            activityChart.update();
+        }
 
         let toastTimer = null;
         function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.add('opacity-0'), 1800); }
 
-        renderPortfolios(); renderBriefs(); renderEngagements(); renderReports(); renderUsers(); renderAudit(); renderSettings(); updateKPIs();
+        function renderAll() {
+            renderPortfolios(); renderBriefs(); renderEngagements(); renderReviews(); renderReports(); renderUsers(); renderAudit(); renderSettings(); updateKPIs();
+        }
+        renderAll();
+        setLang(localStorage.getItem('mp_lang') || 'en');
     </script>
 </body>
 </html>
