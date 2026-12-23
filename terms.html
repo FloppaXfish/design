@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms, NDA & Privacy Policy — PLACEHOLDER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }, colors: { canvas: '#F2F6FE', ink: '#0B1528', muted: '#5A6B89', line: '#D3E0F7', pSkySoft: '#EBF2FF', blueBrand: '#3451D1' } } } }
+    </script>
+    <style>
+        body { background-color: #F2F6FE; background-image: radial-gradient(#C2D4F8 1.15px, transparent 1.15px); background-size: 24px 24px; color: #0B1528; }
+        .panel-card { background: #FFF; border: 1px solid #D3E0F7; box-shadow: 0 6px 20px -12px rgba(52,81,209,0.12); }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-[100dvh] flex flex-col">
+    <header class="sticky top-0 z-20 h-14 bg-white/95 backdrop-blur border-b border-line px-4 sm:px-8 flex items-center justify-between">
+        <a href="landing.html" class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-blueBrand text-white font-extrabold text-sm flex items-center justify-center">P</div><span class="text-sm font-extrabold text-ink">PLACEHOLDER</span></a>
+        <a href="javascript:history.back()" class="h-9 px-4 rounded-xl border border-line bg-white hover:bg-pSkySoft text-xs font-bold text-blueBrand inline-flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back</a>
+    </header>
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10">
+        <article class="panel-card rounded-3xl p-6 sm:p-10 space-y-6 text-xs text-muted leading-relaxed">
+            <div>
+                <span class="text-[11px] font-bold text-blueBrand uppercase">Legal & Compliance</span>
+                <h1 class="text-2xl font-extrabold text-ink mt-1">Terms of Use, NDA & Privacy Policy</h1>
+            </div>
+            <section class="space-y-1.5"><h2 class="text-sm font-extrabold text-ink">1. Out of Scope (No Payments or Contracts)</h2><p>The platform handles discovery, matching, and engagement tracking only. Payments, escrow, billing, subscriptions, contracts, and in-platform chat are out of scope. All agreements happen directly outside the platform.</p></section>
+            <section class="space-y-1.5"><h2 class="text-sm font-extrabold text-ink">2. NDA & Ownership Confirmation</h2><p>Developers must confirm they hold ownership or client permission to display every portfolio entry (including screenshots, links, and testimonials) and that it does not violate any NDA. Reported entries are reviewed and can be taken down promptly.</p></section>
+            <section class="space-y-1.5"><h2 class="text-sm font-extrabold text-ink">3. Public Contact Details & Privacy</h2><p>Developer contact details are public by design, and each developer controls which details are visible in their profile settings. Rate limiting and moderation protect against scraping and spam across global privacy jurisdictions.</p></section>
+            <section class="space-y-1.5"><h2 class="text-sm font-extrabold text-ink">4. Mutual Completion for Reviews</h2><p>To prevent fake reviews, ratings and written reviews unlock only after <strong>both</strong> the Client and Developer confirm an engagement is marked <strong>Completed</strong>.</p></section>
+        </article>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
